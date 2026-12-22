@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — جافاسكريبت: حلقات</title>
+<meta name="description" content="Satro — جافاسكريبت: حلقات: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/web-9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — جافاسكريبت: حلقات">
+<meta property="og:description" content="Satro — جافاسكريبت: حلقات: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/web-9">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — جافاسكريبت: حلقات">
+<meta name="twitter:description" content="Satro — جافاسكريبت: حلقات: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">web · lesson 09</div>
+  </header>
+
+  <main>
+    <div class="step-label">مسار الويب · 09 / 14</div>
+    <h1>كرر الشغل بحلقة</h1>
+    <p class="lead">لو عايز تطبع الأرقام من 1 لـ 5، مش هتكتب خمس أسطر. الحلقة بتعملها بسطرين.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="javascript"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب الكود هنا">for (var i = 1; i &lt;= 5; i++) {
+  console.log(&quot;الرقم: &quot; + i);
+}
+
+var total = 0;
+for (var j = 1; j &lt;= 10; j++) {
+  total = total + j;
+}
+console.log(&quot;مجموع 1 لحد 10 = &quot; + total);</textarea>
+
+      <div class="actions">
+        <button id="run" type="button">شغّل الكود</button>
+        <p id="status">جاهز. دوس «شغّل الكود».</p>
+      </div>
+
+      <div class="progress" id="progress" hidden><span></span></div>
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText"></p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">for (var i = 1; i &lt;= 5; i++)</span>
+      <p>ابدأ من 1، وكرر طول ما i أصغر من أو يساوي 5، وزوّد 1 كل لفة.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">total = total + j</span>
+      <p>بنجمع القيمة الجديدة على المجموع في كل لفة.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">{ }</span>
+      <p>الأقواس بتحدد الكود اللي بيتكرر.</p>
+    </div>
+
+    <p style="margin-top:14px">الحلقة بتوفر كتابة، وبتخلي الكود بيشتغل على أي عدد من العناصر.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>ليه الحلقة</h3>
+    <p>لو عايز تطبع الأرقام من 1 لـ 5، تقدر تكتب خمس أسطر. لو عايز من 1 لـ 100، مش هتكتب مية سطر. الحلقة بتكرر نفس الشغل بعدد مرات، والكود بيفضل قصير.</p>
+    <h3>أجزاء for التلاتة</h3>
+    <p><code>for (var i = 1; i &lt;= 5; i++)</code> فيها تلات حاجات مفصولة بفاصلة منقوطة: البداية <code>var i = 1</code>، والشرط <code>i &lt;= 5</code>، والخطوة <code>i++</code> اللي معناها زوّد واحد.</p>
+    <p>الترتيب: البداية مرة واحدة، وبعدين الشرط قبل كل لفة، وبعدين الشغل اللي بين <code>{ }</code>، وبعدين الخطوة. أول ما الشرط يطلع غلط، الحلقة بتقف.</p>
+    <h3>المتغير بيعيش جوه الحلقة</h3>
+    <p><code>i</code> بيتغيّر مع كل لفة: 1، 2، 3، 4، 5. عشان كده طباعة <code>"الرقم: " + i</code> بتطلع رقم مختلف كل مرة، والكود مكتوب مرة واحدة.</p>
+    <h3>تجميع نتيجة</h3>
+    <p>أشهر استخدام للحلقة: تحسب مجموع. بتعمل متغير <code>total = 0</code> قبل الحلقة، وفي كل لفة بتزوّد عليه. بعد الحلقة بتطبع الناتج.</p>
+    <p>لو عايز تلف على قايمة، <code>i</code> بيبقى رقم العنصر، و<code>marks[i]</code> بيبقى القيمة. الحلقة هي اللي بتخليك تشتغل على أي عدد من العناصر بنفس الكود.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. طباعة 1 لـ 5</p>
+      <pre class="ex-code" dir="ltr">for (var i = 1; i &lt;= 5; i++) {
+  console.log(&quot;الرقم: &quot; + i);
+}</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">الرقم: 1
+الرقم: 2
+الرقم: 3
+الرقم: 4
+الرقم: 5</pre>
+      <p class="ex-text">خمس لفات، وفي كل لفة <code>i</code> بيزيد واحد. أول ما <code>i</code> يبقى 6، الشرط <code>i &lt;= 5</code> بيطلع غلط، والحلقة بتقف.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. مجموع من 1 لـ 10</p>
+      <pre class="ex-code" dir="ltr">var total = 0;
+for (var j = 1; j &lt;= 10; j++) {
+  total = total + j;
+}
+console.log(&quot;المجموع = &quot; + total);</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">المجموع = 55</pre>
+      <p class="ex-text"><code>total</code> بيبدأ صفر، وكل لفة بياخد قيمته القديمة + الرقم الحالي. بعد عشر لفات المجموع 55. الحلقة بتعمل الحساب اللي كنت هتعمله بإيدك.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. لف على قايمة</p>
+      <pre class="ex-code" dir="ltr">var marks = [90, 75, 60];
+for (var k = 0; k &lt; marks.length; k++) {
+  console.log(marks[k]);
+}</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">90
+75
+60</pre>
+      <p class="ex-text">القايمة بتبدأ من 0، عشان كده الشرط <code>k &lt; marks.length</code> مش <code>&lt;=</code>. آخر عنصر رقمه <code>length - 1</code>.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">for (var i = 1; i &lt;= 5; i) { }</code></p>
+      <p class="mistake-why">الخطوة ناقصة: <code>i</code> مش بيتغير، فالشرط بيفضل صح للأبد والمتصفح بيعلّق. لازم <code>i++</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">for (var i = 1; i &lt;= 5; i++) { }</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">for (var i = 0; i &lt;= marks.length; i++) {
+  console.log(marks[i]);
+}</code></p>
+      <p class="mistake-why">آخر لفة بتدور على عنصر مش موجود، لأن آخر رقم في القايمة <code>length - 1</code>. النتيجة <code>undefined</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">for (var i = 0; i &lt; marks.length; i++) { }</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">var total = 0;
+for (var j = 1; j &lt;= 5; j++) {
+  var total = j;
+}
+console.log(total);</code></p>
+      <p class="mistake-why">جوه الحلقة <code>total</code> بيتعمله من جديد كل لفة، فبيمسح اللي قبله. التعريف مرة واحدة قبل الحلقة.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">var total = 0;
+for (var j = 1; j &lt;= 5; j++) {
+  total = total + j;
+}</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>اطبع الأرقام من 10 لـ 1 بالعكس.</li>
+      <li>احسب مجموع الأرقام الزوجية من 1 لـ 20.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اطبع الأرقام من 10 لـ 1 بالعكس، بخطوة <code>i--</code>.</li>
+      <li>احسب مجموع الأرقام الزوجية من 1 لـ 20.</li>
+      <li>اطبع قايمة الدرجات بالحلقة، وجنب كل درجة كلمة «ناجح» أو «راسب».</li>
+      <li>اطبع جدول ضرب 3 من 1 لـ 10 بالحلقة.</li>
+    </ol>
+
+    <section class="ask-box" id="askBox" data-lesson="40">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="40"></div>
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/web-10">اللي بعده: جافاسكريبت: دوال</a>
+      <a class="nav-back" href="/web">كل دروس مسار الويب</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="/codemirror/lib/codemirror.js"></script>
+<script src="/codemirror/mode/python/python.js"></script>
+<script src="/codemirror/mode/javascript/javascript.js"></script>
+<script src="/codemirror/mode/css/css.js"></script>
+<script src="/codemirror/mode/xml/xml.js"></script>
+<script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+<script src="/codemirror/addon/edit/closebrackets.js"></script>
+<script src="/codemirror/addon/edit/matchbrackets.js"></script>
+<script src="/cm-setup.js?v=20261214n"></script>
+<script src="account.js?v=20261214n"></script><script src="app-js.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+</body>
+</html>

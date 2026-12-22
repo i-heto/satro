@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — الثنائي والديسمال: تحويلات أوسع</title>
+<meta name="description" content="Satro — الثنائي والديسمال: تحويلات أوسع: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/sec2-t2-binary">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — الثنائي والديسمال: تحويلات أوسع">
+<meta property="og:description" content="Satro — الثنائي والديسمال: تحويلات أوسع: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/sec2-t2-binary">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — الثنائي والديسمال: تحويلات أوسع">
+<meta name="twitter:description" content="Satro — الثنائي والديسمال: تحويلات أوسع: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 2 · 01/03</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 2 · الترم الثاني · الكمبيوتر وتكنولوجيا المعلومات · الدرس 1 من 3</div>
+    <h1>الثنائي والديسمال: تحويلات أوسع</h1>
+    <p class="lead">في الصف الثاني بنحتاج نحوّل أرقام أكبر وأسرع، ونفهم ليه الكمبيوتر بيكمّل لـ256 و1024. الدرس ده بيبني على أساس الترم الأول ويزوّد طرق مختصرة للحساب.</p>
+
+    <h2>مراجعة سريعة</h2>
+    <p>الثنائي أساسه 2: كل خانة وزنها بيتضاعف. الخانات من اليمين: 1، 2، 4، 8، 16، 32، 64، 128، وبعدهم 256، 512، 1024.</p>
+    <p>عشان تحوّل من ثنائي لعشري: اجمع أوزان الخانات اللي فيها 1.</p>
+
+    <h2>طريقة الطرح: أسرع في الأرقام الكبيرة</h2>
+    <p>بدل ما تجمع من الصغير للكبير، ابدأ بأكبر وزن أصغر من الرقم واطرح:</p>
+    <p>نحوّل 200: أكبر وزن أصغر منه هو 128، نطرح 200 − 128 = 72. أكبر وزن أصغر من 72 هو 64، نطرح 72 − 64 = 8. أكبر وزن هو 8 نفسه، نطرح 8 − 8 = 0.</p>
+    <p>يبقى الخانات اللي فيها 1 هي 128 و64 و8، والباقي أصفار. الناتج: 11001000.</p>
+    <p>للتأكد: 128 + 64 + 8 = 200. صح.</p>
+
+    <h2>طريقة الضرب في 2</h2>
+    <p>عشان تحوّل عشري لثنائي بسرعة في الورقة: اقسم على 2 واكتب الباقي في عمود، وكرّر لحد الصفر، واقرا من تحت لفوق. لو الرقم فردي الباقي 1، ولو زوجي الباقي 0.</p>
+    <p>مثال 45: 45÷2 = 22 والباقي 1، 22÷2 = 11 والباقي 0، 11÷2 = 5 والباقي 1، 5÷2 = 2 والباقي 1، 2÷2 = 1 والباقي 0، 1÷2 = 0 والباقي 1. من تحت لفوق: 101101.</p>
+
+    <h2>ليه 8 بت = 255 و1024 في الكيلو؟</h2>
+    <p>8 بت كلهم 1 معناها 128+64+32+16+8+4+2+1 = 255. لو زوّدنا بت واحد بيبقى 256. عشان كده الألوان في الشاشة بتتقاس من 0 لـ255: 256 احتمال.</p>
+    <p>ونفس السبب في 1024: هي 2 أس 10. الكمبيوتر بيشتغل بقوى الاتنين، فأقرب رقم للـ1000 هو 1024.</p>
+
+    <h2>حسابات على البيانات</h2>
+    <p>لو صورة 800×600 بكسل، وكل بكسل 3 بايت: 800 × 600 = 480,000 بكسل، × 3 = 1,440,000 بايت. بالقسمة على 1024 تبقى حوالي 1406 كيلوبايت، يعني حوالي 1.37 ميجابايت.</p>
+    <p>ولو الفيديو 30 صورة في الثانية ومدة 10 ثواني: 300 صورة. الحجم بيتضرب في 300، وعشان كده الفيديو محتاج ضغط.</p>
+
+    <h2>جرّب بنفسك</h2>
+    <pre class="code"><code>def to_binary(n):
+    bits = ''
+    while n &gt; 0:
+        bits = str(n % 2) + bits
+        n = n // 2
+    return bits or '0'
+
+print(to_binary(200))     # 11001000
+print(int('11001000', 2))  # 200</code></pre>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/lesson-17">درس الأرقام</a> · <a href="/lesson-5">درس while</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>حوّل 200 للثنائي بطريقة الطرح.</summary>
+        <p>128 يفضل 72، و64 يفضل 8، و8 يفضل 0. الخانات: 128 و64 و8 يعني 11001000.</p>
+      </details>
+      <details class="qa">
+        <summary>ليه أكبر رقم في البايت 255؟</summary>
+        <p>لأن البايت 8 بت، وأكبر قيمة لما كلهم 1: 128+64+32+16+8+4+2+1 = 255، وعدد الاحتمالات 256 من 0 لـ255.</p>
+      </details>
+      <details class="qa">
+        <summary>صورة 800×600 بثلاث بايت للبكسل، حجمها كام ميجابايت تقريبًا؟</summary>
+        <p>1,440,000 بايت، نقسم على 1024 يبقى 1406 كيلوبايت، ونقسم تاني على 1024 يبقى حوالي 1.37 ميجابايت.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/sec2-t2-data">اللي بعده: تمثيل البيانات وتخزينها</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — برنامج صغير من اللي اتعلمته</title>
+<meta name="description" content="Satro — برنامج صغير من اللي اتعلمته: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/lesson-9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — برنامج صغير من اللي اتعلمته">
+<meta property="og:description" content="Satro — برنامج صغير من اللي اتعلمته: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/lesson-9">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — برنامج صغير من اللي اتعلمته">
+<meta name="twitter:description" content="Satro — برنامج صغير من اللي اتعلمته: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · lesson 09</div>
+  </header>
+
+  <main>
+    <div class="step-label">09 / شوف الأول</div>
+    <h1>جمع اللي اتعلمته في برنامج صغير</h1>
+    <p class="lead">ده برنامج صغير بيطلّع الأرقام الكبيرة من قايمة، وبعدين يجمعهم كلهم. دوس شغّل وشوف.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="python"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب كود بايثون هنا">numbers = [5, 12, 7]
+total = 0
+for n in numbers:
+    if n &gt; 10:
+        print(n)
+    total = total + n
+print(total)</textarea>
+
+      <div class="actions">
+        <button id="run" type="button" data-state="loading" aria-disabled="true">بجهّز بايثون…</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p id="status">بجهّز بايثون… أول مرة بس، التحميل ممكن ياخد شوية.</p>
+      </div>
+
+      <div class="input-row" id="inputRow" hidden>
+        <label for="inputValue">لو الكود بياخد <code>input</code>، اكتب القيمة هنا الأول</label>
+        <input id="inputValue" type="text" dir="auto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText">بجهّز بايثون…</p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">for n in numbers:</span>
+      <p>بيلف على الأرقام واحد واحد، زي درس القايمة.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">if n &gt; 10:</span>
+      <p>جوه اللفة، بيسأل: الرقم ده أكبر من 10؟ لو آه بيطبعه.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">total = total + n</span>
+      <p>السطر ده بره <code>if</code>، فبيجمع كل الأرقام في كل لفة.</p>
+    </div>
+
+    <p style="margin-top:14px">السطر اللي جوه <code>if</code> بيتنفّذ لما الشرط يبقى صح، والسطر اللي بره <code>if</code> بيتنفّذ في كل لفة.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>من السطور للبرنامج</h3>
+    <p>أي برنامج تلات حاجات: دخل، معالجة، ناتج. في الدرس ده الدخل مكتوب جوه الكود، وبعد كذا درس هتاخده من المستخدم.</p>
+    <h3>قسّم المشكلة قبل ما تكتب</h3>
+    <p>برنامج الدرجات: خزّن الدرجات، احسب المجموع، احسب المعدل، حدد التقدير، اطبع التقرير. كل خطوة سطر أو اتنين، وبالترتيب ده الكود بيطلع صح من أول مرة.</p>
+    <h3>اختبر بحالات غريبة</h3>
+    <p>جرّب قايمة فاضية، وقايمة فيها درجة واحدة، ودرجات كلها عالية، ودرجة صفر. أغلب الأخطاء بتظهر في الحالات دي مش في الحالة العادية.</p>
+    <h3>الطباعة المنظمة</h3>
+    <p><code>print("المجموع:", total)</code> بتطبع النص وبعده القيمة وبينهم مسافة. لما تعمل تقرير، خلي كل سطر يوضح إيه الرقم اللي جنبه.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. تقرير درجات كامل</p>
+      <pre class="ex-code" dir="ltr">grades = [80, 90, 100]
+total = 0
+for g in grades:
+    total = total + g
+average = total / len(grades)
+print(&quot;المجموع:&quot;, total)
+print(&quot;المعدل:&quot;, average)
+if average &gt;= 90:
+    print(&quot;التقدير: امتياز&quot;)
+elif average &gt;= 75:
+    print(&quot;التقدير: جيد جدا&quot;)
+elif average &gt;= 50:
+    print(&quot;التقدير: مقبول&quot;)
+else:
+    print(&quot;التقدير: راسب&quot;)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">المجموع: 270
+المعدل: 90.0
+التقدير: امتياز</pre>
+      <p class="ex-text">خمس خطوات بالترتيب: قايمة، مجموع، معدل، تقدير، طباعة. غير أي درجة في القايمة وهتلاقي التقرير اتغير كله لوحده.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. عدّ الناجحين</p>
+      <pre class="ex-code" dir="ltr">grades = [40, 70, 90, 55]
+passed = 0
+for g in grades:
+    if g &gt;= 50:
+        passed = passed + 1
+print(passed)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">3</pre>
+      <p class="ex-text">عدّاد بيزيد واحد بس لما الشرط يطلع صح. تلات درجات عدّت الخمسين، فالناتج 3.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. أعلى وأقل بـ max و min</p>
+      <pre class="ex-code" dir="ltr">grades = [40, 70, 90, 55]
+print(max(grades))
+print(min(grades))</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">90
+40</pre>
+      <p class="ex-text">بدل ما تكتب لفة كاملة، بايثون جاهزة. استخدم الجاهز إلا لو انت بتتعلم إزاي بيشتغل.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">grades = []
+average = sum(grades) / len(grades)</code></p>
+      <p class="mistake-why">قايمة فاضية = قسمة على صفر = <code>ZeroDivisionError</code>. افحص العدد قبل القسمة.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">if len(grades) &gt; 0:
+    average = sum(grades) / len(grades)</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">average = total / len(grades)
+total = 0
+for g in grades:
+    total = total + g</code></p>
+      <p class="mistake-why">حسبت المعدل قبل ما تحسب المجموع. الترتيب في البرنامج مش تفاصيل، هو اللي بيحدد النتيجة.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">total = 0
+for g in grades:
+    total = total + g
+average = total / len(grades)</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">if average &gt;= 90:
+print(&quot;امتياز&quot;)</code></p>
+      <p class="mistake-why">السطر جوه الشرط لازم يبدأ بمسافة، وإلا بايثون بتطلع خطأ في السطر ده.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">if average &gt;= 90:
+    print(&quot;امتياز&quot;)</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>زوّد <code>20</code> في القايمة وشغّل، وشوف الرقم 20 طلع لوحده.</li>
+      <li>غيّر <code>10</code> لـ <code>6</code> وشغّل.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اطبع تقرير فيه أعلى درجة وأقل درجة والمعدل.</li>
+      <li>اطبع عدد اللي جابوا أقل من 50.</li>
+      <li>غيّر القايمة لدرجاتك الحقيقية وشوف التقدير.</li>
+      <li>ضيف سطر يطبع عدد المواد.</li>
+    </ol>
+
+
+    <section class="ask-box" id="askBox" data-lesson="9">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="9"></div>
+
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/lesson-10">الدرس اللي بعده: الدوال</a>
+      <a class="nav-back" href="/">كل الدروس</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script><script src="/codemirror/lib/codemirror.js"></script><script src="/codemirror/mode/python/python.js"></script><script src="/codemirror/mode/javascript/javascript.js"></script><script src="/codemirror/mode/css/css.js"></script><script src="/codemirror/mode/xml/xml.js"></script><script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script><script src="/codemirror/addon/edit/closebrackets.js"></script><script src="/codemirror/addon/edit/matchbrackets.js"></script><script src="/cm-setup.js?v=20261214n"></script><script src="app.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

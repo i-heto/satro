@@ -1,0 +1,49 @@
+/* Satro — CodeMirror theme in the site's dark palette. */
+.cm-s-satro.CodeMirror {
+    background: var(--panel-2, #0c0c0e);
+    color: var(--ink, #e9e7e4);
+    font-family: var(--mono, ui-monospace, monospace);
+    font-size: 15px;
+    line-height: 1.7;
+    height: auto;
+    min-height: 168px;
+    border: 0;
+    border-radius: 0;
+    padding: 6px 0;
+}
+.cm-s-satro .CodeMirror-gutters {
+    background: var(--panel-2, #0c0c0e);
+    border-right: 1px solid var(--line, #232327);
+    color: var(--ink-faint, #6d6b6b);
+}
+.cm-s-satro .CodeMirror-linenumber { color: var(--ink-faint, #6d6b6b); }
+.cm-s-satro .CodeMirror-cursor { border-left: 2px solid var(--ink, #e9e7e4); }
+.cm-s-satro .CodeMirror-selected { background: #26262c; }
+.cm-s-satro .CodeMirror-line::selection,
+.cm-s-satro .CodeMirror-line > span::selection,
+.cm-s-satro .CodeMirror-line > span > span::selection { background: #26262c; }
+.cm-s-satro .CodeMirror-activeline-background { background: #131317; }
+.cm-s-satro .CodeMirror-matchingbracket { color: #9fe0bd; outline: 1px solid #3a4a41; }
+
+/* python + javascript */
+.cm-s-satro .cm-keyword { color: #d79a6a; }
+.cm-s-satro .cm-def { color: #8fc7e8; }
+.cm-s-satro .cm-variable { color: var(--ink, #e9e7e4); }
+.cm-s-satro .cm-variable-2 { color: #c8b3e0; }
+.cm-s-satro .cm-property { color: #8fc7e8; }
+.cm-s-satro .cm-operator { color: #cfcdc9; }
+.cm-s-satro .cm-number { color: #9fe0bd; }
+.cm-s-satro .cm-string, .cm-s-satro .cm-string-2 { color: #b8d98a; }
+.cm-s-satro .cm-comment { color: #6d6b6b; font-style: italic; }
+.cm-s-satro .cm-builtin { color: #e0c37a; }
+.cm-s-satro .cm-atom { color: #d79a6a; }
+
+/* html + css */
+.cm-s-satro .cm-tag { color: #d79a6a; }
+.cm-s-satro .cm-attribute { color: #e0c37a; }
+.cm-s-satro .cm-qualifier { color: #8fc7e8; }
+.cm-s-satro .cm-bracket { color: #a3a1a0; }
+.cm-s-satro .cm-error { color: #c9715f; }
+
+/* the page already draws the card, so the editor sits inside it without a frame */
+.cm-s-satro + .CodeMirror { border-radius: 0; }

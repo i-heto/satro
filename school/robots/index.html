@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — الروبوت</title>
+<meta name="description" content="Satro — الروبوت: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/robots">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — الروبوت">
+<meta property="og:description" content="Satro — الروبوت: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/robots">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — الروبوت">
+<meta name="twitter:description" content="Satro — الروبوت: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · prep 1 · 10/12</div>
+  </header>
+  <main>
+    <div class="step-label">إعدادي 1 · الترم الأول · الدرس 10 من 12</div>
+    <h1>الروبوت</h1>
+    <p class="lead">الروبوت مش رجل حديد. هو حسّاسات + وحدة تحكم + محركات، وبرنامج بيربطهم ببعض.</p>
+
+    <h2>مكونات الروبوت</h2>
+    <ul>
+      <li><strong>الحسّاسات:</strong> عشان يعرف حواليه إيه (مسافة، لون، حرارة، كاميرا).</li>
+      <li><strong>وحدة التحكم:</strong> عقل صغير (متحكم زي Arduino) بينفّذ البرنامج.</li>
+      <li><strong>المحركات (Actuators):</strong> موتورات وعجلات وأذرع، بتنفّذ الحركة.</li>
+      <li><strong>مصدر الطاقة:</strong> بطارية أو وصلة كهربا.</li>
+      <li><strong>الجسم:</strong> الهيكل اللي شايل كل ده.</li>
+    </ul>
+
+    <h2>إزاي بيفكر؟</h2>
+    <p>ببرنامج على ثلاث حلقات: يقرا الحسّاس، يقرر، ينفّذ. لو المسافة قدامه أقل من 20 سنتي، يوقف ويلف يمين. غير كده يكمل. الحلقة دي بتتكرر عشرات المرات في الثانية، وده اللي بيخليه يبان ذكي وهو بيمشي في أوضة فيها كراسي.</p>
+
+    <h2>أنواعه</h2>
+    <table class="tbl">
+      <tr><th>النوع</th><th>بيشتغل فين</th><th>مثال</th></tr>
+      <tr><td>صناعي</td><td>المصانع</td><td>ذراع بيركّب أجزاء بدقة</td></tr>
+      <tr><td>طبي</td><td>العمليات</td><td>ذراع جراحي بيتحكم فيه الدكتور</td></tr>
+      <tr><td>خدمة</td><td>البيوت والمطاعم</td><td>مكنسة كهربائية ذاتية الحركة</td></tr>
+      <tr><td>تعليمي</td><td>المدارس</td><td>روبوت بيتبرمج على خطوات</td></tr>
+      <tr><td>استكشاف</td><td>أماكن خطرة</td><td>روبوت بيدخل تحت الأنقاض</td></tr>
+    </table>
+
+    <h2>ليه مهم؟</h2>
+    <p>بياخد الشغل اللي فيه خطر أو تكرار أو دقة عالية: تفكيك قنبلة، اللحام في مصنع، عمليات جراحية دقيقة. ومش بياخد أجازة ولا بيتعب. بس القرار الأخلاقي والمهم لسه على الإنسان: مين المسؤول لو الروبوت غلط؟</p>
+
+    <h2>وعلاقته بالبرمجة إيه؟</h2>
+    <p>الروبوت جسم، البرنامج هو العقل. نفس فكرة الكود اللي بتكتبه في المتصفح: خطوات مرتبة، شروط، وتكرار. الفرق إن المخرجات بتبقى حركة في العالم الحقيقي مش سطر على الشاشة.</p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>اذكر أربع مكونات للروبوت.</summary>
+        <p>حسّاسات، وحدة تحكم، محركات (محركات حركة)، ومصدر طاقة، وجسم.</p>
+      </details>
+      <details class="qa">
+        <summary>ليه الروبوت مهم في المصانع؟</summary>
+        <p>لأنه بيعمل شغل متكرر بدقة عالية ومن غير تعب، وفي أماكن خطرة على الإنسان.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/scratch">اللي بعده: برنامج سكراتش</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

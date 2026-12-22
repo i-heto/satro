@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — شرطين مع بعض: and و or</title>
+<meta name="description" content="Satro — شرطين مع بعض: and و or: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/lesson-4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — شرطين مع بعض: and و or">
+<meta property="og:description" content="Satro — شرطين مع بعض: and و or: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/lesson-4">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — شرطين مع بعض: and و or">
+<meta name="twitter:description" content="Satro — شرطين مع بعض: and و or: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · lesson 04</div>
+  </header>
+
+  <main>
+    <div class="step-label">04 / شوف الأول</div>
+    <h1>شرطين مع بعض</h1>
+    <p class="lead">الكود ده بيسأل سؤالين مرة واحدة. دوس شغّل وشوف هو دخل ولا لأ.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="python"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب كود بايثون هنا">age = 20
+has_ticket = True
+if age &gt;= 18 and has_ticket:
+    print(&quot;ادخل&quot;)
+else:
+    print(&quot;ممنوع&quot;)</textarea>
+
+      <div class="actions">
+        <button id="run" type="button" data-state="loading" aria-disabled="true">بجهّز بايثون…</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p id="status">بجهّز بايثون… أول مرة بس، التحميل ممكن ياخد شوية.</p>
+      </div>
+
+      <div class="input-row" id="inputRow" hidden>
+        <label for="inputValue">لو الكود بياخد <code>input</code>، اكتب القيمة هنا الأول</label>
+        <input id="inputValue" type="text" dir="auto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText">بجهّز بايثون…</p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">and</span>
+      <p>الكلمة <code>and</code> معناها «و». لازم الشرطين يبقوا صح مع بعض عشان الكود ينفّذ.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">or</span>
+      <p>الكلمة <code>or</code> معناها «أو». كفاية شرط واحد يبقى صح.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">has_ticket = True</span>
+      <p>ده متغير فيه <code>True</code> أو <code>False</code> بس. True يعني آه، و False يعني لأ.</p>
+    </div>
+
+    <p style="margin-top:14px">لو غيّرت <code>True</code> لـ <code>False</code>، الشرط هيبقى غلط، والكود هيطبع «ممنوع».</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>ليه بنجمع شرطين</h3>
+    <p>ساعات القرار مش بيعتمد على حاجة واحدة. «ادخل» محتاجة سن مناسب ومعاك تذكرة. هنا بتستخدم <code>and</code>، ومعناها «و»: لازم الاتنين صح.</p>
+    <p><code>or</code> معناها «أو»: يكفي واحد فيهم صح عشان الشرط كله يبقى صح. لو الاتنين غلط، يبقى غلط.</p>
+    <h3>not بتقلب الحالة</h3>
+    <p><code>not</code> بتحطها قبل الشرط فتقلبه: <code>not True</code> بقت False. مفيدة لما الحالة اللي بتفحصها هي الحالة الغلط، زي «مش مسجل».</p>
+    <h3>بايثون بتوقف بدري</h3>
+    <p>في <code>and</code>، لو أول جزء طلع غلط، بايثون مش بتكمل تفحص الباقي لأن النتيجة اتحددت. وفي <code>or</code>، لو أول جزء طلع صح، بتوقف عنده. ده اسمه التقييم القصير، وساعات بيوفر وقت، وساعات بيخفي خطأ لو الجزء التاني فيه مشكلة.</p>
+    <h3>الأقواس لما تخلط</h3>
+    <p>لو خلطت <code>and</code> مع <code>or</code> في نفس الشرط، حط أقواس توضح اللي انت عايزه. بايثون بتقيّم <code>and</code> الأول، لكن الأقواس بتخلي الكود مقروء ومضمون.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. شرطين لازم يبقوا صح</p>
+      <pre class="ex-code" dir="ltr">age = 20
+has_ticket = True
+if age &gt;= 18 and has_ticket:
+    print(&quot;ادخل&quot;)
+else:
+    print(&quot;ممنوع&quot;)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">ادخل</pre>
+      <p class="ex-text">الشرطين صح مع بعض: السن 20 وتاني شرط True. لو غيّرت <code>has_ticket</code> لـ <code>False</code>، هيطبع «ممنوع».</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. يكفي واحد صح</p>
+      <pre class="ex-code" dir="ltr">day = &quot;الجمعة&quot;
+if day == &quot;الجمعة&quot; or day == &quot;السبت&quot;:
+    print(&quot;أجازة&quot;)
+else:
+    print(&quot;يوم دراسة&quot;)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">أجازة</pre>
+      <p class="ex-text">أول جزء طلع صح، فبايثون وقفت عنده وطبعت «أجازة» من غير ما تفحص التاني.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. not بتقلب</p>
+      <pre class="ex-code" dir="ltr">logged_in = False
+if not logged_in:
+    print(&quot;سجل دخول الأول&quot;)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">سجل دخول الأول</pre>
+      <p class="ex-text"><code>not False</code> بقت True، فالشرط اتنفّذ.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">if age &gt;= 18 and &lt;= 60:</code></p>
+      <p class="mistake-why">كل جزء من الشرط لازم يبقى شرط كامل لوحده. بايثون مش بتفهم <code>&lt;= 60</code> لوحده.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">if age &gt;= 18 and age &lt;= 60:</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">if name == &quot;هيتو&quot; or &quot;يوسف&quot;:</code></p>
+      <p class="mistake-why">الجزء التاني نص مش شرط، والنص اللي فيه حروف بيتحسب صح دايمًا، فالشرط كله بيبقى صح لكل الناس.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">if name == &quot;هيتو&quot; or name == &quot;يوسف&quot;:</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">if age &gt;= 18 and has_ticket = True:</code></p>
+      <p class="mistake-why">علامة <code>=</code> للتعيين مش للمقارنة، جوه الشرط لازم <code>==</code>. والأحسن تكتب المتغير لوحده لأنه True أصلاً.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">if age &gt;= 18 and has_ticket:</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>غيّر <code>True</code> لـ <code>False</code> وشغّل.</li>
+      <li>رجّع <code>True</code>، وغيّر <code>and</code> لـ <code>or</code>، وشغّل وشوف النتيجة اتغيرت إزاي.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اطبع «تقدر تدخل» لو السن 18 أو أكبر ومعاك تذكرة.</li>
+      <li>اطبع «أجازة» لو اليوم جمعة أو سبت، وغير كده «يوم دراسة».</li>
+      <li>اعمل متغير <code>logged_in = False</code> واطبع «سجل دخول الأول» بـ <code>not</code>.</li>
+      <li>جرّب تحط <code>and</code> مكان <code>or</code> في مثال الأجازة، وشوف النتيجة اتغيرت ليه.</li>
+    </ol>
+
+
+    <section class="ask-box" id="askBox" data-lesson="4">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="4"></div>
+
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/lesson-5">الدرس اللي بعده: التكرار بـ while</a>
+      <a class="nav-back" href="/">كل الدروس</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script><script src="/codemirror/lib/codemirror.js"></script><script src="/codemirror/mode/python/python.js"></script><script src="/codemirror/mode/javascript/javascript.js"></script><script src="/codemirror/mode/css/css.js"></script><script src="/codemirror/mode/xml/xml.js"></script><script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script><script src="/codemirror/addon/edit/closebrackets.js"></script><script src="/codemirror/addon/edit/matchbrackets.js"></script><script src="/cm-setup.js?v=20261214n"></script><script src="app.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

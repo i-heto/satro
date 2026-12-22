@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — التنبؤ باستخدام نموذج الذكاء الاصطناعي</title>
+<meta name="description" content="Satro — التنبؤ باستخدام نموذج الذكاء الاصطناعي: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/predict-model">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — التنبؤ باستخدام نموذج الذكاء الاصطناعي">
+<meta property="og:description" content="Satro — التنبؤ باستخدام نموذج الذكاء الاصطناعي: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/predict-model">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — التنبؤ باستخدام نموذج الذكاء الاصطناعي">
+<meta name="twitter:description" content="Satro — التنبؤ باستخدام نموذج الذكاء الاصطناعي: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · prep 3 · 03/06</div>
+  </header>
+  <main>
+    <div class="step-label">إعدادي 3 · الترم الأول · الدرس 3 من 6</div>
+    <h1>التنبؤ باستخدام نموذج الذكاء الاصطناعي</h1>
+    <p class="lead">التنبؤ هو أشهر استخدام للذكاء الاصطناعي، وأكتر استخدام بيتفهم غلط.</p>
+
+    <h2>إزاي بيتنبأ؟</h2>
+    <p>بناخد بيانات فيها الماضي والنتيجة اللي حصلت فعلًا (زي درجات طالب وحضوره ونتيجته). الموديل بيتعلم العلاقة بين المدخلات والنتيجة، وبعدها بيدّي توقع لحالة جديدة ما شفهاش.</p>
+
+    <h2>المدخلات اسمها خصائص (Features)</h2>
+    <p>اختيار الخصائص هو نص الشغل. لو بتتوقع نتيجة طالب، الخصائص المعقولة: درجات الشهر، نسبة الحضور، عدد ساعات المذاكرة. الخصائص الغلط (زي لون الحقيبة) بتخلي الموديل يتعلم علاقة مش حقيقية، وده اسمه ارتباط زائف.</p>
+
+    <h2>نسبة الثقة</h2>
+    <p>الموديل بيطلع رقم من 0 لـ 1 معناه مدى ثقته. «احتمال المطر 70%» مش معناه هتمطر أكيد، ومعناه إن في ظروف شبه دي، المطر حصل في 7 من كل 10 مرات. القرار بعد كده بيتخد بالأرقام دي: هل أطلع بالشمسية ولا لأ؟</p>
+
+    <h2>أخطاء شائعة</h2>
+    <ul>
+      <li>بيانات قديمة جدًا أو من مكان مختلف: التوقع بيبقى غلط.</li>
+      <li>الاعتماد على موديل في قرار مهم من غير مراجعة بشرية.</li>
+      <li>خلط الارتباط بالسببية: إن حاجتين بيحصلوا مع بعض مش معناه إن واحدة سبب التانية.</li>
+      <li>تجاهل الغلط: لازم نعرف الموديل بيغلط كام في المية، وفين بالظبط.</li>
+    </ul>
+
+    <h2>تجربة عملية بسيطة</h2>
+    <p>تقدر تعمل موديل تنبؤ بدائي بالكود: خد بياناتك القديمة، احسب متوسط، واعتبره توقعك. ده أبسط شكل من أشكال التنبؤ الإحصائي، وفهمه بيسهّل فهم الموديلات الكبيرة. درس تحليل البيانات على Satro بيعمل الحسابات دي بالكود.</p>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/lesson-26">تحليل بيانات بسيط</a> · <a href="/lesson-31">جدول بيانات صغير</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه معنى «احتمال المطر 70%»؟</summary>
+        <p>إن في ظروف مشابهة، المطر حصل في حوالي 7 من كل 10 حالات، فهو توقع احتمالي مش مؤكد.</p>
+      </details>
+      <details class="qa">
+        <summary>ليه اختيار الخصائص مهم؟</summary>
+        <p>لأن الخصائص الغلط بتخلي الموديل يتعلم علاقات مش حقيقية، فتطلع توقعات غلط.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/ai-ip-rights">اللي بعده: الذكاء الاصطناعي وحقوق الملكية الفكرية</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

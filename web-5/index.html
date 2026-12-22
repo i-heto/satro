@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — مشروع: صفحة تعريف بنفسك</title>
+<meta name="description" content="Satro — مشروع: صفحة تعريف بنفسك: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/web-5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — مشروع: صفحة تعريف بنفسك">
+<meta property="og:description" content="Satro — مشروع: صفحة تعريف بنفسك: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/web-5">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — مشروع: صفحة تعريف بنفسك">
+<meta name="twitter:description" content="Satro — مشروع: صفحة تعريف بنفسك: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">web · lesson 05</div>
+  </header>
+
+  <main>
+    <div class="step-label">مسار الويب · 05 / 14</div>
+    <h1>اعمل صفحة تعريف بنفسك</h1>
+    <p class="lead">الصفحة دي فيها كل حاجة اتعلمتها: هيكل، عناوين، قايمة، وألوان. عدّل فيها باللي يخصك.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="htmlmixed"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب الكود هنا">&lt;!doctype html&gt;
+&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;تعريف بنفسي&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      background: #101014;
+      color: #f2f2f2;
+      font-family: sans-serif;
+      padding: 20px;
+      max-width: 520px;
+    }
+    h1 { color: #7dd3fc; font-size: 26px; margin-bottom: 4px; }
+    .sub { color: #9a9aa5; margin-top: 0; }
+    ul { padding-inline-start: 20px; line-height: 2; }
+    .box {
+      background: #1b1b22;
+      border: 1px solid #3a3a45;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 16px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;اسمك هنا&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot;&gt;طالب في الصف الثالث الإعدادي&lt;/p&gt;
+
+  &lt;h2&gt;عني&lt;/h2&gt;
+  &lt;p&gt;بحب الكمبيوتر، وبتعلم برمجة في وقت فراغي.&lt;/p&gt;
+
+  &lt;div class=&quot;box&quot;&gt;
+    &lt;h2&gt;مهاراتي&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;HTML و CSS&lt;/li&gt;
+      &lt;li&gt;بايثون أساسيات&lt;/li&gt;
+      &lt;li&gt;سكراتش&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+
+      <div class="actions">
+        <button id="run" type="button">شغّل الكود</button>
+        <p id="status">عدّل الكود ودوس «شغّل الكود» عشان تشوف الصفحة تحت.</p>
+      </div>
+
+      <div class="output">
+        <div class="label">preview</div>
+        <iframe id="preview" class="preview" title="معاينة الصفحة" sandbox="allow-scripts"></iframe>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">max-width: 520px</span>
+      <p>عرض محدود، عشان السطور ما تبقاش طويلة وصعبة على العين.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">class=&quot;sub&quot;</span>
+      <p>كلاس بيدّي نفس التنسيق لعناصر كتير.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">&lt;div class=&quot;box&quot;&gt;</span>
+      <p>صندوق بيجمع حاجة مع بعض، زي قسم المهارات.</p>
+    </div>
+
+    <p style="margin-top:14px">الصفحة دي جاهزة تنشرها. لو عايز، كمّلها بعدين بمشروع تصميم موقع كامل.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>المشروع بيجمع اللي اتعلمته</h3>
+    <p>الصفحة اللي في المحرر فيها كل حاجة من الدروس اللي فاتت: هيكل كامل، عنوان رئيسي، عنوان فرعي، فقرة تعريف، قايمة مهارات، وكل ده متنسّق بـ CSS. الشغل بتاعك إنك تحوّلها لصفحتك انت.</p>
+    <h3>ليه class مش وسم</h3>
+    <p>العنوان الفرعي مكتوب <code>&lt;p class="sub"&gt;</code>، والتنسيق على <code>.sub</code>. لو كان التنسيق على <code>p</code> كان هيأثر على كل الفقرات. الكلاس بيخليك تنسّق حاجة واحدة بس.</p>
+    <p>نفس الفكرة في <code>.box</code>: صندوق فيه عنوان وقايمة، وليه خلفية وإطار وزوايا مدوّرة. ده أول مكوّن (component) بتعمله بإيدك.</p>
+    <h3>التنسيق بيتورّث</h3>
+    <p>اللون والخط اللي على <code>body</code> بيتورّث لكل اللي جواه. اللي بتغيّره في <code>h1</code> أو <code>.sub</code> بيغلب الوراثة، لأن القاعدة الأقرب للعنصر هي اللي بتفوز.</p>
+    <h3>الصفحة دي قابلة للنشر</h3>
+    <p>مفيش أي حاجة ناقصة عشان الصفحة تبقى موقع حقيقي: هيكل، محتوى، وتنسيق. اللي فاضل هو الكلام بتاعك انت: اسمك، وصفك في سطر، ومهاراتك الحقيقية.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. صف فرعي رمادي تحت الاسم</p>
+      <pre class="ex-code" dir="ltr">&lt;h1&gt;منى&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;طالبة في الصف الثالث الإعدادي&lt;/p&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر</p>
+      <pre class="ex-out" dir="rtl">الاسم بخط كبير أزرق، وتحته سطر صغير رمادي قريب منه.</pre>
+      <p class="ex-text">السطر الرمادي مش عنوان، عشان كده <code>p</code> بكلاس مش <code>h2</code>. الشكل بيقول للمتصفح ومحرك البحث إن ده وصف، مش قسم جديد.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. صندوق المهارات</p>
+      <pre class="ex-code" dir="ltr">&lt;div class=&quot;box&quot;&gt;
+  &lt;h2&gt;مهاراتي&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;HTML و CSS&lt;/li&gt;
+    &lt;li&gt;بايثون أساسيات&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر</p>
+      <pre class="ex-out" dir="rtl">صندوق بخلفية غامقة وإطار وزوايا مدوّرة، جواه عنوان وقايمة بنقط.</pre>
+      <p class="ex-text"><code>div</code> ملهوش معنى لوحده، هو بس علبة بتجمع حاجات مع بعض عشان تنسّقها كوحدة. <code>.box</code> هو اللي بيديه الشكل.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. المسافة بين العنوان والوصف</p>
+      <pre class="ex-code" dir="ltr">&lt;style&gt;
+  h1 { margin-bottom: 4px; }
+  .sub { margin-top: 0; }
+&lt;/style&gt;
+&lt;h1&gt;منى&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;طالبة&lt;/p&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر</p>
+      <pre class="ex-out" dir="rtl">الاسم والوصف قريبين من بعض، مش فيهم فراغ كبير.</pre>
+      <p class="ex-text">العنوان والفقرة ليهم مسافة افتراضية من المتصفح. <code>margin-bottom: 4px</code> على العنوان و<code>margin-top: 0</code> على الوصف بيخلّيهم سطرين متلزقين زي العناوين الحقيقية.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">&lt;h1 class=&quot;sub&quot;&gt;منى&lt;/h1&gt;</code></p>
+      <p class="mistake-why">لو حطيت كلاس الوصف على العنوان، العنوان هياخد لون وحجم الوصف، وهيخسر شكله كعنوان. الكلاس بيتحط على العنصر اللي شكله مناسب لدوره.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">&lt;p class=&quot;sub&quot;&gt;طالبة&lt;/p&gt;</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">&lt;ul&gt;
+  &lt;li&gt;HTML و CSS
+  &lt;li&gt;بايثون أساسيات
+&lt;/ul&gt;</code></p>
+      <p class="mistake-why">كل <code>li</code> لازم يتقفل. المتصفح ساعات بيصلّحها، بس القايمة بتطلع بمسافات غريبة على المتصفحات التانية.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">&lt;ul&gt;
+  &lt;li&gt;HTML و CSS&lt;/li&gt;
+  &lt;li&gt;بايثون أساسيات&lt;/li&gt;
+&lt;/ul&gt;</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">&lt;div class=&quot;box&quot;&gt;
+  &lt;p&gt;مهاراتي&lt;/p&gt;
+&lt;/div&gt;</code></p>
+      <p class="mistake-why">جوه الصندوق محتاج عنوان <code>h2</code> مش فقرة، عشان القارئ يلاقي أقسام الصفحة. الفقرة بتخلي كل حاجة كلام واحد متلزق.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">&lt;div class=&quot;box&quot;&gt;
+  &lt;h2&gt;مهاراتي&lt;/h2&gt;
+&lt;/div&gt;</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>اكتب اسمك، وصفك في سطر، ومهاراتك الحقيقية.</li>
+      <li>غيّر لون العنوان للون تاني وشوف الفرق.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اكتب اسمك، وصفك في سطر، ومهاراتك الحقيقية بدل اللي في المحرر.</li>
+      <li>غيّر لون العنوان للون تاني، وشوف الصفحة اتغيرت إزاي.</li>
+      <li>زوّد صندوق تاني اسمه «حاجات بحبها» وجواه قايمة تلاتة.</li>
+      <li>غيّر <code>max-width</code> لـ 360px وشغّل، وشوف الفرق في عرض الصفحة.</li>
+    </ol>
+
+    <section class="ask-box" id="askBox" data-lesson="36">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="36"></div>
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/web-6">اللي بعده: جافاسكريبت: أول سطر</a>
+      <a class="nav-back" href="/web">كل دروس مسار الويب</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="/codemirror/lib/codemirror.js"></script>
+<script src="/codemirror/mode/python/python.js"></script>
+<script src="/codemirror/mode/javascript/javascript.js"></script>
+<script src="/codemirror/mode/css/css.js"></script>
+<script src="/codemirror/mode/xml/xml.js"></script>
+<script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+<script src="/codemirror/addon/edit/closebrackets.js"></script>
+<script src="/codemirror/addon/edit/matchbrackets.js"></script>
+<script src="/cm-setup.js?v=20261214n"></script>
+<script src="account.js?v=20261214n"></script><script src="html-web.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+</body>
+</html>

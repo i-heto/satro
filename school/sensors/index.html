@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — أجهزة الاستشعار</title>
+<meta name="description" content="Satro — أجهزة الاستشعار: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/sensors">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — أجهزة الاستشعار">
+<meta property="og:description" content="Satro — أجهزة الاستشعار: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/sensors">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — أجهزة الاستشعار">
+<meta name="twitter:description" content="Satro — أجهزة الاستشعار: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · prep 1 · 09/12</div>
+  </header>
+  <main>
+    <div class="step-label">إعدادي 1 · الترم الأول · الدرس 9 من 12</div>
+    <h1>أجهزة الاستشعار</h1>
+    <p class="lead">من غير حسّاسات، الجهاز أطرش وأعمى: مش عارف حواليه إيه، فمش عارف يقرر.</p>
+
+    <h2>يعني إيه حسّاس؟</h2>
+    <p>جهاز الاستشعار (Sensor) قطعة بتحس بحاجة في البيئة وتحوّلها لإشارة كهربية. الكمبيوتر مابيشوفش ومابيسمعش، الحسّاس هو اللي بيوصّله الخبر: النور قوي، الحرارة عليت، في حد قدامي، المسافة متر.</p>
+
+    <h2>أنواع بتشوفها كل يوم</h2>
+    <table class="tbl">
+      <tr><th>الحسّاس</th><th>بيقيس</th><th>فين</th></tr>
+      <tr><td>حسّاس الضوء</td><td>شدة الإضاءة</td><td>سطوع شاشة الموبايل، نور الشارع</td></tr>
+      <tr><td>حسّاس الحرارة</td><td>درجة الحرارة</td><td>التكييف، الثلاجة، الترمومتر الرقمي</td></tr>
+      <tr><td>حسّاس الحركة PIR</td><td>حركة في المكان</td><td>كشافات الحمامات، إنذار السرقة</td></tr>
+      <tr><td>حسّاس المسافة (Ultrasonic)</td><td>بُعد أي حاجة</td><td>الرادار الخلفي في العربية، الروبوت</td></tr>
+      <tr><td>حسّاس الرطوبة</td><td>مية في الهوا أو الأرض</td><td>الري الذكي، محطات الأرصاد</td></tr>
+      <tr><td>حسّاس البصمة</td><td>خطوط صباعك</td><td>فتح الموبايل والباب</td></tr>
+    </table>
+
+    <h2>الدورة: إدخال ← معالجة ← إخراج</h2>
+    <p>الحسّاس بيدي إدخال، والبرنامج بيعالج، والمخرج بيبقى حاجة بتعملها: لمبة تنوّر، موتور يلف، شاشة تكتب، أو صوت. لو الحسّاس قرا حرارة 30 والبرنامج مبرمج يفتح المروحة عند 28، المروحة هتفتح لوحدها. ده بالظبط اللي بيحصل في البيت الذكي.</p>
+
+    <h2>في الموبايل اللي في إيدك</h2>
+    <p>فيه أكتر من عشرة حسّاسات: ضوء، تقارب (بيفصل الشاشة لما تحطه على ودنك)، جيروسكوب بيلف الشاشة، مقياس تسارع بيعدي خطواتك، بصمة، وحسّاس مغناطيسي للبوصلة. كلها بتغذي تطبيقات بتستخدمها من غير ما تحس.</p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه وظيفة الحسّاس؟</summary>
+        <p>إنه يحس بحاجة في البيئة (نور، حرارة، حركة، مسافة) ويحوّلها لإشارة كهربية البرنامج يقدر يقراها.</p>
+      </details>
+      <details class="qa">
+        <summary>مثال لدورة إدخال ومعالجة وإخراج في البيت الذكي؟</summary>
+        <p>حسّاس حرارة يقرا 30 درجة، البرنامج يلاقيها أعلى من الحد، فيشغّل المروحة.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/robots">اللي بعده: الروبوت</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

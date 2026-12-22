@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — جافاسكريبت: التعليقات (الكومنت)</title>
+<meta name="description" content="Satro — جافاسكريبت: التعليقات (الكومنت): درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/web-13">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — جافاسكريبت: التعليقات (الكومنت)">
+<meta property="og:description" content="Satro — جافاسكريبت: التعليقات (الكومنت): درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/web-13">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — جافاسكريبت: التعليقات (الكومنت)">
+<meta name="twitter:description" content="Satro — جافاسكريبت: التعليقات (الكومنت): درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">web · lesson 13</div>
+  </header>
+
+  <main>
+    <div class="step-label">مسار الويب · 13 / 14</div>
+    <h1>اكتب تعليقات تشرح كودك</h1>
+    <p class="lead">التعليق سطر المتصفح بيتجاهله. شوف الفرق بين // و /* */ في الكود ده.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="javascript"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب الكود هنا">// تعليق سطر واحد: من // لآخر السطر
+var price = 100; // السعر قبل الخصم
+
+/* تعليق
+   على أكتر من سطر
+   المتصفح بيتجاهله كله */
+var discount = 20;
+
+var total = price - discount;
+
+console.log(&quot;السعر بعد الخصم: &quot; + total);
+console.log(&quot;عدد الأسطر اللي بتتنفذ: 3&quot;);</textarea>
+
+      <div class="actions">
+        <button id="run" type="button">شغّل الكود</button>
+        <p id="status">جاهز. دوس «شغّل الكود».</p>
+      </div>
+
+      <div class="progress" id="progress" hidden><span></span></div>
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText"></p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">// تعليق</span>
+      <p>من // لآخر السطر، المتصفح مش بيقراه ولا بينفّذه.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">/* ... */</span>
+      <p>تعليق طويل على أكتر من سطر، بيتقفل بـ */</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">console.log</span>
+      <p>التعليق مش بيأثر على النتيجة، بس بيشرح الكود للي بيقراه.</p>
+    </div>
+
+    <p style="margin-top:14px">التعليق الكويس بيقول ليه، مش إيه. «بنخصم 20 لأن العرض ساري» أحسن من «بنخصم 20».</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>التعليق مش كود</h3>
+    <p>التعليق سطر أو أكتر المتصفح بيتجاهله بالكامل. مش بيتنفّذ، ومش بيظهر في الصفحة. فايدته إنه بيشرح ليك انت ولأي حد هيقرا الكود بعدك.</p>
+    <p>مش بس للجديد: بعد شهر هتفتح كودك ومش فاكر ليه حسبت الحاجة بالشكل ده. التعليق هو الرسالة اللي بتكتبها لنفسك بعدين.</p>
+    <h3>الشكلين</h3>
+    <p><code>//</code> بيعلّق من مكانه لآخر السطر. مناسب لسطر واحد قصير، وينفع تحطه في آخر سطر كود عشان يشرحه.</p>
+    <p><code>/* ... */</code> بيعلّق كل اللي بينهم، حتى لو على كذا سطر. مناسب لشرح طويل أو لتجربة سطر مؤقت.</p>
+    <h3>تعليق كويس بيقول ليه</h3>
+    <p>السطر <code>var total = price - discount;</code> بيقول إيه بيعمل. التعليق المفيد بيقول ليه: «بنخصم 20 لأن العرض ساري لآخر الشهر». اللي بيقرا الكود بيفهم القصد، مش بس الحساب.</p>
+    <h3>تعليق الكود مش بديل عن أسماء واضحة</h3>
+    <p>لو الاسم واضح (<code>priceBeforeDiscount</code>) ممكن تستغنى عن التعليق. لو كل سطر محتاج تعليق، غالبًا الأسماء أو التقسيم محتاج تنظيم، مش تعليقات أكتر.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. تعليق على سطر</p>
+      <pre class="ex-code" dir="ltr">var price = 100; // السعر قبل الخصم
+var discount = 20;
+console.log(price - discount);</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">80</pre>
+      <p class="ex-text">التعليق في آخر السطر مش جزء من القيمة، فـ <code>price</code> بيساوي 100 وخلاص. لو شلته النتيجة هي هي.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. تعليق على أكتر من سطر</p>
+      <pre class="ex-code" dir="ltr">/* الحساب ده مؤقت
+   لحد ما نظبط نظام الخصومات
+   في الشهر الجاي */
+var total = 100 - 20;
+console.log(total);</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">80</pre>
+      <p class="ex-text">كل اللي بين <code>/*</code> و<code>*/</code> بيتطنّش، حتى الأسطر الجديدة. لو فيه خطأ إملائي جوه التعليق، الكود مش هيتأثر.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. تعليق بيوقف سطر مؤقت</p>
+      <pre class="ex-code" dir="ltr">var total = 100 - 20;
+// console.log(&quot;الحساب القديم&quot;);
+console.log(total);</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">80</pre>
+      <p class="ex-text">الطباعة القديمة اتعطّلت بـ <code>//</code> بدل ما تتمسح. طريقة كويسة تجرب حاجة وتشيلها من غير ما تفقدها.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">/* تعليق واحد */ var a = 1; /* تعليق تاني</code></p>
+      <p class="mistake-why">التعليق التاني مفتوح ومش مقفول، فكل الكود اللي بعده بيتحسب جزء من التعليق ومش بيتنفّذ.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">/* تعليق تاني */</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">&lt;p&gt;// ده تعليق في الصفحة&lt;/p&gt;</code></p>
+      <p class="mistake-why"><code>//</code> بتشتغل في جافاسكريبت بس. في HTML التعليق شكله <code>&lt;!-- --&gt;</code>، ولو كتبت <code>//</code> في الصفحة هتظهر كنص.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">&lt;!-- تعليق --&gt;</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">// ده بيحسب المجموع
+var total = price - discount;</code></p>
+      <p class="mistake-why">التعليق صح، بس الفعل غلط: الكود بيطرح مش بيجمع. التعليق الغلط أسوأ من مفيش تعليق، لأن اللي بيقرا هيثق فيه.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">// ده بيطرح الخصم من السعر
+var total = price - discount;</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>اكتب تعليق فوق كل سطر بيقول السطر ده بيعمل إيه.</li>
+      <li>حط // قدام سطر فيه كود وشوف النتيجة اتغيرت إزاي.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اكتب تعليق فوق كل سطر بيقول السطر ده بيعمل إيه.</li>
+      <li>حط <code>//</code> قدام سطر فيه كود وشوف النتيجة اتغيرت إزاي.</li>
+      <li>غيّر التعليق في الكود من «إيه» لـ «ليه»: قول ليه الخصم 20.</li>
+      <li>علّق كود بثلاث أسطر بـ <code>/* */</code>، وتأكد إن الكود شغال زي ما هو.</li>
+    </ol>
+
+    <section class="ask-box" id="askBox" data-lesson="44">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="44"></div>
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/web-14">اللي بعده: HTML: الجداول</a>
+      <a class="nav-back" href="/web">كل دروس مسار الويب</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="/codemirror/lib/codemirror.js"></script>
+<script src="/codemirror/mode/python/python.js"></script>
+<script src="/codemirror/mode/javascript/javascript.js"></script>
+<script src="/codemirror/mode/css/css.js"></script>
+<script src="/codemirror/mode/xml/xml.js"></script>
+<script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+<script src="/codemirror/addon/edit/closebrackets.js"></script>
+<script src="/codemirror/addon/edit/matchbrackets.js"></script>
+<script src="/cm-setup.js?v=20261214n"></script>
+<script src="account.js?v=20261214n"></script><script src="app-js.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+</body>
+</html>

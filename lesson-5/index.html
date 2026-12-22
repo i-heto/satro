@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — التكرار بـ while</title>
+<meta name="description" content="Satro — التكرار بـ while: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/lesson-5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — التكرار بـ while">
+<meta property="og:description" content="Satro — التكرار بـ while: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/lesson-5">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — التكرار بـ while">
+<meta name="twitter:description" content="Satro — التكرار بـ while: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · lesson 05</div>
+  </header>
+
+  <main>
+    <div class="step-label">05 / شوف الأول</div>
+    <h1>كرر لحد ما توصل</h1>
+    <p class="lead">الكود ده بيعد لحد 3 وبعدين يقف لوحده. دوس شغّل وشوف.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="python"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب كود بايثون هنا">count = 1
+while count &lt;= 3:
+    print(count)
+    count = count + 1</textarea>
+
+      <div class="actions">
+        <button id="run" type="button" data-state="loading" aria-disabled="true">بجهّز بايثون…</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p id="status">بجهّز بايثون… أول مرة بس، التحميل ممكن ياخد شوية.</p>
+      </div>
+
+      <div class="input-row" id="inputRow" hidden>
+        <label for="inputValue">لو الكود بياخد <code>input</code>، اكتب القيمة هنا الأول</label>
+        <input id="inputValue" type="text" dir="auto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText">بجهّز بايثون…</p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">while count &lt;= 3:</span>
+      <p>الكلمة <code>while</code> معناها: فضل كرر طول ما الشرط ده صح.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">count = count + 1</span>
+      <p>السطر ده بيزوّد واحد على العداد كل دورة. من غيره الكود مش هيقف خالص.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">print(count)</span>
+      <p>بيطبع الرقم اللي في العداد في كل دورة.</p>
+    </div>
+
+    <p style="margin-top:14px">أول ما <code>count</code> يوصل 4، الشرط يبقى غلط، والتكرار يقف.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>while: كرر طول ما الشرط صح</h3>
+    <p>حلقة <code>for</code> بتحتاج تعرف عدد الدورات مقدماً. <code>while</code> بتكرر طول ما شرط معين صح، وبتقف أول لما الشرط يبقى غلط.</p>
+    <p>استخدمها لما العدد مش معروف: لحد ما الرصيد يخلص، لحد ما المستخدم يكتب كلمة معينة، لحد ما تلاقي الإجابة.</p>
+    <h3>أشهر غلطة: حلقة مش بتقف</h3>
+    <p>لو مفيش حاجة جوه الحلقة بتغيّر الشرط، الحلقة هتفضل شغالة للأبد والصفحة هتعلّق. لازم في كل دورة حاجة تغيّر: عدّاد يزيد، رصيد يقل، حالة تتغير.</p>
+    <h3>while ولا for؟</h3>
+    <p>لو عارف العدد (اطبع 1 لـ 5) استخدم <code>for</code> لأنها أقصر وأأمن. لو العدد بيتحدد أثناء التشغيل، استخدم <code>while</code>.</p>
+    <h3>break للخروج بدري</h3>
+    <p>لو حبيت تخرج من الحلقة قبل ما شرطها يبقى غلط، استخدم <code>break</code>. مفيدة لما بتدور على حاجة وتلاقيها.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. عدّاد بـ while</p>
+      <pre class="ex-code" dir="ltr">i = 1
+while i &lt;= 5:
+    print(i)
+    i = i + 1</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">1
+2
+3
+4
+5</pre>
+      <p class="ex-text">السطر <code>i = i + 1</code> جوه الحلقة هو اللي بيخلي الشرط يبقى غلط في الآخر. من غيره الحلقة مش هتخلص.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. رصيد بيقل</p>
+      <pre class="ex-code" dir="ltr">balance = 100
+while balance &gt;= 30:
+    balance = balance - 30
+    print(balance)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">70
+40
+10</pre>
+      <p class="ex-text">كل دورة بتنقص 30. لما الرصيد بقى 10، الشرط <code>&gt;= 30</code> بقى غلط، فالحلقة وقفت.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. مجموع لحد حد معين</p>
+      <pre class="ex-code" dir="ltr">total = 0
+i = 1
+while total &lt; 100:
+    total = total + i
+    i = i + 1
+print(total)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">105</pre>
+      <p class="ex-text">الحلقة بتزيد الأرقام ورا بعض لحد ما المجموع يعدّي 100. وقفت عند 105 لأن 91 + 14 = 105، وهي أول قيمة عدّت المية.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">i = 1
+while i &lt;= 5:
+    print(i)</code></p>
+      <p class="mistake-why">العدّاد مش بيتغير، فالشرط بيفضل صح للأبد والصفحة هتعلّق.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">i = 1
+while i &lt;= 5:
+    print(i)
+    i = i + 1</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">while i &lt;= 5
+    print(i)</code></p>
+      <p class="mistake-why">ناقص النقطتين في آخر سطر <code>while</code>، زي كل سطر بيفتح بلوك.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">while i &lt;= 5:</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">while count &lt;= 5:
+    print(count)
+    count = count + 1</code></p>
+      <p class="mistake-why"><code>count</code> مستخدم قبل ما يتعرّف. لازم تحدد قيمته الأول قبل الحلقة.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">count = 1
+while count &lt;= 5:
+    print(count)
+    count = count + 1</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>غيّر <code>3</code> لـ <code>6</code> وشغّل.</li>
+      <li>غيّر <code>count = count + 1</code> لـ <code>count = count + 2</code> وشغّل، وشوف الأرقام بقت إيه.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اطبع الأرقام من 10 لـ 1 بالعكس بـ <code>while</code>.</li>
+      <li>اطبع مجموع الأرقام من 1 لحد ما المجموع يعدّي 50.</li>
+      <li>خد مثال العدّاد وحوّله لـ <code>for</code>، وقارن الطول.</li>
+      <li>اعمل حلقة تطلع فيها من النص بعد 3 دورات بـ <code>break</code>.</li>
+    </ol>
+
+
+    <section class="ask-box" id="askBox" data-lesson="5">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="5"></div>
+
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/lesson-6">الدرس اللي بعده: القوائم</a>
+      <a class="nav-back" href="/">كل الدروس</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script><script src="/codemirror/lib/codemirror.js"></script><script src="/codemirror/mode/python/python.js"></script><script src="/codemirror/mode/javascript/javascript.js"></script><script src="/codemirror/mode/css/css.js"></script><script src="/codemirror/mode/xml/xml.js"></script><script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script><script src="/codemirror/addon/edit/closebrackets.js"></script><script src="/codemirror/addon/edit/matchbrackets.js"></script><script src="/cm-setup.js?v=20261214n"></script><script src="app.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

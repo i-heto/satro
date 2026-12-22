@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — البوابات المنطقية</title>
+<meta name="description" content="Satro — البوابات المنطقية: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/logic-gates">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — البوابات المنطقية">
+<meta property="og:description" content="Satro — البوابات المنطقية: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/logic-gates">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — البوابات المنطقية">
+<meta name="twitter:description" content="Satro — البوابات المنطقية: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 3 · 02/02</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 3 · الترم الأول · الدرس 2 من 2</div>
+    <h1>البوابات المنطقية</h1>
+    <p class="lead">المعالج جواه مليارات بوابات منطقية، كلها بتاخد أصفار وآحاد وتطلّع صفر أو واحد.</p>
+
+    <h2>إيه البوابة المنطقية؟</h2>
+    <p>دائرة إلكترونية بسيطة ليها مدخل أو أكتر (0 أو 1) ومخرج واحد (0 أو 1). البوابات هي اللبنة الأساسية لأي دائرة رقمية، ومنها بتتبني دوائر الجمع والمقارنة والذاكرة.</p>
+
+    <h2>البوابات الأساسية</h2>
+    <table class="tbl">
+      <tr><th>البوابة</th><th>مخرجه = 1 إمتى</th><th>مثال في الكلام</th></tr>
+      <tr><td>AND</td><td>لما كل المدخلات 1</td><td>هخرج لو الشمس طلعت وخلصت الواجب</td></tr>
+      <tr><td>OR</td><td>لما أي مدخل 1</td><td>هخرج لو الدكان فتح أو الطلبية وصلت</td></tr>
+      <tr><td>NOT</td><td>عكس المدخل</td><td>لو الشبكة مش شغالة، مفيش مكالمة</td></tr>
+    </table>
+
+    <h2>جدول الحقيقة</h2>
+    <table class="tbl">
+      <tr><th>A</th><th>B</th><th>A AND B</th><th>A OR B</th><th>NOT A</th></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+      <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+    </table>
+
+    <h2>بوابات مشتقة</h2>
+    <p>NAND هي AND ومعاها NOT، وNOR هي OR ومعاها NOT، وXOR بتطلع 1 لما المدخلين مختلفين بس. الـ XOR مشهورة في دوائر الجمع وفي التشفير.</p>
+
+    <h2>بالكود</h2>
+    <p>نفس المنطق موجود في بايثون: <span class="chip">and</span>، <span class="chip">or</span>، <span class="chip">not</span>. وتقدر تطبع جدول الحقيقة كامل بلفة على الاحتمالات الأربعة. درس البوابات المنطقية على Satro بيعمل ده خطوة بخطوة، ويوريك إزاي البوابة بتبقى قرار.</p>
+
+    <h2>ليه ده مهم؟</h2>
+    <p>لأن كل حاجة في الجهاز — الجمع، المقارنة، التحقق من كلمة السر — في الآخر بوابات. وفهمها بيخليك تفهم ليه الكمبيوتر سريع في العمليات المنطقية، وليه الأخطاء في المنطق بتسبب مشاكل كبيرة في البرامج.</p>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/lesson-30">البوابات المنطقية</a> · <a href="/lesson-4">شرطين مع بعض: and و or</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إمتى مخرج بوابة AND بيساوي 1؟</summary>
+        <p>لما كل المدخلات تكون 1.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه اللي بيميّز بوابة XOR؟</summary>
+        <p>إنها بتطلع 1 لما المدخلين مختلفين (واحد صفر وواحد واحد)، وتطلع 0 لما يكونوا متساويين.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/number-systems">اللي فات: النظم العددية والتحويل بينها</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

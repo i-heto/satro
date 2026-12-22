@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — دروس برمجة بالعربي</title>
+<meta name="description" content="دروس برمجة بالعربي، كل درس شرح كامل بأمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — دروس برمجة بالعربي">
+<meta property="og:description" content="دروس برمجة بالعربي، كل درس شرح كامل بأمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:description" content="دروس برمجة بالعربي، كل درس شرح كامل بأمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · دروس</div>
+  </header>
+
+  <main>
+    <section class="term" aria-label="Satro">
+      <div class="term-bar">
+        <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-title">satro@learn &mdash; ~</span>
+      </div>
+      <div class="term-body">
+        <p class="term-prompt"><span class="term-ps1">satro@learn:~$</span><span>whoami</span><span class="term-cursor" aria-hidden="true"></span></p>
+        <h1 class="log-name" id="homeWho">Satro</h1>
+        <p class="term-sub" id="homeWhoSub">دروس برمجة بالعربي، كل درس شرح كامل بأمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.</p>
+        <div class="log-card">
+          <p class="log-key" id="homeNextKey" dir="ltr">lesson-1</p>
+          <p class="log-name-sm" id="homeNextName">المتغيرات والطباعة والشرط</p>
+        </div>
+        <a class="home-start-btn term-cta" id="homeStart" href="/lesson-1">ابدأ التعلم</a>
+      </div>
+    </section>
+
+    <section class="term" id="homeProgressSection" aria-label="تقدّمك">
+      <div class="term-bar">
+        <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-title">progress</span>
+      </div>
+      <div class="term-body">
+        <p class="term-prompt"><span class="term-ps1">satro@learn:~$</span><span>progress --bar</span></p>
+        <div class="term-progress">
+          <div class="term-progress-top">
+            <span id="homeDone"><bdi>0</bdi> من <bdi>45</bdi> درسًا مكتملة</span>
+            <span id="homePct" dir="ltr">0%</span>
+          </div>
+          <div class="term-bar-track"><span id="homeFill"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="term" aria-label="المسارات">
+      <div class="term-bar">
+        <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-title">paths</span>
+      </div>
+      <div class="term-body">
+        <p class="term-prompt"><span class="term-ps1">satro@learn:~$</span><span>ls -1 paths/</span></p>
+        <nav class="path-rows" aria-label="أقسام الموقع">
+          <a class="path-row" href="/python">
+            <span class="path-ic" dir="ltr">&gt;_</span>
+            <span class="path-name">بايثون</span>
+            <span class="path-count" dir="ltr">31</span>
+          </a>
+          <a class="path-row" href="/web">
+            <span class="path-ic" dir="ltr">&lt;/&gt;</span>
+            <span class="path-name">مسار الويب</span>
+            <span class="path-count" dir="ltr">14</span>
+          </a>
+          <a class="path-row" href="/school">
+            <span class="path-ic" dir="ltr">#</span>
+            <span class="path-name">المنهج المدرسي</span>
+            <span class="path-count" dir="ltr">36</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="term" aria-label="الامتحانات">
+      <div class="term-bar">
+        <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-title">exams</span>
+      </div>
+      <div class="term-body">
+        <p class="term-prompt"><span class="term-ps1">satro@learn:~$</span><span>ls exams/</span></p>
+        <nav class="path-rows" aria-label="الامتحانات">
+          <a class="path-row" href="/exam-1">
+            <span class="path-ic" dir="ltr">#</span>
+            <span class="path-name">امتحان المستوى الأول<small class="path-desc">المتغيرات والطباعة والشرط والتكرار والقوايم — 5 أسئلة</small></span>
+            <span class="path-count" dir="ltr">exam-1</span>
+          </a>
+          <a class="path-row" href="/exam-2">
+            <span class="path-ic" dir="ltr">#</span>
+            <span class="path-name">امتحان المستوى التاني<small class="path-desc">الدوال والقواميس والقوايم والنصوص والأرقام — 5 أسئلة</small></span>
+            <span class="path-count" dir="ltr">exam-2</span>
+          </a>
+          <a class="path-row" href="/exam-3">
+            <span class="path-ic" dir="ltr">#</span>
+            <span class="path-name">امتحان المستوى التالت<small class="path-desc">الكلاسات والموديولات والنظم العددية والبوابات — 5 أسئلة</small></span>
+            <span class="path-count" dir="ltr">exam-3</span>
+          </a>
+          <a class="path-row" href="/exam-web">
+            <span class="path-ic" dir="ltr">&lt;/&gt;</span>
+            <span class="path-name">امتحان مسار الويب<small class="path-desc">HTML و CSS و JavaScript — 5 أسئلة</small></span>
+            <span class="path-count" dir="ltr">exam-web</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="home-grade" id="homeGrade" hidden>
+      <p class="home-grade-label">// grade.txt</p>
+      <p class="home-grade-title" id="homeGradeTitle"></p>
+      <p class="home-grade-line" id="homeGradeLine"></p>
+      <a class="home-grade-btn" id="homeGradeLink" href="/school">افتح المنهج</a>
+    </section>
+
+    <section class="home-visitor" id="homeVisitor" hidden>
+      <p class="home-visitor-line">مش محتاج كود عشان تقرا الدروس وتشغّل الكود. الكود بيحفظ تقدمك ودرجاتك بس.</p>
+      <a class="home-visitor-btn" href="/account">اعمل كود باسمك</a>
+    </section>
+
+    <p class="log-foot">كل حاجة بتشتغل جوه متصفحك. الكود اللي بتكتبه مش بيتبعت لأي سيرفر.</p>
+<script>
+(function () {
+  var TOTAL = 45;
+  var TITLES = {1:'المتغيرات والطباعة والشرط', 2:'التكرار', 3:'الاختيار: if و else', 4:'شرطين مع بعض: and و or', 5:'التكرار بـ while', 6:'القوائم', 7:'لفة على القايمة', 8:'الكلام وتقطيعه', 9:'برنامج صغير من اللي اتعلمته', 10:'الدوال', 11:'الدالة بترجّع نتيجة', 12:'القواميس', 13:'تكرار جوه تكرار', 14:'أوامر القايمة', 15:'أوامر النص', 16:'معالجة الأخطاء', 17:'الأرقام والحساب', 18:'برنامج كامل من الأول للآخر', 19:'الكلاسات والكائنات', 20:'الملفات', 21:'الموديولات', 22:'داتا جوه داتا', 23:'مشروع صغير على خطوات', 24:'المدخلات input', 25:'الخوارزميات: خطوات مرتبة', 26:'تحليل بيانات بسيط', 27:'التشفير بـ XOR', 28:'التحقق من المدخلات', 29:'النظم العددية', 30:'البوابات المنطقية', 31:'جدول بيانات صغير', 32:'HTML: أول صفحة', 33:'HTML: نصوص وعناوين وقوايم', 34:'CSS: ألوان وخطوط', 35:'CSS: ترتيب العناصر', 36:'مشروع: صفحة تعريف بنفسك', 37:'جافاسكريبت: أول سطر', 38:'جافاسكريبت: متغيرات وطباعة', 39:'جافاسكريبت: شروط', 40:'جافاسكريبت: حلقات', 41:'جافاسكريبت: دوال', 42:'جافاسكريبت: قوايم وكائنات', 43:'جافاسكريبت في الصفحة: زر بيغيّر النص', 44:'جافاسكريبت: التعليقات (الكومنت)', 45:'HTML: الجداول'};
+  var doneEl = document.getElementById('homeDone');
+  var pctEl = document.getElementById('homePct');
+  var fillEl = document.getElementById('homeFill');
+  if (!doneEl || !pctEl || !fillEl) { return; }
+
+  function paint(done) {
+    var n = Math.max(0, Math.min(TOTAL, done || 0));
+    var pct = Math.round((n / TOTAL) * 100);
+    doneEl.innerHTML = '<bdi>' + n + '</bdi> من <bdi>' + TOTAL + '</bdi> درسًا مكتملة';
+    pctEl.textContent = pct + '%';
+    fillEl.style.width = pct + '%';
+  }
+
+  var GRADES = {
+    'prep-1': { name: 'إعدادي 1', title: 'منهج الحاسب — إعدادي 1', line: 'تكنولوجيا خضراء، تحول رقمي، أنظمة تشغيل، بريد، سحابة، ذكاء اصطناعي، استشعار، روبوت، سكراتش.' },
+    'prep-2': { name: 'إعدادي 2', title: 'منهج الحاسب — إعدادي 2', line: 'الذكاء الاصطناعي من تاريخه للخلية العصبية، وتحليل البيانات.' },
+    'prep-3': { name: 'إعدادي 3', title: 'منهج الحاسب — إعدادي 3', line: 'التفكير الحاسوبي، التنبؤ، حقوق الملكية، الوعي السيبراني، التزييف العميق.' },
+    'sec-1': { name: 'ثانوي 1', title: 'منهج الحاسب — ثانوي 1', line: 'المعلومات والأمن والاتصالات والشبكات وقواعد البيانات والذكاء التوليدي.' },
+    'sec-2': { name: 'ثانوي 2', title: 'منهج الحاسب — ثانوي 2', line: 'مشروع تصميم موقع ويب: الأساسيات ومراحل التنفيذ.' },
+    'sec-3': { name: 'ثانوي 3', title: 'منهج الحاسب — ثانوي 3', line: 'النظم العددية والبوابات المنطقية.' }
+  };
+
+  /* «ابدأ التعلم» opens the first lesson of the student's path that is not done
+     yet: the python track runs lesson-1..lesson-31, then the web track. */
+  var startBtn = document.getElementById('homeStart');
+  var nextKey = document.getElementById('homeNextKey');
+  var nextName = document.getElementById('homeNextName');
+
+  function paintNext(n, label) {
+    var key = n > 31 ? 'web-' + (n - 31) : 'lesson-' + n;
+    if (nextKey) { nextKey.textContent = key; }
+    if (nextName) { nextName.textContent = TITLES[n] || 'الدرس الجاي في مسارك'; }
+    if (startBtn) {
+      startBtn.href = n > 31 ? '/web-' + (n - 31) : '/lesson-' + n;
+      startBtn.textContent = label;
+    }
+  }
+
+  /* «افتح الدرس» opens the first lesson of the student's path that is not done
+     yet: the python track runs lesson-1..lesson-31, then the web track. */
+  function pointStart(done) {
+    var have = {};
+    if (done) {
+      for (var i = 0; i < done.length; i++) {
+        var item = done[i];
+        var n = parseInt(item && typeof item === 'object' ? item.lesson : item, 10);
+        if (n > 0) { have[n] = 1; }
+      }
+    }
+    for (var k = 1; k <= 31; k++) {
+      if (!have[k]) { paintNext(k, 'افتح الدرس'); return; }
+    }
+    for (var w = 1; w <= 14; w++) {
+      if (!have[31 + w]) { paintNext(31 + w, 'افتح الدرس'); return; }
+    }
+    paintNext(45, 'راجع آخر درس');
+  }
+  pointStart([]);
+
+  function paintGrade(grade) {
+    var box = document.getElementById('homeGrade');
+    if (!box) { return; }
+    var g = GRADES[grade];
+    if (!g) {
+      document.getElementById('homeGradeTitle').textContent = 'اختار مرحلتك الدراسية';
+      document.getElementById('homeGradeLine').textContent = 'اختار مرحلتك من صفحة حسابك، وهنعرضلك منهجها هنا الأول.';
+      document.getElementById('homeGradeLink').textContent = 'اختار مرحلتي';
+      document.getElementById('homeGradeLink').href = '/account';
+      box.hidden = false;
+      return;
+    }
+    document.getElementById('homeGradeTitle').textContent = g.title;
+    document.getElementById('homeGradeLine').textContent = g.line;
+    document.getElementById('homeGradeLink').textContent = 'افتح منهج ' + g.name;
+    document.getElementById('homeGradeLink').href = '/school#' + grade;
+    box.hidden = false;
+  }
+
+  fetch('/api/session').then(function (r) { return r.json(); }).then(function (info) {
+    if (!info || !info.signed_in || !info.code) {
+      var progressSection = document.getElementById('homeProgressSection');
+      if (progressSection) { progressSection.hidden = true; }
+      var visitor = document.getElementById('homeVisitor');
+      if (visitor) { visitor.hidden = false; }
+      return;
+    }
+    return fetch('/api/login', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ code: info.code })
+    }).then(function (r) { return r.json(); }).then(function (data) {
+      if (data && data.progress) { paint(data.progress.length); pointStart(data.progress); }
+      if (data && !data.error) { paintGrade(data.grade); }
+      if (data && data.name) {
+        var who = document.getElementById('homeWho');
+        var sub = document.getElementById('homeWhoSub');
+        var g = GRADES[data.grade];
+        if (who) { who.textContent = data.name + (g ? ' · ' + g.name : ''); }
+        if (sub) { sub.textContent = 'آخر درس مفتوح عندك — كمّله في دقايق.'; }
+      }
+    });
+  }).catch(function () {});
+})();
+</script>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

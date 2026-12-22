@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — أوامر القايمة</title>
+<meta name="description" content="Satro — أوامر القايمة: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/lesson-14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — أوامر القايمة">
+<meta property="og:description" content="Satro — أوامر القايمة: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/lesson-14">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — أوامر القايمة">
+<meta name="twitter:description" content="Satro — أوامر القايمة: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · lesson 14</div>
+  </header>
+
+  <main>
+    <div class="step-label">14 / شوف الأول</div>
+    <h1>أوامر جاهزة للقايمة</h1>
+    <p class="lead">القايمة عندها أوامر جاهزة بتضيف وترتب وتحذف. دوس شغّل وشوف.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="python"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب كود بايثون هنا">numbers = [3, 1, 2]
+numbers.append(4)
+numbers.sort()
+print(numbers)
+print(len(numbers))
+print(numbers[0])</textarea>
+
+      <div class="actions">
+        <button id="run" type="button" data-state="loading" aria-disabled="true">بجهّز بايثون…</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p id="status">بجهّز بايثون… أول مرة بس، التحميل ممكن ياخد شوية.</p>
+      </div>
+
+      <div class="input-row" id="inputRow" hidden>
+        <label for="inputValue">لو الكود بياخد <code>input</code>، اكتب القيمة هنا الأول</label>
+        <input id="inputValue" type="text" dir="auto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText">بجهّز بايثون…</p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">numbers.append(4)</span>
+      <p><code>append</code> بتضيف حاجة في آخر القايمة.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">numbers.sort()</span>
+      <p><code>sort</code> بترتب القايمة من الصغير للكبير، وبتغيّرها هي نفسها.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">numbers[0]</span>
+      <p>بعد الترتيب، أول رقم بقى 1 مش 3.</p>
+    </div>
+
+    <p style="margin-top:14px">فيه كمان <code>remove</code> بتحذف حاجة، و <code>reverse</code> بتقلب الترتيب.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>القايمة بتكبر وتصغر</h3>
+    <p><code>append(x)</code> بتضيف في الآخر، <code>insert(0, x)</code> بتضيف في مكان محدد، <code>remove(x)</code> بتشيل أول قيمة بتساوي <code>x</code>، و<code>pop()</code> بتشيل آخر عنصر وبترجّعه لك.</p>
+    <h3>الترتيب</h3>
+    <p><code>sort()</code> بترتب القايمة نفسها تصاعدي، <code>reverse()</code> بتقلب الترتيب، و<code>sorted()</code> بترجّع قايمة جديدة مرتبة من غير ما تلمس الأصل.</p>
+    <h3>هل القيمة موجودة؟</h3>
+    <p><code>"علي" in names</code> بترجّع True أو False. افحص بيها قبل <code>remove</code> عشان متطلعش خطأ لما القيمة مش موجودة.</p>
+    <h3>العدد والمكان</h3>
+    <p><code>count(x)</code> عدد مرات ظهور القيمة، و<code>index(x)</code> مكان أول ظهور.</p>
+    <h3>القايمة بتتغير في مكانها</h3>
+    <p><code>append</code> و<code>sort</code> و<code>remove</code> بيغيّروا القايمة نفسها وبيرجّعوا <code>None</code>. عكس أوامر النص اللي بترجّع نص جديد. لو كتبت <code>prices = prices.append(80)</code> هتضيّع القايمة كلها.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. الإضافة</p>
+      <pre class="ex-code" dir="ltr">prices = [50, 30]
+prices.append(80)
+print(prices)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">[50, 30, 80]</pre>
+      <p class="ex-text">السعر الجديد راح آخر القايمة. مفيش حاجة رجعت من <code>append</code>، هي بس عدّلت القايمة.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. الحذف والعدد</p>
+      <pre class="ex-code" dir="ltr">prices = [50, 30, 80]
+prices.remove(30)
+print(prices)
+print(len(prices))</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">[50, 80]
+2</pre>
+      <p class="ex-text"><code>remove</code> شالت أول قيمة بتساوي 30، والعدد نقص واحد.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. الترتيب تصاعدي وتنازلي</p>
+      <pre class="ex-code" dir="ltr">grades = [80, 95, 70]
+grades.sort()
+print(grades)
+print(sorted(grades, reverse=True))</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">[70, 80, 95]
+[95, 80, 70]</pre>
+      <p class="ex-text"><code>sort</code> رتّبت القايمة نفسها، و<code>sorted</code> رجّعت قايمة جديدة بالترتيب العكسي من غير ما تغيّر الأصل.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">prices = [50, 30]
+prices = prices.append(80)</code></p>
+      <p class="mistake-why"><code>append</code> بترجّع <code>None</code>، فالمتغير بقى <code>None</code> والقايمة ضاعت.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">prices = [50, 30]
+prices.append(80)</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">prices = [50, 30]
+prices.remove(99)</code></p>
+      <p class="mistake-why">القيمة 99 مش موجودة، وبايثون بتطلع <code>ValueError</code> وتوقف البرنامج.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">prices = [50, 30]
+if 99 in prices:
+    prices.remove(99)</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">grades = [80, 95, 70]
+print(grades.sort())</code></p>
+      <p class="mistake-why">الترتيب بيحصل فعلاً، بس <code>sort</code> بترجّع <code>None</code>، فالطباعة بتطلع None.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">grades = [80, 95, 70]
+grades.sort()
+print(grades)</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>زوّد <code>numbers.remove(2)</code> قبل الطباعة وشغّل.</li>
+      <li>غيّر <code>numbers.sort()</code> لـ <code>numbers.reverse()</code> وشغّل.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>ضيف سعرين لقايمة أسعار واطبعها.</li>
+      <li>شيل سعر منها بعد ما تتأكد إنه موجود، واطبع الطول.</li>
+      <li>رتب الدرجات تصاعدي، واطبع نسخة تنازلية من غير ما تغيّر الأصل.</li>
+      <li>اطبع عدد مرات تكرار قيمة معينة في القايمة.</li>
+    </ol>
+
+
+    <section class="ask-box" id="askBox" data-lesson="14">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="14"></div>
+
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/lesson-15">الدرس اللي بعده: أوامر النص</a>
+      <a class="nav-back" href="/">كل الدروس</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script><script src="/codemirror/lib/codemirror.js"></script><script src="/codemirror/mode/python/python.js"></script><script src="/codemirror/mode/javascript/javascript.js"></script><script src="/codemirror/mode/css/css.js"></script><script src="/codemirror/mode/xml/xml.js"></script><script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script><script src="/codemirror/addon/edit/closebrackets.js"></script><script src="/codemirror/addon/edit/matchbrackets.js"></script><script src="/cm-setup.js?v=20261214n"></script><script src="app.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

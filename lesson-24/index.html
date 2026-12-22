@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — المدخلات input</title>
+<meta name="description" content="Satro — المدخلات input: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/lesson-24">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — المدخلات input">
+<meta property="og:description" content="Satro — المدخلات input: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/lesson-24">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — المدخلات input">
+<meta name="twitter:description" content="Satro — المدخلات input: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · lesson 24</div>
+  </header>
+
+  <main>
+    <div class="step-label">24 / شوف الأول</div>
+    <h1>خلي البرنامج يسأل وياخد إجابة</h1>
+    <p class="lead">الكود ده بيسألك اسمك، وبعدين يسلّم عليك. اكتب اسمك في الخانة اللي تحت المحرر، ودوس شغّل.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="python"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب كود بايثون هنا">name = input(&quot;اسمك إيه؟ &quot;)
+print(&quot;أهلا &quot; + name)</textarea>
+
+      <div class="actions">
+        <button id="run" type="button" data-state="loading" aria-disabled="true">بجهّز بايثون…</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p id="status">بجهّز بايثون… أول مرة بس، التحميل ممكن ياخد شوية.</p>
+      </div>
+
+      <div class="input-row" id="inputRow" hidden>
+        <label for="inputValue">لو الكود بياخد <code>input</code>، اكتب القيمة هنا الأول</label>
+        <input id="inputValue" type="text" dir="auto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText">بجهّز بايثون…</p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">input("اسمك إيه؟ ")</span>
+      <p><code>input</code> بتوقف البرنامج وتستنى منك إجابة. اللي بين القوسين بيتطبع كسؤال.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">name = ...</span>
+      <p>الإجابة بتتخزن في المتغير <code>name</code>، زي أي قيمة تانية.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">"أهلا " + name</span>
+      <p>بنجمع الكلمة مع الاسم بـ <code>+</code>، فيطلع التحية كاملة.</p>
+    </div>
+
+    <p style="margin-top:14px">الإجابة بتيجي من الخانة اللي تحت المحرر. لو الكود فيه <code>input</code>، اكتب حاجة هناك الأول.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>input بتسأل المستخدم</h3>
+    <p><code>name = input("اسمك إيه؟ ")</code> البرنامج بيقف ويستنى، واللي المستخدم بيكتبه بيرجع ويتحط في <code>name</code>.</p>
+    <h3>دايمًا بترجع نص</h3>
+    <p>حتى لو المستخدم كتب 18، <code>input</code> بترجّع النص <code>"18"</code> مش الرقم. عشان تحسب بيه لازم تحوّله: <code>int(input())</code>.</p>
+    <h3>المستخدم بيكتب أي حاجة</h3>
+    <p>ممكن يكتب حروف بدل رقم أو يسيب الخانة فاضية. عشان كده بنستخدم <code>try</code> و<code>except</code> مع <code>int</code>.</p>
+    <h3>في محرر Satro</h3>
+    <p>المحرر مش بيستنى مستخدم حقيقي: اكتب القيمة في خانة «لو الكود بياخد input» الأول، وبعدين شغّل. كل <code>input</code> في الكود بياخد نفس القيمة دي.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. سؤال ورد</p>
+      <pre class="ex-code" dir="ltr">name = input()
+print(&quot;أهلا &quot; + name)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">أهلا هيتو</pre>
+      <p class="ex-text">القيمة اللي اتكتبت رجعت كنص، واتلزقت مع «أهلا». في المحرر بتكتب «هيتو» في خانة الـ input.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. تحويل لرقم قبل الحساب</p>
+      <pre class="ex-code" dir="ltr">value = input()
+score = int(value)
+print(score + 5)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">85</pre>
+      <p class="ex-text">من غير <code>int</code> كان <code>"80" + 5</code> هيطلع <code>TypeError</code>.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. سؤالين ورا بعض</p>
+      <pre class="ex-code" dir="ltr">name = input()
+age = input()
+print(name, age)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">هيتو 18</pre>
+      <p class="ex-text">كل <code>input</code> بياخد السطر اللي بعده. في المحرر الاتنين بياخدوا نفس القيمة، عشان كده السؤالين بيتجربوا على جهازك.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">age = input()
+print(age + 1)</code></p>
+      <p class="mistake-why"><code>input</code> بترجّع نص، ومش بتجمع نص مع رقم. لازم <code>int(age)</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">age = int(input())
+print(age + 1)</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">age = int(input())</code></p>
+      <p class="mistake-why">لو المستخدم كتب «تمانين» بدل رقم، بايثون بتطلع <code>ValueError</code> والبرنامج بيقع.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">try:
+    age = int(input())
+except ValueError:
+    print(&quot;اكتب رقم&quot;)</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">value = input()
+if value &gt; 18:
+    print(&quot;كبير&quot;)</code></p>
+      <p class="mistake-why">بتقارن نص برقم، وده <code>TypeError</code>. حوّل الأول.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">value = int(input())
+if value &gt; 18:
+    print(&quot;كبير&quot;)</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>غيّر السؤال لـ <code>"اسمك إيه يا بطل؟ "</code> وشغّل.</li>
+      <li>اطبع طول الاسم: <code>print(len(name))</code> وشغّل.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اسأل عن الاسم واطبع تحية.</li>
+      <li>اسأل عن رقمين واطبع مجموعهم.</li>
+      <li>اسأل عن درجة واطبع التقدير.</li>
+      <li>احمي تحويل الرقم بـ <code>try</code> و<code>except</code>.</li>
+    </ol>
+
+
+    <section class="ask-box" id="askBox" data-lesson="24">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="24"></div>
+
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/lesson-25">الدرس اللي بعده: الخوارزميات: خطوات مرتبة</a>
+      <a class="nav-back" href="/">كل الدروس</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script><script src="/codemirror/lib/codemirror.js"></script><script src="/codemirror/mode/python/python.js"></script><script src="/codemirror/mode/javascript/javascript.js"></script><script src="/codemirror/mode/css/css.js"></script><script src="/codemirror/mode/xml/xml.js"></script><script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script><script src="/codemirror/addon/edit/closebrackets.js"></script><script src="/codemirror/addon/edit/matchbrackets.js"></script><script src="/cm-setup.js?v=20261214n"></script><script src="app.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

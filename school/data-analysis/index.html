@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — تحليل البيانات من ملف Excel</title>
+<meta name="description" content="Satro — تحليل البيانات من ملف Excel: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/data-analysis">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — تحليل البيانات من ملف Excel">
+<meta property="og:description" content="Satro — تحليل البيانات من ملف Excel: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/data-analysis">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — تحليل البيانات من ملف Excel">
+<meta name="twitter:description" content="Satro — تحليل البيانات من ملف Excel: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · prep 2 · 06/06</div>
+  </header>
+  <main>
+    <div class="step-label">إعدادي 2 · الترم الأول · الدرس 6 من 6</div>
+    <h1>تحليل البيانات من ملف Excel</h1>
+    <p class="lead">قبل أي كود، البيانات محتاجة تنظيم. الجدول هو أبسط تنظيم، وهو أساس أي تحليل.</p>
+
+    <h2>الجدول: صفوف وأعمدة</h2>
+    <p>ملف Excel عبارة عن شبكة خلايا. العمود بيمثل نوع المعلومة (الاسم، الدرجة، التاريخ)، والصف بيمثل حالة واحدة (طالب واحد، عملية بيع واحدة). أول صف غالبًا بيكتب فيه أسماء الأعمدة، وده اللي بنسميه رأس الجدول.</p>
+
+    <table class="tbl">
+      <tr><th>الاسم</th><th>الدرجة</th><th>الحضور</th></tr>
+      <tr><td>علي</td><td>18</td><td>90</td></tr>
+      <tr><td>منى</td><td>15</td><td>75</td></tr>
+      <tr><td>سلمى</td><td>20</td><td>95</td></tr>
+    </table>
+
+    <h2>أهم خمس عمليات</h2>
+    <ul>
+      <li><strong>المجموع:</strong> مجموع الدرجات كلها.</li>
+      <li><strong>المتوسط:</strong> المجموع مقسوم على عدد الصفوف.</li>
+      <li><strong>أكبر وأصغر قيمة:</strong> أعلى درجة وأقل درجة.</li>
+      <li><strong>الفلترة:</strong> اعرض بس اللي درجتهم أكبر من 17.</li>
+      <li><strong>الترتيب والرسم:</strong> رتّب من الأعلى للأقل، وارسم شارت يوضّح الفرق.</li>
+    </ul>
+
+    <h2>دوال جاهزة في Excel</h2>
+    <p><span class="chip">=SUM(B2:B4)</span> للمجموع، <span class="chip">=AVERAGE(B2:B4)</span> للمتوسط، <span class="chip">=MAX(B2:B4)</span> لأكبر قيمة، <span class="chip">=COUNTIF(B2:B4,"&gt;17")</span> لعدد اللي فوق 17.</p>
+
+    <h2>نفس الشغل بالكود</h2>
+    <p>لو الجدول ده بجدول بيانات في بايثون، بيبقى قايمة من قواميس: كل قاموس صف، ومفاتيحه أسماء الأعمدة. وبعدها مجموع ومتوسط وأكبر قيمة بيبقوا لفة بسيطة على القايمة. نفس المنطق بالظبط، بس الكود بيشتغل على ألف صف زي ما بيشتغل على تلاتة.</p>
+    <p>على Satro فيه درس كامل بيعمل ده: جدول بيانات صغير، ومجموع ومتوسط وأعلى قيمة بالكود.</p>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/lesson-31">جدول بيانات صغير</a> · <a href="/lesson-26">تحليل بيانات بسيط</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه الفرق بين الصف والعمود؟</summary>
+        <p>العمود نوع معلومة واحدة لكل الحالات، والصف حالة واحدة كاملة بكل أعمدتها.</p>
+      </details>
+      <details class="qa">
+        <summary>إزاي تحسب المتوسط؟</summary>
+        <p>تجمع القيم وتقسم على عددها.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/neuron-role">اللي فات: دور الخلية العصبية في الذكاء الاصطناعي</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

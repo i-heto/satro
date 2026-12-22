@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — جافاسكريبت: شروط</title>
+<meta name="description" content="Satro — جافاسكريبت: شروط: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/web-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — جافاسكريبت: شروط">
+<meta property="og:description" content="Satro — جافاسكريبت: شروط: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/web-8">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — جافاسكريبت: شروط">
+<meta name="twitter:description" content="Satro — جافاسكريبت: شروط: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">web · lesson 08</div>
+  </header>
+
+  <main>
+    <div class="step-label">مسار الويب · 08 / 14</div>
+    <h1>خلّي الكود يقرر</h1>
+    <p class="lead">الشرط هو أول حاجة بتخلي البرنامج يبان ذكي: بيختار طريق حسب البيانات.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="javascript"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب الكود هنا">var score = 85;
+
+if (score &gt;= 50) {
+  console.log(&quot;ناجح&quot;);
+} else {
+  console.log(&quot;محتاج مراجعة&quot;);
+}
+
+if (score &gt;= 90) {
+  console.log(&quot;امتياز&quot;);
+} else if (score &gt;= 75) {
+  console.log(&quot;جيد جدًا&quot;);
+} else {
+  console.log(&quot;مقبول&quot;);
+}</textarea>
+
+      <div class="actions">
+        <button id="run" type="button">شغّل الكود</button>
+        <p id="status">جاهز. دوس «شغّل الكود».</p>
+      </div>
+
+      <div class="progress" id="progress" hidden><span></span></div>
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText"></p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">if (score &gt;= 50) { }</span>
+      <p>لو الدرجة 50 أو أكتر، نفّذ اللي بين الأقواس.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">else { }</span>
+      <p>لو الشرط مش صح، نفّذ اللي هنا.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">else if</span>
+      <p>سؤال تاني، بيتسأل بس لو اللي قبله مش صح.</p>
+    </div>
+
+    <p style="margin-top:14px">الشروط بتتقرا من فوق لتحت، وأول شرط يتحقق هو اللي بيتنفّذ.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>الشرط بيسأل سؤال</h3>
+    <p><code>if (score >= 50)</code> بتسأل سؤال جوابه آه أو لأ: الدرجة أكبر من أو تساوي 50؟ لو الجواب آه، بتنفّذ اللي بين الأقواس المعرّجة. لو لأ، بتعدّيه.</p>
+    <p>الأقواس العادية <code>( )</code> فيها السؤال، والأقواس المعرّجة <code>{ }</code> فيها الشغل اللي بيتنفّذ لو الجواب آه.</p>
+    <h3>else و else if</h3>
+    <p><code>else</code> معناه: لو الشرط اللي قبله طلع غلط، نفّذ ده. <code>else if</code> بيضيف سؤال تاني قبل الـ else، فتقدر تعمل تدرّج: امتياز، جيد جدًا، مقبول.</p>
+    <p>الشروط بتتقرا من فوق لتحت، وأول شرط يتحقق هو اللي بيتنفّذ وبس. الباقي بيتطنّش، حتى لو كان صح كمان.</p>
+    <h3>علامات المقارنة</h3>
+    <p><code>&gt;</code> أكبر، <code>&lt;</code> أصغر، <code>&gt;=</code> أكبر أو يساوي، <code>&lt;=</code> أصغر أو يساوي، <code>===</code> يساوي، <code>!==</code> مش يساوي.</p>
+    <p>خد بالك من الفرق بين <code>=</code> (بيحط قيمة) و<code>===</code> (بيسأل هل القيمتين متساويتين). ده أكتر غلط بيتكرر مع المبتدئين.</p>
+    <h3>الشروط بتتجمّع</h3>
+    <p><code>&amp;&amp;</code> معناها «و»: الاتنين لازم يتحققوا. <code>||</code> معناها «أو»: واحد يكفي. <code>!</code> بتعكس الشرط.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. شرط بسيط مع else</p>
+      <pre class="ex-code" dir="ltr">var score = 40;
+if (score &gt;= 50) {
+  console.log(&quot;ناجح&quot;);
+} else {
+  console.log(&quot;محتاج مراجعة&quot;);
+}</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">محتاج مراجعة</pre>
+      <p class="ex-text">40 مش أكبر من أو تساوي 50، فالشرط طلع غلط، فاتنفّذ اللي في <code>else</code>.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. تدرّج بثلاث نتايج</p>
+      <pre class="ex-code" dir="ltr">var score = 85;
+if (score &gt;= 90) {
+  console.log(&quot;امتياز&quot;);
+} else if (score &gt;= 75) {
+  console.log(&quot;جيد جدًا&quot;);
+} else {
+  console.log(&quot;مقبول&quot;);
+}</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">جيد جدًا</pre>
+      <p class="ex-text">85 مش 90 ولا أكتر، فنزل للسؤال التاني: 85 أكبر من 75؟ آه. اتنفّذ ومكمّلش للـ else.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. شرطين مع بعض</p>
+      <pre class="ex-code" dir="ltr">var score = 85;
+var absence = 20;
+if (score &gt;= 50 &amp;&amp; absence &lt;= 15) {
+  console.log(&quot;ناجح&quot;);
+} else {
+  console.log(&quot;فيه مشكلة&quot;);
+}</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">فيه مشكلة</pre>
+      <p class="ex-text">الدرجة كويسة، بس الغياب 20 أكبر من 15، و<code>&amp;&amp;</code> بمعنى «و»: لازم الاتنين يتحققوا. واحد فشل، فالشرط كله فشل.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">if (score = 50) { }</code></p>
+      <p class="mistake-why">علامة <code>=</code> واحدة بتحط 50 في score وترجّع صح دايمًا، فالكود بيدخل الشرط كل مرة. المقارنة بـ <code>===</code> أو <code>&gt;=</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">if (score === 50) { }</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">if (score &gt;= 50)
+  console.log(&quot;ناجح&quot;);
+else
+  console.log(&quot;راسب&quot;);</code></p>
+      <p class="mistake-why">من غير <code>{ }</code> بيتنفّذ سطر واحد بس بعد الشرط، والـ else بيلزق في أي حاجة. الأقواس المعرّجة بتوضّح حدود الشغل.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">if (score &gt;= 50) {
+  console.log(&quot;ناجح&quot;);
+} else {
+  console.log(&quot;راسب&quot;);
+}</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">if (score &gt;= 90) {
+  console.log(&quot;امتياز&quot;);
+} else if (score &gt;= 75) {
+  console.log(&quot;جيد جدًا&quot;);
+} else if (score &gt;= 90) {
+  console.log(&quot;امتياز تاني&quot;);
+}</code></p>
+      <p class="mistake-why">الشرط التالت مستحيل يتحقق، لأن أي درجة 90 أو أكتر كانت هتدخل الشرط الأول. ترتيب الشروط من الأصعب للأسهل.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">if (score &gt;= 90) { } else if (score &gt;= 75) { } else { }</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>غيّر score لـ 40 وشوف النتيجة.</li>
+      <li>زوّد شرط للغياب: لو الغياب أكبر من 15 اطبع «لازم تحضر».</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>غيّر <code>score</code> لـ 40 وشوف النتيجة، وبعدين لـ 95.</li>
+      <li>زوّد شرط للغياب: لو الغياب أكبر من 15 اطبع «لازم تحضر».</li>
+      <li>اعمل شرط بيطبع «ناجح» لو الدرجة 50 أو أكتر والغياب أقل من 10.</li>
+      <li>جرّب تغيّر <code>&amp;&amp;</code> لـ <code>||</code> في المثال التالت، وشوف النتيجة اتغيرت ليه.</li>
+    </ol>
+
+    <section class="ask-box" id="askBox" data-lesson="39">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="39"></div>
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/web-9">اللي بعده: جافاسكريبت: حلقات</a>
+      <a class="nav-back" href="/web">كل دروس مسار الويب</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="/codemirror/lib/codemirror.js"></script>
+<script src="/codemirror/mode/python/python.js"></script>
+<script src="/codemirror/mode/javascript/javascript.js"></script>
+<script src="/codemirror/mode/css/css.js"></script>
+<script src="/codemirror/mode/xml/xml.js"></script>
+<script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+<script src="/codemirror/addon/edit/closebrackets.js"></script>
+<script src="/codemirror/addon/edit/matchbrackets.js"></script>
+<script src="/cm-setup.js?v=20261214n"></script>
+<script src="account.js?v=20261214n"></script><script src="app-js.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+</body>
+</html>

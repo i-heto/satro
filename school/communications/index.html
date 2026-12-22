@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — الاتصالات: تناظري ورقمي</title>
+<meta name="description" content="Satro — الاتصالات: تناظري ورقمي: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/communications">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — الاتصالات: تناظري ورقمي">
+<meta property="og:description" content="Satro — الاتصالات: تناظري ورقمي: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/communications">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — الاتصالات: تناظري ورقمي">
+<meta name="twitter:description" content="Satro — الاتصالات: تناظري ورقمي: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 1 · 04/08</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 1 · الترم الأول · الدرس 4 من 8</div>
+    <h1>الاتصالات: تناظري ورقمي</h1>
+    <p class="lead">كل صورة وصوت بيتبعتوا على النت بيتحولوا لأرقام الأول، وده اللي بيمنع التشويش.</p>
+
+    <h2>تناظري ولا رقمي</h2>
+    <table class="tbl">
+      <tr><th>الوجه</th><th>تناظري</th><th>رقمي</th></tr>
+      <tr><td>الإشارة</td><td>موجة مستمرة متغيرة</td><td>قيم محددة (0 و 1)</td></tr>
+      <tr><td>التشويش</td><td>بيلزق في الإشارة وبيصعب فصلها</td><td>بيتصحح، لأن القيمة إما 0 أو 1</td></tr>
+      <tr><td>التخزين</td><td>صعب ومساحته كبيرة</td><td>سهل وبيتضغط</td></tr>
+      <tr><td>مثال</td><td>شريط كاسيت، ميكروفون</td><td>ملف MP3، كاميرا رقمية</td></tr>
+    </table>
+
+    <h2>إزاي بنحوّل؟</h2>
+    <p>الصوت موجة، بناخد منها عينات في أوقات منتظمة (Sampling)، وكل عينة بنحولها لرقم (Quantization). كل ما تاخد عينات أكتر وتمثّل الرقم بدقة أعلى، الجودة تبقى أحسن والحجم يكبر. ده نفس المبدأ في الصورة: كل بيكسل ليه رقم.</p>
+
+    <h2>وسائل الاتصال وتطورها</h2>
+    <ul>
+      <li>البريد الورقي ← البريد الإلكتروني.</li>
+      <li>التليفون الأرضي ← الموبايل ← مكالمة فيديو.</li>
+      <li>التلغراف ← الرسائل النصية ← تطبيقات الدردشة.</li>
+      <li>الأقمار الصناعية وكابلات الألياف الضوئية: سرعات عالية ومسافات طويلة.</li>
+    </ul>
+
+    <h2>الاتصال عبر الإنترنت</h2>
+    <p>بياناتك بتتقسم لحزم صغيرة (Packets)، كل حزمة بتمشي طريق ممكن يكون مختلف، وبتترتب تاني عند المستقبل. البروتوكولات هي القواعد اللي بتنظّم ده: <span class="chip">IP</span> للعنوان والتوصيل، <span class="chip">TCP</span> للتأكد من الوصول والترتيب، و<span class="chip">HTTP</span> لطلب صفحات الويب.</p>
+
+    <h2>خصائص التواصل على الإنترنت</h2>
+    <p>سرعة، وانتشار واسع، وتكلفة أقل، ومحتوى متعدد الوسائط. وفي المقابل: صعوبة التأكد من هوية الطرف التاني، وانتشار الشائعات، وضياع الخصوصية لو مش حريص.</p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>ليه الإشارة الرقمية أفضل من التناظرية في الاتصال؟</summary>
+        <p>لأن التشويش مش بيغيّر القيمة (0 أو 1)، فبتتصحح، والتخزين والضغط أسهل.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه وظيفة بروتوكول TCP؟</summary>
+        <p>بيتأكد إن الحزم وصلت كلها وبالترتيب الصح، ولو حزمة ضاعت بيطلب إعادة إرسالها.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/computer-architecture">اللي بعده: بنية الكمبيوتر</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

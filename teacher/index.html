@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — المدرس</title>
+<meta name="description" content="صفحة المدرس لمتابعة درجات الطلبة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/teacher">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — المدرس">
+<meta property="og:description" content="صفحة المدرس لمتابعة درجات الطلبة.">
+<meta property="og:url" content="https://satro.cc.cd/teacher">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — المدرس">
+<meta name="twitter:description" content="صفحة المدرس لمتابعة درجات الطلبة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · المدرس</div>
+  </header>
+  <main>
+    <section class="term acct-term" aria-label="صفحة المدرس">
+      <div class="term-bar">
+        <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-title">satro@learn — teacher</span>
+      </div>
+      <div class="term-body">
+        <p class="term-prompt"><span class="term-ps1">satro@learn:~$</span><span>sudo teacher</span><span class="term-cursor" aria-hidden="true"></span></p>
+        <h1 class="term-h1">درجات الطلبة</h1>
+        <p class="term-sub">بعد ما تدخل الكود، تقدر تمسح أي بوست أو رد من <a href="/board">ساحة الطلبة</a>.</p>
+      </div>
+    </section>
+
+    <div class="tcard" id="gate">
+      <p class="tcard-label">// teacher</p>
+      <h2 class="tcard-title">ادخل كود المدرس</h2>
+      <label class="field-label" for="teacherCode">كود المدرس</label>
+      <input id="teacherCode" class="field tfield code-field" type="text" dir="ltr" autocomplete="off" maxlength="12">
+      <button id="showBtn" class="btn tbtn" type="button">اعرض الطلبة</button>
+      <p class="notice-line" id="teacherError" hidden></p>
+    </div>
+
+    <div id="results" hidden>
+      <p class="stat-line">عدد الطلبة: <span id="studentTotal">0</span>
+        <button id="teacherLogout" class="link-btn" type="button">اخرج</button>
+      </p>
+      <div id="studentTable" class="student-list"></div>
+
+      <h2 class="tcard-title" style="margin-top:20px">الساحات الخاصة</h2>
+      <p class="hint-line">كل ساحة عملها طالب، ومين فيها، وآخر رسايلها.</p>
+      <div id="roomTable" class="student-list"></div>
+    </div>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script>
+<script>
+(function () {
+  var byId = function (id) { return document.getElementById(id); };
+
+  function showError(text) {
+    var el = byId('teacherError');
+    el.textContent = text;
+    el.hidden = !text;
+  }
+
+  function load() {
+    var code = byId('teacherCode').value.trim();
+    if (!code) { showError('اكتب كود المدرس.'); return; }
+    showError('');
+    byId('showBtn').disabled = true;
+    fetch('/api/teacher?code=' + encodeURIComponent(code)).then(function (r) { return r.json(); }).then(function (data) {
+      byId('showBtn').disabled = false;
+      if (data.error === 'wrong_code') { showError('الكود غلط.'); return; }
+      if (data.error) { showError('مش قادر أجيب البيانات دلوقتي.'); return; }
+      try { localStorage.setItem('satro_teacher', code); } catch (e) {}
+      byId('gate').hidden = true;
+      byId('results').hidden = false;
+      byId('studentTotal').textContent = String(data.students.length);
+      var box = byId('studentTable');
+      box.textContent = '';
+      if (!data.students.length) {
+        box.textContent = 'مفيش طلبة لسه.';
+        return;
+      }
+      loadRooms(code);
+      data.students.forEach(function (s) {
+        var row = document.createElement('div');
+        row.className = 'student-row';
+
+        var GRADE_NAMES = {
+          'prep-1': 'إعدادي 1', 'prep-2': 'إعدادي 2', 'prep-3': 'إعدادي 3',
+          'sec-1': 'ثانوي 1', 'sec-2': 'ثانوي 2', 'sec-3': 'ثانوي 3'
+        };
+        var name = document.createElement('p');
+        name.className = 'student-name';
+        name.textContent = s.name + (GRADE_NAMES[s.grade] ? ' — ' + GRADE_NAMES[s.grade] : ' — من غير مرحلة');
+
+        var code = document.createElement('p');
+        code.className = 'student-code';
+        code.dir = 'ltr';
+        code.textContent = s.code;
+
+        var done = document.createElement('p');
+        done.className = 'student-meta';
+        done.textContent = 'خلص ' + s.done + ' درس';
+
+        row.appendChild(name);
+        row.appendChild(code);
+        row.appendChild(done);
+
+        if (s.exams.length) {
+          s.exams.forEach(function (exam) {
+            var score = document.createElement('p');
+            score.className = 'student-meta';
+            score.textContent = (exam.level === 4 ? 'مسار الويب' : 'مستوى ' + exam.level) + ': ' + exam.score + ' من ' + exam.total;
+            row.appendChild(score);
+          });
+        } else {
+          var none = document.createElement('p');
+          none.className = 'student-meta';
+          none.textContent = 'مفيش امتحانات';
+          row.appendChild(none);
+        }
+
+        box.appendChild(row);
+      });
+    }).catch(function () {
+      byId('showBtn').disabled = false;
+      showError('النت فصل. جرّب تاني.');
+    });
+  }
+
+  function loadRooms(teacherCode) {
+    var box = byId('roomTable');
+    box.textContent = 'بيحمّل…';
+    fetch('/api/rooms/all?teacher=' + encodeURIComponent(teacherCode)).then(function (r) { return r.json(); }).then(function (data) {
+      box.textContent = '';
+      var rooms = (data && data.rooms) || [];
+      if (!rooms.length) { box.textContent = 'مفيش ساحات خاصة لسه.'; return; }
+      rooms.forEach(function (room) {
+        var wrap = document.createElement('div');
+        wrap.className = 'teacher-room';
+
+        var name = document.createElement('p');
+        name.className = 'teacher-room-name';
+        name.textContent = room.name + (room.closed ? ' (مقفولة)' : '');
+        wrap.appendChild(name);
+
+        var info = document.createElement('p');
+        info.className = 'teacher-room-line';
+        info.textContent = 'صاحبها: ' + room.owner + ' · كود الدعوة: ' + room.invite + ' · ' + room.members.length + ' عضو · ' + room.messages.length + ' رسالة';
+        wrap.appendChild(info);
+
+        var who = document.createElement('p');
+        who.className = 'teacher-room-line';
+        who.textContent = 'الأعضاء: ' + room.members.map(function (m) { return m.name; }).join('، ');
+        wrap.appendChild(who);
+
+        room.messages.slice(-15).forEach(function (m) {
+          var line = document.createElement('p');
+          line.className = 'teacher-room-msg';
+          line.textContent = m.name + ': ' + m.body;
+          wrap.appendChild(line);
+        });
+
+        box.appendChild(wrap);
+      });
+    }).catch(function () { box.textContent = 'مش قادر أجيب الساحات دلوقتي.'; });
+  }
+
+  byId('showBtn').addEventListener('click', load);
+  byId('teacherCode').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { load(); }
+  });
+})();
+
+  /* a teacher session from an earlier visit opens the page straight away */
+  fetch('/api/teacher').then(function (r) { return r.json(); }).then(function (data) {
+    if (data && data.students) { render(data); }
+  }).catch(function () {});
+
+  byId('teacherLogout').addEventListener('click', function () {
+    try { localStorage.removeItem('satro_teacher'); } catch (e) {}
+    fetch('/api/logout', { method: 'POST' }).catch(function () {}).then(function () {
+      location.href = '/account';
+    });
+  });
+</script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

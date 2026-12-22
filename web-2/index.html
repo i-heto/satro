@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — HTML: نصوص وعناوين وقوايم</title>
+<meta name="description" content="Satro — HTML: نصوص وعناوين وقوايم: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/web-2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — HTML: نصوص وعناوين وقوايم">
+<meta property="og:description" content="Satro — HTML: نصوص وعناوين وقوايم: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/web-2">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — HTML: نصوص وعناوين وقوايم">
+<meta name="twitter:description" content="Satro — HTML: نصوص وعناوين وقوايم: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">web · lesson 02</div>
+  </header>
+
+  <main>
+    <div class="step-label">مسار الويب · 02 / 14</div>
+    <h1>رتّب المحتوى بعناوين وقوايم</h1>
+    <p class="lead">الصفحة اللي كلها كلام متلزق مفيش حد بيقراها. العناوين والقوايم هي اللي بتنظمها.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="htmlmixed"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب الكود هنا">&lt;!doctype html&gt;
+&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;خطة مذاكرتي&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;خطة مذاكرتي&lt;/h1&gt;
+
+  &lt;h2&gt;المواد&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;رياضة&lt;/li&gt;
+    &lt;li&gt;علوم&lt;/li&gt;
+    &lt;li&gt;حاسب&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;h2&gt;خطتي&lt;/h2&gt;
+  &lt;p&gt;أهم حاجة: &lt;strong&gt;أراجع شوية كل يوم&lt;/strong&gt;، مش كله آخر يوم.&lt;/p&gt;
+  &lt;p&gt;لو حبيت تجرب برمجة بالبلوكات: &lt;a href=&quot;https://scratch.mit.edu&quot;&gt;سكراتش&lt;/a&gt;.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+
+      <div class="actions">
+        <button id="run" type="button">شغّل الكود</button>
+        <p id="status">عدّل الكود ودوس «شغّل الكود» عشان تشوف الصفحة تحت.</p>
+      </div>
+
+      <div class="output">
+        <div class="label">preview</div>
+        <iframe id="preview" class="preview" title="معاينة الصفحة" sandbox="allow-scripts"></iframe>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">&lt;h2&gt;</span>
+      <p>عنوان أصغر من h1. بتقسم بيه الصفحة لأجزاء.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">&lt;ul&gt; &lt;li&gt;</span>
+      <p>قايمة نقط: ul هي القايمة، و li كل عنصر فيها.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">&lt;strong&gt; و &lt;a&gt;</span>
+      <p>strong بيخلي الكلام عريض ومهم، و a لينك بيفتح صفحة تانية.</p>
+    </div>
+
+    <p style="margin-top:14px">المحتوى المنظم بيتقرا، والمحتوى المتلزق بيتقفل.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>العناوين ليها ترتيب</h3>
+    <p><code>&lt;h1&gt;</code> أكبر عنوان في الصفحة، وبعده <code>&lt;h2&gt;</code> لأقسام الصفحة، وبعده <code>&lt;h3&gt;</code> للأقسام اللي جوه الأقسام. الترتيب ده مش تزيين: قارئ الشاشة ومحرك البحث بيعتمدوا عليه عشان يفهموا الصفحة.</p>
+    <p>القاعدة: عنوان <code>h1</code> واحد، وبعده <code>h2</code> لكل قسم، ومتنطش من <code>h1</code> لـ <code>h3</code> على طول.</p>
+    <h3>القوايم</h3>
+    <p><code>&lt;ul&gt;</code> قايمة من غير ترتيب (بتظهر بنقط)، و<code>&lt;ol&gt;</code> قايمة مرقّمة. كل عنصر جوه القايمة بيتكتب في <code>&lt;li&gt;</code>.</p>
+    <p>لو الترتيب مهم زي خطوات، استخدم <code>ol</code>. لو الترتيب مش مهم زي قايمة مواد، استخدم <code>ul</code>.</p>
+    <h3>تأكيد الكلام واللينكات</h3>
+    <p><code>&lt;strong&gt;</code> بيخلي الكلام عريض ومعناه «ده مهم»، و<code>&lt;em&gt;</code> بيخليه مايل ومعناه «ده اللي أنا مقصده». الاتنين ليهم معنى، مش شكل بس.</p>
+    <p>اللينك <code>&lt;a href="..."&gt;</code>: العنوان اللي هيودي له في <code>href</code>، والكلام اللي بيتداس عليه بين الوسمين.</p>
+    <h3>الفقرات مش أسطر</h3>
+    <p>المتصفح بيلغي المسافات والأسطر الزيادة في الكود. لو عايز سطر جديد، اعمل فقرة جديدة بـ <code>&lt;p&gt;</code>، مش تدوس Enter عشر مرات.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. قايمة نقط وقايمة مرقمة</p>
+      <pre class="ex-code" dir="ltr">&lt;ul&gt;
+  &lt;li&gt;رياضة&lt;/li&gt;
+  &lt;li&gt;علوم&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;أراجع الدرس&lt;/li&gt;
+  &lt;li&gt;أحل التمارين&lt;/li&gt;
+&lt;/ol&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر</p>
+      <pre class="ex-out" dir="rtl">الأولى بتظهر بنقط، والتانية بأرقام 1 و2. نفس العناصر، والقايمة هي اللي بتحدد الشكل.</pre>
+      <p class="ex-text">لو غيّرت <code>ul</code> لـ <code>ol</code> في قايمة المواد، الأرقام هتظهر لوحدها من غير ما تكتبها. عشان كده بتختار الوسم حسب المعنى مش حسب الشكل.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. لينك بيفتح موقع تاني</p>
+      <pre class="ex-code" dir="ltr">&lt;a href=&quot;https://scratch.mit.edu&quot;&gt;سكراتش&lt;/a&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر</p>
+      <pre class="ex-out" dir="rtl">كلمة «سكراتش» بتطلع زرقا ومسطّرة، ولما تدوس عليها بيفتح الموقع.</pre>
+      <p class="ex-text">الكلام اللي بيتداس عليه لازم يكون بين الوسمين، والعنوان كامل في <code>href</code>. لو نسيت <code>https://</code> المتصفح بيدوّر على الموقع جوه موقعك.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. المسافات بتتلغي</p>
+      <pre class="ex-code" dir="ltr">&lt;p&gt;أول سطر
+
+
+      وبعده مسافات كتير&lt;/p&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر</p>
+      <pre class="ex-out" dir="rtl">النص بيطلع في سطر واحد متواصل، مهما حطيت مسافات وأسطر فاضية في الكود.</pre>
+      <p class="ex-text">ده مش غلط، ده تنظيم: المتصفح بيعتمد على الوسوم مش على شكلك في المحرر. عايز مسافة؟ فقرة جديدة أو CSS.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">&lt;h1&gt;خطة مذاكرتي&lt;/h1&gt;
+&lt;h1&gt;المواد&lt;/h1&gt;</code></p>
+      <p class="mistake-why"><code>h1</code> معناه عنوان الصفحة، وواحد بس في الصفحة. الأقسام اللي بعده <code>h2</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">&lt;h1&gt;خطة مذاكرتي&lt;/h1&gt;
+&lt;h2&gt;المواد&lt;/h2&gt;</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">&lt;li&gt;رياضة&lt;/li&gt;</code></p>
+      <p class="mistake-why">عنصر القايمة لازم يكون جوه <code>ul</code> أو <code>ol</code>. لوحده بيطلع نص عادي من غير نقطة ولا رقم.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">&lt;ul&gt;
+  &lt;li&gt;رياضة&lt;/li&gt;
+&lt;/ul&gt;</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">&lt;a&gt;سكراتش&lt;/a&gt;</code></p>
+      <p class="mistake-why">من غير <code>href</code> مفيش عنوان يتودّي له، فالكلمة بتفضل نص عادي ومش بتتداس.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">&lt;a href=&quot;https://scratch.mit.edu&quot;&gt;سكراتش&lt;/a&gt;</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>زوّد مادة رابعة في القايمة.</li>
+      <li>غيّر لينك سكراتش للينك أي موقع بتحبه.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>زوّد قسم <code>h2</code> جديد اسمه «مواعيدي»، وجواه قايمة مرقمة بثلاث مواعيد.</li>
+      <li>حوّل قايمة المواد من نقط لترقيم، وشوف الفرق في الشكل.</li>
+      <li>اعمل لينك لمدرستك أو لأي موقع بتحبه، وجرّب تدوس عليه في المعاينة.</li>
+      <li>اكتب فقرة فيها كلمة مهمة بـ <code>strong</code> وكلمة تانية بـ <code>em</code>.</li>
+    </ol>
+
+    <section class="ask-box" id="askBox" data-lesson="33">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="33"></div>
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/web-3">اللي بعده: CSS: ألوان وخطوط</a>
+      <a class="nav-back" href="/web">كل دروس مسار الويب</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="/codemirror/lib/codemirror.js"></script>
+<script src="/codemirror/mode/python/python.js"></script>
+<script src="/codemirror/mode/javascript/javascript.js"></script>
+<script src="/codemirror/mode/css/css.js"></script>
+<script src="/codemirror/mode/xml/xml.js"></script>
+<script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+<script src="/codemirror/addon/edit/closebrackets.js"></script>
+<script src="/codemirror/addon/edit/matchbrackets.js"></script>
+<script src="/cm-setup.js?v=20261214n"></script>
+<script src="account.js?v=20261214n"></script><script src="html-web.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+</body>
+</html>

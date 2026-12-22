@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — الكلاسات والكائنات</title>
+<meta name="description" content="Satro — الكلاسات والكائنات: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/lesson-19">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — الكلاسات والكائنات">
+<meta property="og:description" content="Satro — الكلاسات والكائنات: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/lesson-19">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — الكلاسات والكائنات">
+<meta name="twitter:description" content="Satro — الكلاسات والكائنات: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · lesson 19</div>
+  </header>
+
+  <main>
+    <div class="step-label">19 / شوف الأول</div>
+    <h1>اعمل نوع جديد من الحاجات</h1>
+    <p class="lead">بدل ما تعمل دالة لكل طالب، بتعمل نوع اسمه Student، وكل طالب بياخد اسمه ودرجته لوحده. دوس شغّل وشوف.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="python"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب كود بايثون هنا">class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+    def report(self):
+        print(self.name + &quot; جاب &quot; + str(self.grade) + &quot; من 20&quot;)
+
+s1 = Student(&quot;سلمى&quot;, 18)
+s1.report()</textarea>
+
+      <div class="actions">
+        <button id="run" type="button" data-state="loading" aria-disabled="true">بجهّز بايثون…</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p id="status">بجهّز بايثون… أول مرة بس، التحميل ممكن ياخد شوية.</p>
+      </div>
+
+      <div class="input-row" id="inputRow" hidden>
+        <label for="inputValue">لو الكود بياخد <code>input</code>، اكتب القيمة هنا الأول</label>
+        <input id="inputValue" type="text" dir="auto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText">بجهّز بايثون…</p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">class Student:</span>
+      <p><code>class</code> معناها: اعمل نوع جديد اسمه Student. النوع ده زي قالب بتعمل منه حاجات.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">def __init__(self, name, grade):</span>
+      <p>دي بتتنفّذ أول ما تعمل حاجة جديدة من النوع ده. <code>self</code> معناها الحاجة نفسها.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">s1.report()</span>
+      <p>بعد ما عملنا طالب اسمه سلمى، ندهنا على الأمر اللي جواه بالنقطة.</p>
+    </div>
+
+    <p style="margin-top:14px">كل طالب بتعمله ليه بياناته لوحده، حتى لو الاتنين من نفس النوع.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>الكلاس قالب، والكائن نسخة منه</h3>
+    <p>الكلاس بيوصف شكل الحاجة: الطالب عنده اسم ودرجة، وعنده دالة بتطلع تقريره. الكائن طالب واحد بعينه، ببياناته هو.</p>
+    <h3>__init__ بتشتغل لوحدها</h3>
+    <p>لما تكتب <code>Student("سلمى", 18)</code>، بايثون بتنادي <code>__init__</code> تلقائياً وتمرّر القيمتين. مش بتناديها بنفسك.</p>
+    <h3>self هي الكائن نفسه</h3>
+    <p><code>self.name</code> معناه «اسم الكائن ده». لازم <code>self</code> تبقى أول وسيط في كل دالة جوه الكلاس، عشان بايثون تعرف الدالة بتشتغل على أنهي كائن.</p>
+    <h3>كل كائن وبياناته</h3>
+    <p>لو عملت كائنين، كل واحد عنده نسخته من البيانات. تغيير درجة كائن مش بيغيّر التاني، وده أهم فرق بين الكلاس والقايمة العادية.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. كائنين من نفس الكلاس</p>
+      <pre class="ex-code" dir="ltr">class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+s1 = Student(&quot;سلمى&quot;, 18)
+s2 = Student(&quot;علي&quot;, 12)
+print(s1.name, s1.score)
+print(s2.name, s2.score)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">سلمى 18
+علي 12</pre>
+      <p class="ex-text">نفس الكلاس، بيانات مختلفة. <code>__init__</code> اتنفّذت مرتين، مرة لكل كائن.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. دالة بتستخدم بيانات الكائن</p>
+      <pre class="ex-code" dir="ltr">class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+    def passed(self):
+        return self.score &gt;= 10
+
+print(Student(&quot;علي&quot;, 12).passed())
+print(Student(&quot;منى&quot;, 7).passed())</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">True
+False</pre>
+      <p class="ex-text">الدالة بتقرا <code>self.score</code> من الكائن اللي اتنادت عليه، فكل كائن بيجاوب على حسب بياناته.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. تعديل بيانات كائن واحد</p>
+      <pre class="ex-code" dir="ltr">class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+    def passed(self):
+        return self.score &gt;= 10
+
+s = Student(&quot;علي&quot;, 12)
+print(s.passed())
+s.score = 8
+print(s.passed())</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">True
+False</pre>
+      <p class="ex-text">غيّرنا <code>score</code> على الكائن نفسه، فالدالة رجّعت نتيجة مختلفة في النداء التاني.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">class Student:
+    def __init__(name, score):
+        self.name = name</code></p>
+      <p class="mistake-why">ناقص <code>self</code> كأول وسيط. بايثون بتمرر الكائن أول حاجة، فالمعاملات بتتحرك كلها.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">class Student:
+    def __init__(self, name, score):
+        self.name = name</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">class Student:
+    def __init__(self, name):
+        self.name = name
+
+s = Student(&quot;علي&quot;)
+print(s.report())</code></p>
+      <p class="mistake-why">الدالة <code>report</code> مش متعرّفة في الكلاس، فبايثون بتطلع <code>AttributeError</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def report(self):
+        print(self.name)</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">s = Student
+print(s.name)</code></p>
+      <p class="mistake-why">من غير أقواس انت أخدت الكلاس نفسه مش كائن، والكلاس مالوش <code>name</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">s = Student(&quot;علي&quot;, 12)
+print(s.name)</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>اعمل طالب تاني اسمه «منى» بدرجة 15 ونادي على <code>report</code> بتاعه.</li>
+      <li>غيّر النص اللي بيطبع عشان يبان فيه «نجح» لو الدرجة 10 أو أكتر.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اعمل كلاس <code>Book</code> فيه عنوان وسعر ودالة تطبعهم.</li>
+      <li>ضيف دالة <code>discounted</code> ترجّع السعر بعد خصم 10%.</li>
+      <li>اعمل كائنين وشوف إن بياناتهم مستقلة.</li>
+      <li>غيّر سعر كائن واحد بس واطبع الاتنين.</li>
+    </ol>
+
+
+    <section class="ask-box" id="askBox" data-lesson="19">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="19"></div>
+
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/lesson-20">الدرس اللي بعده: الملفات</a>
+      <a class="nav-back" href="/">كل الدروس</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script><script src="/codemirror/lib/codemirror.js"></script><script src="/codemirror/mode/python/python.js"></script><script src="/codemirror/mode/javascript/javascript.js"></script><script src="/codemirror/mode/css/css.js"></script><script src="/codemirror/mode/xml/xml.js"></script><script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script><script src="/codemirror/addon/edit/closebrackets.js"></script><script src="/codemirror/addon/edit/matchbrackets.js"></script><script src="/cm-setup.js?v=20261214n"></script><script src="app.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

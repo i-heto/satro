@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — خوارزميات الذكاء الاصطناعي</title>
+<meta name="description" content="Satro — خوارزميات الذكاء الاصطناعي: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/ai-algorithms">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — خوارزميات الذكاء الاصطناعي">
+<meta property="og:description" content="Satro — خوارزميات الذكاء الاصطناعي: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/ai-algorithms">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — خوارزميات الذكاء الاصطناعي">
+<meta name="twitter:description" content="Satro — خوارزميات الذكاء الاصطناعي: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · prep 3 · 02/06</div>
+  </header>
+  <main>
+    <div class="step-label">إعدادي 3 · الترم الأول · الدرس 2 من 6</div>
+    <h1>خوارزميات الذكاء الاصطناعي</h1>
+    <p class="lead">الذكاء الاصطناعي مش سحر، هو خوارزميات معروفة بتشتغل على بيانات كبيرة.</p>
+
+    <h2>يعني إيه خوارزمية؟</h2>
+    <p>مجموعة خطوات محددة ومرتبة بتنتهي في وقت معين، وبتطلع حل. خوارزمية البحث عن رقم في قايمة، وخوارزمية الترتيب، وخوارزمية حساب أقصر طريق، كلها أمثلة. الذكاء الاصطناعي بيستخدم عائلات أكبر من الخوارزميات دي على بيانات كتير.</p>
+
+    <h2>أربع عائلات مهمة</h2>
+    <table class="tbl">
+      <tr><th>العائلة</th><th>بتعمل إيه</th><th>مثال</th></tr>
+      <tr><td>البحث</td><td>تدور على أفضل حل وسط احتمالات كتير</td><td>لعبة شطرنج، أقصر طريق</td></tr>
+      <tr><td>التصنيف</td><td>تحط الحاجة في فئة من فئات معروفة</td><td>سبام ولا مش سبام، مريض ولا سليم</td></tr>
+      <tr><td>التجميع</td><td>تجمع حاجات متشابهة من غير ما حد يقولك الفئات</td><td>تقسيم العملاء لمجموعات حسب السلوك</td></tr>
+      <tr><td>التنبؤ</td><td>تتوقع رقم من بيانات قديمة</td><td>توقع سعر، توقع درجة حرارة</td></tr>
+    </table>
+
+    <h2>البحث: قوة ولا سرعة</h2>
+    <p>البحث الشامل بيجرب كل احتمال، فبيلاقي الحل الأفضل بس بياخد وقت طويل. البحث الذكي بيستخدم تقدير يوجّهه، فبيوصل بسرعة لحل كويس مش بالضرورة الأفضل. في الشطرنج، عدد الاحتمالات أكبر من عدد ذرات الكون، فمستحيل نجرب كل حاجة. لازم نختار.</p>
+
+    <h2>من الخوارزمية للموديل</h2>
+    <p>الخوارزمية هي الطريقة، والموديل هو النتيجة بعد التدريب. تدّي الخوارزمية بيانات، تطلعلك موديل جاهز يستخدمه تطبيق. والموديل بيتقيّم بمقاييس: دقة، وسرعة، وعدد الغلطات، وتوازن بين الفئات.</p>
+
+    <h2>خطوة إنسانية لازمة</h2>
+    <p>قبل أي موديل: البيانات منين؟ مين اتأثر غيابها؟ مين المسؤول عن القرار؟ الإجابات دي مش في الكود، دي في اللي بيكتبه واللي بيستخدمه.</p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه الفرق بين التصنيف والتجميع؟</summary>
+        <p>التصنيف بيحط الحاجة في فئات معروفة مسبقًا، والتجميع بيكتشف المجموعات المتشابهة لوحده.</p>
+      </details>
+      <details class="qa">
+        <summary>ليه مش بنستخدم البحث الشامل في الشطرنج؟</summary>
+        <p>لأن عدد الاحتمالات ضخم جدًا، فالوقت المطلوب مستحيل.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/predict-model">اللي بعده: التنبؤ باستخدام نموذج الذكاء الاصطناعي</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — مشروع صغير على خطوات</title>
+<meta name="description" content="Satro — مشروع صغير على خطوات: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/lesson-23">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — مشروع صغير على خطوات">
+<meta property="og:description" content="Satro — مشروع صغير على خطوات: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/lesson-23">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — مشروع صغير على خطوات">
+<meta name="twitter:description" content="Satro — مشروع صغير على خطوات: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · lesson 23</div>
+  </header>
+
+  <main>
+    <div class="step-label">23 / شوف الأول</div>
+    <h1>مشروع صغير على خطوات</h1>
+    <p class="lead">المشروع ده بيحسب فاتورة. بنقسمه خطوات: الأسعار، وبعدين الحساب، وبعدين الطباعة. دوس شغّل وشوف.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="python"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب كود بايثون هنا">prices = {&quot;قلم&quot;: 5, &quot;كشكول&quot;: 12}
+
+def total(cart):
+    result = 0
+    for name in cart:
+        result = result + prices[name]
+    return result
+
+print(total([&quot;قلم&quot;, &quot;قلم&quot;, &quot;كشكول&quot;]))</textarea>
+
+      <div class="actions">
+        <button id="run" type="button" data-state="loading" aria-disabled="true">بجهّز بايثون…</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p id="status">بجهّز بايثون… أول مرة بس، التحميل ممكن ياخد شوية.</p>
+      </div>
+
+      <div class="input-row" id="inputRow" hidden>
+        <label for="inputValue">لو الكود بياخد <code>input</code>، اكتب القيمة هنا الأول</label>
+        <input id="inputValue" type="text" dir="auto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText">بجهّز بايثون…</p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">prices = {...}</span>
+      <p>الخطوة الأولى: خزّنا الأسعار في قاموس، كل منتج وسعره.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">def total(cart):</span>
+      <p>الخطوة التانية: دالة بتاخد اللي في السلة وترجّع مجموع الفاتورة.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">print(total([...]))</span>
+      <p>الخطوة التالتة: ندهنا على الدالة بالسلة، وطبعنا الناتج.</p>
+    </div>
+
+    <p style="margin-top:14px">أي مشروع كبير بيتقسم كده: داتا، ودوال بتشتغل على الداتا، وبعدين تنفيذ.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>من الفكرة للكود</h3>
+    <p>هنعمل برنامج سلة مشتريات: الأسعار في قاموس، السلة قايمة أسماء، والبرنامج يحسب الإجمالي ويطبع فاتورة.</p>
+    <h3>الخطوات</h3>
+    <p>1) الأسعار. 2) دالة بتحسب إجمالي السلة. 3) فاتورة سطر لكل صنف. 4) خصم لو الإجمالي عدّى حد. كل خطوة صغيرة وبتتختبر لوحدها.</p>
+    <h3>افصل الداتا عن المنطق</h3>
+    <p>الأسعار قاموس بره الدالة، والدالة بتاخد السلة بس. كده تغيير سعر مش محتاج تلمس الدالة خالص.</p>
+    <h3>اختبر الحالات الغريبة</h3>
+    <p>سلة فاضية، صنف مش موجود في الأسعار، كمية كبيرة. الحماية من الصنف المش موجود أهم حاجة، لأنها أشهر سبب لتوقف البرنامج.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. إجمالي السلة</p>
+      <pre class="ex-code" dir="ltr">prices = {&quot;قلم&quot;: 5, &quot;كشكول&quot;: 12}
+cart = [&quot;قلم&quot;, &quot;قلم&quot;, &quot;كشكول&quot;]
+
+def total(cart):
+    result = 0
+    for name in cart:
+        result = result + prices[name]
+    return result
+
+print(total(cart))</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">22</pre>
+      <p class="ex-text">قلم مرتين = 10، وكشكول 12، فالإجمالي 22. الدالة بتقرا الأسعار من بره وبتاخد السلة بس.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. فاتورة سطر لكل صنف</p>
+      <pre class="ex-code" dir="ltr">prices = {&quot;قلم&quot;: 5, &quot;كشكول&quot;: 12}
+cart = [&quot;قلم&quot;, &quot;قلم&quot;, &quot;كشكول&quot;]
+for item in cart:
+    print(item, &quot;=&quot;, prices[item])</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">قلم = 5
+قلم = 5
+كشكول = 12</pre>
+      <p class="ex-text">سطر لكل صنف بسعره. لو عايز تجمّع المتكرر، ده تحسين بعد ما الأساس يشتغل.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. حماية من صنف مش موجود</p>
+      <pre class="ex-code" dir="ltr">prices = {&quot;قلم&quot;: 5}
+cart = [&quot;قلم&quot;, &quot;مسطرة&quot;]
+total = 0
+for item in cart:
+    if item in prices:
+        total = total + prices[item]
+    else:
+        print(&quot;مش موجود:&quot;, item)
+print(total)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">مش موجود: مسطرة
+5</pre>
+      <p class="ex-text">البرنامج كمّل، طبّع إن المسطرة مش في الأسعار، وحسب اللي موجود بس. من غير <code>if</code> كان البرنامج وقع بـ <code>KeyError</code>.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">prices = {&quot;قلم&quot;: 5}
+cart = [&quot;قلم&quot;, &quot;مسطرة&quot;]
+for item in cart:
+    print(prices[item])</code></p>
+      <p class="mistake-why">الصنف المش موجود بيطلع <code>KeyError</code> وبيوقف البرنامج. افحص بـ <code>in</code> الأول.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">for item in cart:
+    if item in prices:
+        print(prices[item])</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">def total(cart):
+    result = 0
+    for name in cart:
+        result = result + prices[name]</code></p>
+      <p class="mistake-why">من غير <code>return</code> الدالة بترجّع <code>None</code>، والطباعة بتطلع None.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">def total(cart):
+    result = 0
+    for name in cart:
+        result = result + prices[name]
+    return result</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">cart = &quot;قلم&quot;
+for item in cart:
+    print(prices[item])</code></p>
+      <p class="mistake-why">النص بيتلف حرف حرف، فبتدوّر على أسعار حروف مش أصناف، وبيطلع <code>KeyError</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">cart = [&quot;قلم&quot;]
+for item in cart:
+    print(prices[item])</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>زوّد منتج جديد في الأسعار وحطه في السلة.</li>
+      <li>غيّر الدالة بحيث ترجّع أغلى منتج في السلة بدل مجموع الفاتورة.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>ضيف صنفين جداد للأسعار.</li>
+      <li>اعمل فاتورة كاملة فيها سعر كل صنف والإجمالي.</li>
+      <li>احمي الكود من صنف مش موجود.</li>
+      <li>ضيف خصم 10% لو الإجمالي عدّى 50.</li>
+    </ol>
+
+
+    <section class="ask-box" id="askBox" data-lesson="23">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="23"></div>
+
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/lesson-24">الدرس اللي بعده: المدخلات input</a>
+      <a class="nav-back" href="/">كل الدروس</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script><script src="/codemirror/lib/codemirror.js"></script><script src="/codemirror/mode/python/python.js"></script><script src="/codemirror/mode/javascript/javascript.js"></script><script src="/codemirror/mode/css/css.js"></script><script src="/codemirror/mode/xml/xml.js"></script><script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script><script src="/codemirror/addon/edit/closebrackets.js"></script><script src="/codemirror/addon/edit/matchbrackets.js"></script><script src="/cm-setup.js?v=20261214n"></script><script src="app.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

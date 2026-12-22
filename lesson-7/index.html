@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — لفة على القايمة</title>
+<meta name="description" content="Satro — لفة على القايمة: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/lesson-7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — لفة على القايمة">
+<meta property="og:description" content="Satro — لفة على القايمة: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/lesson-7">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — لفة على القايمة">
+<meta name="twitter:description" content="Satro — لفة على القايمة: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · lesson 07</div>
+  </header>
+
+  <main>
+    <div class="step-label">07 / شوف الأول</div>
+    <h1>لف على كل حاجة في القايمة</h1>
+    <p class="lead">الكود ده بياخد كل اسم ويسلّم عليه لوحده. دوس شغّل وشوف.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="python"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب كود بايثون هنا">names = [&quot;علي&quot;, &quot;منى&quot;, &quot;سارة&quot;]
+for name in names:
+    print(&quot;أهلا &quot; + name)</textarea>
+
+      <div class="actions">
+        <button id="run" type="button" data-state="loading" aria-disabled="true">بجهّز بايثون…</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p id="status">بجهّز بايثون… أول مرة بس، التحميل ممكن ياخد شوية.</p>
+      </div>
+
+      <div class="input-row" id="inputRow" hidden>
+        <label for="inputValue">لو الكود بياخد <code>input</code>، اكتب القيمة هنا الأول</label>
+        <input id="inputValue" type="text" dir="auto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText">بجهّز بايثون…</p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">for name in names:</span>
+      <p>معناها: خد كل حاجة في القايمة، واحدة ورا التانية.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">name</span>
+      <p>ده الصندوق اللي بياخد اسم جديد في كل دورة.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">"أهلا " + name</span>
+      <p>علامة <code>+</code> بين كلمتين بتلزقهم مع بعض.</p>
+    </div>
+
+    <p style="margin-top:14px">لو القايمة فيها عشرة أسماء، السطر اللي تحت <code>for</code> هيتنفّذ عشر مرات، من غير ما تكتبه عشر مرات.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>اللفة على القايمة</h3>
+    <p><code>for g in grades:</code> بتلف على عناصر القايمة نفسها، واحد ورا التاني. <code>g</code> بياخد قيمة العنصر في كل دورة، مش رقم مكانه.</p>
+    <p>ده أنضف من إنك تلف على الأرقام وتستخدم <code>grades[i]</code>، لأن بايثون بتعرف عدد العناصر لوحدها ومش هتخرج بره القايمة.</p>
+    <h3>التجميع جوه اللفة</h3>
+    <p>الحاجة اللي بتتكرر كتير: تبدأ بمتغير بره اللفة (مجموع، عدد، أعلى قيمة)، وتحدّثه جوه اللفة، وتستخدمه بعدها.</p>
+    <h3>بايثون فيها حاجات جاهزة</h3>
+    <p><code>sum(grades)</code> بترجّع المجموع، <code>max(grades)</code> الأعلى، <code>min(grades)</code> الأقل، <code>len(grades)</code> العدد. اعرفهم عشان متكتبش حاجة موجودة.</p>
+    <h3>لو محتاج المكان كمان</h3>
+    <p>ساعات تحتاج العنصر ورقمه مع بعض: <code>for i in range(len(grades)):</code> بتدّيك الأرقام، و<code>grades[i]</code> بتدّيك العنصر. أو <code>for i, g in enumerate(grades):</code> اللي بتدّيك الاتنين مرة واحدة.</p>
+    <h3>المعدل</h3>
+    <p>المعدل = المجموع ÷ العدد. خلي بالك: لو القايمة فاضية، العدد صفر والقسمة على صفر بتطلع خطأ.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. طباعة كل عنصر</p>
+      <pre class="ex-code" dir="ltr">grades = [80, 65, 90]
+for g in grades:
+    print(g)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">80
+65
+90</pre>
+      <p class="ex-text">تلات عناصر، تلات سطور طباعة. مفيش أرقام مكتوبة في الكود، اللفة بتاخد كل عنصر لوحده.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. المجموع والمعدل</p>
+      <pre class="ex-code" dir="ltr">grades = [80, 70, 90]
+total = 0
+for g in grades:
+    total = total + g
+print(total)
+print(total / len(grades))</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">240
+80.0</pre>
+      <p class="ex-text"><code>total</code> اتبدأ صفر قبل اللفة، واتزود جواها. 240 ÷ 3 = 80.0، والقسمة في بايثون بترجّع رقم عشري حتى لو الناتج صحيح.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. أعلى درجة من غير max</p>
+      <pre class="ex-code" dir="ltr">grades = [80, 70, 95, 60]
+best = grades[0]
+for g in grades:
+    if g &gt; best:
+        best = g
+print(best)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">95</pre>
+      <p class="ex-text">بنبدأ بأول عنصر كأعلى قيمة، وكل عنصر أكبر منه بياخد مكانه. نفس اللي <code>max(grades)</code> بتعمله، بس ده بيوضح الفكرة.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">for g in grades
+    print(g)</code></p>
+      <p class="mistake-why">ناقص النقطتين في آخر سطر اللفة.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">for g in grades:</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">grades = [80, 70]
+for g in grades:
+    total = total + g</code></p>
+      <p class="mistake-why"><code>total</code> مستخدم قبل ما يتعرّف. لازم يبدأ بصفر قبل اللفة.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">grades = [80, 70]
+total = 0
+for g in grades:
+    total = total + g</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">grades = []
+print(sum(grades) / len(grades))</code></p>
+      <p class="mistake-why">قايمة فاضية معناها قسمة على صفر، وبايثون بتطلع <code>ZeroDivisionError</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">if len(grades) &gt; 0:
+    print(sum(grades) / len(grades))</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>زوّد اسم رابع للقايمة وشغّل.</li>
+      <li>غيّر «أهلا» لـ «صباح الخير» وشغّل.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اعمل قايمة فيها أسعار 4 حاجات، واطبع مجموعها.</li>
+      <li>اطبع أعلى سعر وأقل سعر بـ <code>max</code> و<code>min</code>.</li>
+      <li>اطبع المعدل، وخلي بالك من القسمة على صفر.</li>
+      <li>اطبع كل عنصر مع رقم مكانه باستخدام <code>enumerate</code>.</li>
+    </ol>
+
+
+    <section class="ask-box" id="askBox" data-lesson="7">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="7"></div>
+
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/lesson-8">الدرس اللي بعده: الكلام وتقطيعه</a>
+      <a class="nav-back" href="/">كل الدروس</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script><script src="/codemirror/lib/codemirror.js"></script><script src="/codemirror/mode/python/python.js"></script><script src="/codemirror/mode/javascript/javascript.js"></script><script src="/codemirror/mode/css/css.js"></script><script src="/codemirror/mode/xml/xml.js"></script><script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script><script src="/codemirror/addon/edit/closebrackets.js"></script><script src="/codemirror/addon/edit/matchbrackets.js"></script><script src="/cm-setup.js?v=20261214n"></script><script src="app.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

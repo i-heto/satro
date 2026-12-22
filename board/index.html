@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — ساحة الطلبة</title>
+<meta name="description" content="ساحة الطلبة في Satro: اسأل عن أي درس، جاوب غيرك، وشارك اللي اتعلمته.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/board">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — ساحة الطلبة">
+<meta property="og:description" content="ساحة الطلبة في Satro: اسأل عن أي درس، جاوب غيرك، وشارك اللي اتعلمته.">
+<meta property="og:url" content="https://satro.cc.cd/board">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — ساحة الطلبة">
+<meta name="twitter:description" content="ساحة الطلبة في Satro: اسأل عن أي درس، جاوب غيرك، وشارك اللي اتعلمته.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+</head>
+<body class="board-page">
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">board · الساحة</div>
+  </header>
+  <main class="chat-main">
+    <div class="chat-head">
+      <p class="chat-cmd">satro@learn:~$ tail -f board.log</p>
+      <h1 class="chat-title">الساحة</h1>
+      <p class="chat-sub">اسأل في أي حاجة. مساعد «هيتو» بيرد على أي رسالة فيها اسمه، في البرمجة وفي أي موضوع تاني. <a href="/rooms">ساحاتي</a></p>
+    </div>
+    <div id="feed" class="chat-feed"></div>
+    <p class="chat-typing" id="typingLine" hidden></p>
+    <p class="chat-empty" id="emptyNote" hidden>لسه مفيش رسايل، كن أول واحد يسأل</p>
+  </main>
+</div>
+
+<div class="chat-composer" id="composer" hidden>
+  <div class="chat-quote" id="quoteChip" hidden>
+    <div class="chat-quote-body">
+      <span class="chat-quote-name" id="quoteName"></span>
+      <span class="chat-quote-text" id="quoteText"></span>
+    </div>
+    <button class="chat-quote-x" id="quoteCancel" type="button" aria-label="إلغاء الاقتباس">&times;</button>
+  </div>
+  <div class="chat-photo" id="photoChip" hidden>
+    <img id="photoPreview" alt="" />
+    <button class="chat-photo-x" id="photoCancel" type="button" aria-label="شيل الصورة">&times;</button>
+  </div>
+  <div class="chat-input-row">
+    <button class="chat-cam" id="photoBtn" type="button" aria-label="صورة">صورة</button>
+    <input id="photoInput" type="file" accept="image/*" hidden />
+    <textarea id="postBody" class="chat-input" rows="1" maxlength="500" dir="auto" placeholder="اكتب رسالتك"></textarea>
+    <button id="postBtn" class="chat-send" type="button">ابعت</button>
+  </div>
+  <p class="notice-line" id="postError" hidden></p>
+</div>
+
+<div class="chat-login" id="loginHint" hidden>
+  عشان تكتب في الساحة، <a href="/account">اعمل كود باسمك أو ادخل بكودك</a>.
+</div>
+</div>
+<script src="account.js?v=20261214n"></script>
+<script src="board.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

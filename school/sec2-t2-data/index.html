@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — تمثيل البيانات وتخزينها</title>
+<meta name="description" content="Satro — تمثيل البيانات وتخزينها: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/sec2-t2-data">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — تمثيل البيانات وتخزينها">
+<meta property="og:description" content="Satro — تمثيل البيانات وتخزينها: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/sec2-t2-data">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — تمثيل البيانات وتخزينها">
+<meta name="twitter:description" content="Satro — تمثيل البيانات وتخزينها: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 2 · 02/03</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 2 · الترم الثاني · الكمبيوتر وتكنولوجيا المعلومات · الدرس 2 من 3</div>
+    <h1>تمثيل البيانات وتخزينها</h1>
+    <p class="lead">الدرس ده بيكمّل درس البيانات: إزاي النص بيتحوّل لأرقام، وإزاي الصوت بيتحوّل لموجات متقطّعة، وإيه الفرق بين التخزين المؤقت والدائم.</p>
+
+    <h2>تمثيل النص</h2>
+    <p>كل حرف ليه رقم في جدول معروف اسمه ASCII: الحرف A رقمه 65، والحرف a رقمه 97، والرقم 0 رقمه 48. الكمبيوتر بيخزن الرقم، والشاشة هي اللي بترسم الحرف.</p>
+    <p>الحروف العربية والرموز محتاجة جدول أوسع اسمه Unicode، وده اللي بيسمح لأكتر من مليون حرف ورموز إنهم يتخزنوا.</p>
+    <p>يعني كلمة من 5 حروف = 5 أرقام على الأقل، وممكن أكتر لو الحرف محتاج أكتر من بايت.</p>
+
+    <h2>تمثيل الصوت</h2>
+    <p>الصوت في الطبيعة موجة متصلة. عشان نخزنه رقمي، بناخد قياسات صغيرة منها بسرعة، واسم العملية Sampling.</p>
+    <p>كل ما ناخد قياسات أكتر في الثانية (معدل العيّنات) وكل ما ندّي كل قياس قيم أكتر (دقة التمثيل)، الصوت يبقى أدق، والملف يبقى أكبر.</p>
+    <p>ملف صوت بجودة عادية 44100 قياس في الثانية، ومدة دقيقة = 2,646,000 قياس. عشان كده الصوت بيتضغط لـMP3.</p>
+
+    <h2>تمثيل الفيديو</h2>
+    <p>الفيديو = صور متتابعة + صوت. كل صورة اسمها إطار Frame، وعدد الإطارات في الثانية اسمه Frame Rate. 24 أو 30 إطار في الثانية بيدّي إحساس بالحركة.</p>
+    <p>الحجم بيزيد بسرعة جدًا: 30 إطار × 3 بايت للبكسل × 800×600 = حوالي 41 ميجابايت للثانية الواحدة قبل الضغط.</p>
+
+    <h2>التخزين المؤقت والدائم</h2>
+    <table class="tbl">
+      <tr><th>النوع</th><th>بيضيع مع الكهربا؟</th><th>مثال</th></tr>
+      <tr><td>ذاكرة عشوائية RAM</td><td>أيوه</td><td>البرامج المفتوحة دلوقتي</td></tr>
+      <tr><td>تخزين دائم</td><td>لأ</td><td>الهارد، الفلاشة، الكارت</td></tr>
+    </table>
+    <p>عشان كده لو الكهربا قطعت قبل ما تحفظ، شغلك في الـRAM بيضيع، واللي اتحفظ على الهارد بيفضل.</p>
+
+    <h2>جرّب بنفسك</h2>
+    <pre class="code"><code>text = "Satro"
+print([ord(ch) for ch in text])   # أكواد الحروف
+
+frames = 30 * 60          # 30 إطار × 60 ثانية
+per_frame = 800 * 600 * 3
+print(frames * per_frame / (1024 * 1024), "ميجابايت")</code></pre>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/lesson-12">درس القواميس</a> · <a href="/web-1">أول صفحة HTML</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه اللي بيخلي الحرف يتخزن في الكمبيوتر؟</summary>
+        <p>رقم في جدول ترميز زي ASCII أو Unicode. الكمبيوتر بيخزن الرقم، والشاشة بتحوّله لحرف.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه اللي يحصل لو زوّدنا معدل عيّنات الصوت؟</summary>
+        <p>الجودة تتحسن لأننا بناخد قياسات أكتر من الموجة، بس حجم الملف يزيد.</p>
+      </details>
+      <details class="qa">
+        <summary>ليه شغل بيضيع لو الكهربا قطعت؟</summary>
+        <p>لأنه كان في الـRAM وهي بتفقد محتواها مع انقطاع الكهربا. اللي بيتحفظ على تخزين دائم بيفضل.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/sec2-t2-media">اللي بعده: إنتاج وسائل الإعلام الرقمية</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

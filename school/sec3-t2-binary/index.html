@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — الثنائي والديسمال: حساب دقيق</title>
+<meta name="description" content="Satro — الثنائي والديسمال: حساب دقيق: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/sec3-t2-binary">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — الثنائي والديسمال: حساب دقيق">
+<meta property="og:description" content="Satro — الثنائي والديسمال: حساب دقيق: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/sec3-t2-binary">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — الثنائي والديسمال: حساب دقيق">
+<meta name="twitter:description" content="Satro — الثنائي والديسمال: حساب دقيق: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 3 · 01/03</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 3 · الترم الثاني · الكمبيوتر وتكنولوجيا المعلومات · الدرس 1 من 3</div>
+    <h1>الثنائي والديسمال: حساب دقيق</h1>
+    <p class="lead">في الصف الثالث بنتعامل مع الثنائي كحساب مش مجرد تحويل: نجمع ونطرح في الثنائي، ونفهم ليه الأرقام ليها حدود، وإيه اللي يحصل لما نتجاوزها.</p>
+
+    <h2>التحويل في الاتجاهين</h2>
+    <p>ثنائي ← عشري: اجمع أوزان الخانات اللي فيها 1. عشري ← ثنائي: اقسم على 2 واقرا البواقي من تحت لفوق، أو اطرح أكبر وزن متاح.</p>
+    <p>مثال سريع: 11010101 = 128 + 64 + 16 + 4 + 1 = 213.</p>
+
+    <h2>الجمع في الثنائي</h2>
+    <p>قواعد بسيطة: 0+0=0، 0+1=1، 1+0=1، 1+1=10 (صفر ونشيل واحد للخانة اللي بعدها)، 1+1+1=11.</p>
+    <p>مثال: 1011 + 1101.</p>
+    <ul>
+      <li>الخانة الأولى: 1+1 = 0 ونشيل 1</li>
+      <li>التانية: 1+0+1(المحمول) = 10، يعني 0 ونشيل 1</li>
+      <li>التالتة: 0+1+1 = 10، يعني 0 ونشيل 1</li>
+      <li>الرابعة: 1+1+1 = 11، يعني 1 ونشيل 1</li>
+    </ul>
+    <p>الناتج: 11000 = 24. ونتأكد بالعشري: 11 + 13 = 24. صح.</p>
+
+    <h2>حدود التخزين والتجاوز</h2>
+    <p>لو عندك 4 بت بس، أكبر رقم هو 1111 = 15. لو جمعت 1111 + 1، الناتج المنطقي 10000 (16) لكن مفيش مكان للبت الخامس، فالنتيجة بتبقى 0000 والبت الزايد بيتقال عليه Overflow.</p>
+    <p>عشان كده البرامج بتختار حجم المتغير على أساس أكبر قيمة متوقعة، مش على أساس القيمة الحالية.</p>
+
+    <h2>البت الموقّع</h2>
+    <p>لو عايزين نكتب أرقام سالبة، بنحجز البت الأول للإشارة: 0 يعني موجب و1 يعني سالب. في 4 بت: من −8 لـ7 بدل من 0 لـ15. نفس عدد الاحتمالات، بس اتقسمت بين الموجب والسالب.</p>
+
+    <h2>التحويل بـPython</h2>
+    <pre class="code"><code>print(int('11010101', 2))      # 213
+print(bin(213))                 # 0b11010101
+print(int('1011', 2) + int('1101', 2))   # 24
+print(bin(15 + 1))              # 0b10000
+
+# التجاوز في 4 بت: بنشيل كل اللي فوق الـ4 بت
+print((15 + 1) % 16)            # 0</code></pre>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/lesson-17">درس الأرقام</a> · <a href="/exam-3">امتحان المستوى الثالث</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>اجمع 1011 و1101 في الثنائي.</summary>
+        <p>الناتج 11000، يعني 24 في العشري. ونتأكد: 11 + 13 = 24.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه هو التجاوز Overflow؟</summary>
+        <p>لما نتيجة العملية محتاجة بتات أكتر من المساحة المتاحة، فالبت الزايد بيتشال والنتيجة تطلع غلط.</p>
+      </details>
+      <details class="qa">
+        <summary>لو عندك 4 بت وبت للإشارة، إيه أكبر وأصغر رقم؟</summary>
+        <p>من −8 لـ7. البت الأول للإشارة، والباقي للقيمة.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/sec3-t2-data">اللي بعده: البيانات: من البت للتخزين الكبير</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

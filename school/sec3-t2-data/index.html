@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — البيانات: من البت للتخزين الكبير</title>
+<meta name="description" content="Satro — البيانات: من البت للتخزين الكبير: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/sec3-t2-data">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — البيانات: من البت للتخزين الكبير">
+<meta property="og:description" content="Satro — البيانات: من البت للتخزين الكبير: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/sec3-t2-data">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — البيانات: من البت للتخزين الكبير">
+<meta name="twitter:description" content="Satro — البيانات: من البت للتخزين الكبير: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 3 · 02/03</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 3 · الترم الثاني · الكمبيوتر وتكنولوجيا المعلومات · الدرس 2 من 3</div>
+    <h1>البيانات: من البت للتخزين الكبير</h1>
+    <p class="lead">الدرس ده بيربط التمثيل بالحساب: تحسب حجم صورة أو فيديو أو قاعدة بيانات، وتفهم ليه اختيار طريقة التخزين بيغيّر التكلفة والسرعة.</p>
+
+    <h2>حساب الحجم خطوة بخطوة</h2>
+    <p>القاعدة: الحجم = عدد الوحدات × حجم الوحدة. للصورة: العرض × الطول × بايت لكل بكسل. للصوت: عدد القياسات في الثانية × مدة التسجيل × بايت لكل قياس. للفيديو: عدد الإطارات × حجم الإطار + الصوت.</p>
+    <p>مثال فيديو: 1280×720 بكسل، 3 بايت للبكسل، 24 إطار في الثانية، 60 ثانية. حجم الإطار = 2,764,800 بايت. في الثانية = 66,355,200 بايت. في الدقيقة = 3,981,312,000 بايت، يعني حوالي 3.7 جيجابايت قبل الضغط.</p>
+    <p>الرقم ده هو السبب الحقيقي وراء ضغط الفيديو: من غير ضغط مكنش حد قدر يبعت فيديو دقيقة على النت.</p>
+
+    <h2>أنواع البيانات وطريقة تخزينها</h2>
+    <table class="tbl">
+      <tr><th>النوع</th><th>بيتخزن إزاي</th><th>ملاحظة</th></tr>
+      <tr><td>نص</td><td>كود لكل حرف</td><td>الحجم بيعتمد على طول النص</td></tr>
+      <tr><td>رقم</td><td>ثنائي مباشر</td><td>الأرقام العشرية محتاجة تمثيل خاص</td></tr>
+      <tr><td>صورة</td><td>بكسل لكل نقطة</td><td>الأبعاد × بايت البكسل</td></tr>
+      <tr><td>صوت</td><td>قياسات متتابعة</td><td>معدل العيّنات × المدة</td></tr>
+    </table>
+
+    <h2>الضغط: توفير مقابل جودة</h2>
+    <p>ضغط بدون فقد بيحافظ على كل التفاصيل وبيشتغل على التكرار (ملف ZIP). ضغط بفقد بيشيل تفاصيل مش ملحوظة، وبيوصل لتوفير أكبر بكتير زي MP4 وMP3.</p>
+    <p>القاعدة: لو الملف ده هيترجع ويتراجع عنه (مستند، كود، بيانات)، استخدم ضغط بدون فقد. ولو محتوى بيتشاف بس (فيديو، صورة)، الضغط بفقد مقبول.</p>
+
+    <h2>النسخ الاحتياطي</h2>
+    <p>قاعدة 3-2-1: 3 نسخ من البيانات، على 2 نوع تخزين مختلفين، ونسخة واحدة بعيد عن مكان الشغل. النسخة الواحدة مش نسخة احتياطية، هي مجرد تأجيل للمشكلة.</p>
+
+    <h2>جرّب بنفسك</h2>
+    <pre class="code"><code>w, h, bpp = 1280, 720, 3
+frame = w * h * bpp
+per_sec = frame * 24
+per_min = per_sec * 60
+print(round(per_min / (1024 ** 3), 2), "جيجابايت")   # 3.71</code></pre>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/lesson-20">درس الملفات</a> · <a href="/lesson-12">درس القواميس</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>فيديو 1280×720، 3 بايت للبكسل، 24 إطار، دقيقة واحدة: حجمه كام قبل الضغط؟</summary>
+        <p>حوالي 3.7 جيجابايت. الإطار 2,764,800 بايت، في الثانية 66,355,200، في الدقيقة 3,981,312,000 بايت.</p>
+      </details>
+      <details class="qa">
+        <summary>إمتى نستخدم ضغط بدون فقد؟</summary>
+        <p>لما الملف محتاج يرجع زي ما هو بالظبط: مستندات، كود، بيانات. الضغط بفقد بيتشال منه تفاصيل فمش مناسب لده.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه قاعدة 3-2-1 في النسخ الاحتياطي؟</summary>
+        <p>3 نسخ، على 2 نوع تخزين مختلفين، ونسخة واحدة في مكان بعيد.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/sec3-t2-media">اللي بعده: وسائل الإعلام: التحليل والنشر</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

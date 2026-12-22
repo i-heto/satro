@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — JavaScript والتفاعل في صفحات الويب</title>
+<meta name="description" content="Satro — JavaScript والتفاعل في صفحات الويب: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/sec1-t2-js">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — JavaScript والتفاعل في صفحات الويب">
+<meta property="og:description" content="Satro — JavaScript والتفاعل في صفحات الويب: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/sec1-t2-js">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — JavaScript والتفاعل في صفحات الويب">
+<meta name="twitter:description" content="Satro — JavaScript والتفاعل في صفحات الويب: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 1 · 07/13</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 1 · الترم الثاني · البرمجة والذكاء الاصطناعي · الدرس 7 من 13</div>
+    <h1>JavaScript والتفاعل في صفحات الويب</h1>
+    <p class="lead">JavaScript هي اللي بتخلي الصفحة تتفاعل: ترد على ضغطة زر، تتحقق من الإدخال، وتغيّر المحتوى من غير ما الصفحة تتحمّل من جديد.</p>
+
+    <h2>إيه وظيفة JavaScript؟</h2>
+    <p>HTML هيكل، CSS شكل، وJavaScript سلوك. بتشتغل جوه المتصفح على جهاز المستخدم، وعشان كده الاستجابة فورية من غير ما نرجع للسيرفر.</p>
+
+    <h2>الحدث Event</h2>
+    <p>الحدث هو أي حاجة بيعملها المستخدم: ضغطة، كتابة، تحميل الصفحة. بنربط الحدث بكود، فلما يحصل الحدث الكود بيتنفّذ.</p>
+    <pre class="code"><code>&lt;button id="go"&gt;احسب&lt;/button&gt;
+&lt;p id="out"&gt;&lt;/p&gt;
+&lt;script&gt;
+  document.getElementById("go").addEventListener("click", function () {
+    var grade = 19;
+    document.getElementById("out").textContent = grade &gt;= 10 ? "ناجح" : "راسب";
+  });
+&lt;/script&gt;</code></pre>
+
+    <h2>تغيير نص عنصر</h2>
+    <p>عشان تغيّر نص عنصر: هاته بـgetElementById، وبعدين غيّر textContent. ولو عايز HTML جواه استخدم innerHTML.</p>
+    <p>عشان تغيّر الشكل: غيّر الـstyle زي element.style.color.</p>
+
+    <h2>التحقق من الإدخال</h2>
+    <p>قبل ما تبعت بيانات، اتأكد إنها صح: الحقل مش فاضي، الرقم في المدى الصح. التحقق في المتصفح بيسرّع الرد على المستخدم، لكن التحقق الحقيقي لازم يكون على السيرفر كمان.</p>
+    <pre class="code"><code>var value = document.getElementById("age").value;
+if (value === "" || isNaN(value)) {
+  alert("اكتب رقم صحيح");
+} else if (Number(value) &lt; 6) {
+  alert("السن صغير");
+} else {
+  alert("تمام");
+}</code></pre>
+
+    <h2>ليه التفاعل مهم؟</h2>
+    <p>لأنه بيقلل المجهود على المستخدم: بيشوف الخطأ فورًا، ومش محتاج يستنى الصفحة تتحمّل تاني عشان يشوف النتيجة.</p>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/web-7">درس المتغيرات في JS</a> · <a href="/web-13">التعليقات في JS</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه وظيفة JavaScript في صفحة الويب؟</summary>
+        <p>بتضيف السلوك والتفاعل: ترد على ضغطات المستخدم وتغيّر المحتوى من غير إعادة تحميل الصفحة.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه هو الحدث Event؟</summary>
+        <p>أي فعل بيحصل من المستخدم أو الصفحة زي الضغط أو الكتابة، وبنربط بيه كود بيتنفّذ لما يحصل.</p>
+      </details>
+      <details class="qa">
+        <summary>إزاي تغيّر نص عنصر بالجافاسكريبت؟</summary>
+        <p>بتجيبه بـgetElementById وتغيّر textContent بتاعه.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/sec1-t2-interaction">اللي بعده: التفاعل مع المستخدم</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

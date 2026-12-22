@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — أنظمة التشغيل</title>
+<meta name="description" content="Satro — أنظمة التشغيل: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/operating-systems">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — أنظمة التشغيل">
+<meta property="og:description" content="Satro — أنظمة التشغيل: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/operating-systems">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — أنظمة التشغيل">
+<meta name="twitter:description" content="Satro — أنظمة التشغيل: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · prep 1 · 03/12</div>
+  </header>
+  <main>
+    <div class="step-label">إعدادي 1 · الترم الأول · الدرس 3 من 12</div>
+    <h1>أنظمة التشغيل</h1>
+    <p class="lead">نظام التشغيل هو الطبقة اللي بينك وبين الهاردوير، من غيره الجهاز قطعة معدن مش بتعمل حاجة.</p>
+
+    <h2>يعني إيه نظام تشغيل؟</h2>
+    <p>نظام التشغيل (Operating System) هو برنامج أساسي بيبدأ يشتغل أول ما تفتح الجهاز، وبيفضل شغال لحد ما تقفله. وظيفته إنه يدير كل حاجة: الذاكرة، المعالج، الملفات، الشاشة، الصوت، والبرامج اللي بتفتحها.</p>
+
+    <h2>وظايفه الأساسية</h2>
+    <ul>
+      <li>إدارة الذاكرة: يوزّع الـ RAM على البرامج اللي شغالة، ويقفل اللي مش مستخدم.</li>
+      <li>إدارة المعالج: يحدد كل برنامج ياخد وقت المعالج إمتى، عشان الجهاز ما يعلّقش.</li>
+      <li>إدارة الملفات: يعمل فولدرات، يحفظ، يمسح، ويعرف كل ملف فين.</li>
+      <li>إدارة الأجهزة الطرفية: الطابعة، الماوس، الفلاشة، الكاميرا.</li>
+      <li>واجهة المستخدم: الشاشة والزراير اللي بتتعامل بيها.</li>
+      <li>الأمان: حساب لكل مستخدم وكلمة سر، وصلاحيات لكل ملف.</li>
+    </ul>
+
+    <h2>أنواعه</h2>
+    <table class="tbl">
+      <tr><th>النوع</th><th>أمثلة</th><th>فين</th></tr>
+      <tr><td>سطح مكتب</td><td>Windows، macOS، Linux</td><td>اللابتوب والكمبيوتر</td></tr>
+      <tr><td>موبايل</td><td>Android، iOS</td><td>التليفون والتابلت</td></tr>
+      <tr><td>سيرفرات</td><td>Windows Server، Linux Server</td><td>المواقع والشركات</td></tr>
+      <tr><td>مدمج</td><td>أنظمة صغيرة جدًا</td><td>الغسالة، الراوتر، العربية</td></tr>
+    </table>
+
+    <h2>واجهة رسومية وواجهة أوامر</h2>
+    <p>الواجهة الرسومية (GUI) هي اللي بتشتغل فيها بأيقونات وماوس ولمس. واجهة الأوامر (CLI) بتكتب أوامر نصية زي <span class="chip">dir</span> أو <span class="chip">ls</span> عشان تعمل نفس الحاجة. الاتنين بيوصلوا لنفس النتيجة، بس الرسومية أسهل للمبتدئ والأوامر أسرع للمحترف.</p>
+
+    <h2>ملحوظة مهمة</h2>
+    <p>لما البرنامج بيهنج أو الجهاز بيسخن، غالبًا المشكلة في إدارة النظام للموارد: ذاكرة مليانة أو برامج كتير شغالة في الخلفية. قفل البرامج اللي مش محتاجها أرخص حل وأسرعه.</p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>اذكر تلات وظايف لنظام التشغيل.</summary>
+        <p>إدارة الذاكرة، إدارة الملفات، وإدارة الأجهزة الطرفية (وممكن كذلك إدارة المعالج وواجهة المستخدم).</p>
+      </details>
+      <details class="qa">
+        <summary>إيه الفرق بين الواجهة الرسومية وواجهة الأوامر؟</summary>
+        <p>الرسومية بتشتغل بالأيقونات والماوس واللمس، والأوامر بتشتغل بكتابة أوامر نصية.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/install-remove">اللي بعده: تثبيت وإزالة البرامج</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — بنية الكمبيوتر</title>
+<meta name="description" content="Satro — بنية الكمبيوتر: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/computer-architecture">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — بنية الكمبيوتر">
+<meta property="og:description" content="Satro — بنية الكمبيوتر: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/computer-architecture">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — بنية الكمبيوتر">
+<meta name="twitter:description" content="Satro — بنية الكمبيوتر: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 1 · 05/08</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 1 · الترم الأول · الدرس 5 من 8</div>
+    <h1>بنية الكمبيوتر</h1>
+    <p class="lead">مهما كان الجهاز غالي، بنيته واحدة: حاجات بتدخل، حاجات تتعالج، حاجات تتحفظ، وحاجات تخرج.</p>
+
+    <h2>المكونات الأساسية</h2>
+    <table class="tbl">
+      <tr><th>المكون</th><th>وظيفته</th><th>ملاحظة</th></tr>
+      <tr><td>المعالج CPU</td><td>بينفّذ الأوامر ويعمل الحسابات</td><td>فيه أنوية، وكل نواة بتشتغل بالتوازي</td></tr>
+      <tr><td>الذاكرة RAM</td><td>بتشيل البيانات والبرامج الشغالة</td><td>سريعة، وبتمسح لما الجهاز يقفل</td></tr>
+      <tr><td>التخزين</td><td>SSD أو هارد، بيحفظ دائم</td><td>أبطأ من الرام بس مش بيتمسح</td></tr>
+      <tr><td>اللوحة الأم</td><td>بتربط كل حاجة ببعض</td><td>فيها النواقل والمنافذ</td></tr>
+      <tr><td>كرت الشاشة GPU</td><td>حسابات الرسم، وحسابات الذكاء الاصطناعي</td><td>آلاف الأنوية الصغيرة</td></tr>
+      <tr><td>الإدخال والإخراج</td><td>كيبورد وماوس وكاميرا / شاشة وسماعة وطابعة</td><td>بتخليك تتعامل مع الجهاز</td></tr>
+    </table>
+
+    <h2>دورة تنفيذ الأمر</h2>
+    <ol class="steps">
+      <li>جلب الأمر من الذاكرة.</li>
+      <li>فك تشفير الأمر: المطلوب إيه.</li>
+      <li>تنفيذه: حساب أو نقل بيانات.</li>
+      <li>تخزين النتيجة في مكانها.</li>
+      <li>الانتقال للأمر اللي بعده.</li>
+    </ol>
+    <p>العملية دي بتتكرر مليارات المرات في الثانية. السرعة بتتقاس بالهرتز، والذاكرة بتتقاس بالجيجابايت.</p>
+
+    <h2>ليه الرام مهمة؟</h2>
+    <p>لأن كل برنامج بيفتح بياخد جزء منها. لو خلصت، النظام بيستخدم مساحة من الهارد اسمها ذاكرة افتراضية، وده أبطأ بكتير، فتحس إن الجهاز بيعلّق. الجهاز البطيء غالبًا محتاج رام أكتر أو برامج أقل شغالة في الخلفية.</p>
+
+    <h2>نصيحة عملية</h2>
+    <p>لو هتشتري جهاز، شوف الاستخدام: للدراسة والتصفح، رام كفاية وتخزين SSD بيفرق أكتر من معالج غالي. وللألعاب والتصميم والذكاء الاصطناعي، كرت شاشة قوي بيفرق بجد.</p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه الفرق بين الرام والتخزين؟</summary>
+        <p>الرام بتشيل البرامج الشغالة وبتمسح لما الجهاز يقفل، والتخزين بيحفظ الملفات بشكل دائم.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه وظيفة الـ GPU؟</summary>
+        <p>حسابات الرسم والصور، وكمان حسابات الذكاء الاصطناعي لأنها بتشتغل بالتوازي.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/networks">اللي بعده: الشبكات والإنترنت</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

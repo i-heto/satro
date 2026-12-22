@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — المتغيرات والطباعة والشرط</title>
+<meta name="description" content="Satro — المتغيرات والطباعة والشرط: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/lesson-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — المتغيرات والطباعة والشرط">
+<meta property="og:description" content="Satro — المتغيرات والطباعة والشرط: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/lesson-1">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — المتغيرات والطباعة والشرط">
+<meta name="twitter:description" content="Satro — المتغيرات والطباعة والشرط: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · lesson 01</div>
+  </header>
+
+  <main>
+    <div class="step-label">01 / شوف الأول</div>
+    <h1>دوس «شغّل الكود» وشوف هيطلع إيه</h1>
+    <p class="lead">ده أول كود ليك. متحاولش تفهمه دلوقتي، بس شغّله وشوف النتيجة.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="python"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب كود بايثون هنا">age = 23
+print(age)
+
+if age &gt; 18:
+    print(&quot;adult&quot;)</textarea>
+
+      <div class="actions">
+        <button id="run" type="button" data-state="loading" aria-disabled="true">بجهّز بايثون…</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p id="status">بجهّز بايثون… أول مرة بس، التحميل ممكن ياخد شوية.</p>
+      </div>
+
+      <div class="input-row" id="inputRow" hidden>
+        <label for="inputValue">لو الكود بياخد <code>input</code>، اكتب القيمة هنا الأول</label>
+        <input id="inputValue" type="text" dir="auto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText">بجهّز بايثون…</p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">age = 23</span>
+      <p>دي علبة اسمها <code>age</code> حطينا فيها الرقم 23. العلبة دي اسمها «متغير»، يعني حاجة بتتغيّر.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">print(age)</span>
+      <p>دي بتطلّع اللي جوه العلبة على الشاشة. أي حاجة تحطها بين القوسين بتظهر تحت.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">if age &gt; 18:</span>
+      <p>دي بتسأل سؤال: <code>age</code> أكبر من 18؟ لو الإجابة آه، نفّذ السطر اللي تحتها. لو لأ، عدّاه وخلاص.</p>
+    </div>
+
+    <p style="margin-top:14px">السطر اللي بعد الشرط لازم يبدأ بمسافة، والمسافة دي معناها إن السطر تابع للشرط.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>المتغير: علبة ليها اسم</h3>
+    <p>لما بتكتب <code>age = 23</code>، بايثون بتعمل علبة في الذاكرة اسمها <code>age</code> وبتحط فيها 23. بعد كده تستخدم الاسم ده بدل ما تفتكر الرقم بنفسك.</p>
+    <p>العلامة <code>=</code> هنا مش معناها «يساوي» زي الرياضة. معناها: خُد اللي على اليمين وحطه في العلبة اللي على الشمال. عشان كده <code>age = age + 1</code> شغالة: بتقرا القيمة القديمة، بتزوّد واحد، وبتحط الناتج في نفس العلبة.</p>
+    <h3>أنواع القيم</h3>
+    <p><code>23</code> رقم صحيح، <code>2.5</code> رقم عشري، <code>"adult"</code> نص ولازم يكون بين علامتين تنصيص، و<code>True</code> أو <code>False</code> قيم صح وغلط. بايثون بتعرف النوع لوحدها، مش محتاج تقوله.</p>
+    <h3>الطباعة</h3>
+    <p><code>print(...)</code> بتطلّع اللي بين القوسين على الشاشة. لو حطيت أكتر من حاجة مفصولة بفاصلة، بتطلعهم ورا بعض وبينهم مسافة.</p>
+    <h3>الشرط</h3>
+    <p><code>if</code> بتسأل سؤال جوابه آه أو لأ. لو الجواب آه، بتنفّذ السطور اللي تحتها اللي بادئة بمسافة. لو لأ، بتعدّيها وخلاص.</p>
+    <p>علامات المقارنة: <code>&gt;</code> أكبر، <code>&lt;</code> أصغر، <code>&gt;=</code> أكبر أو يساوي، <code>&lt;=</code> أصغر أو يساوي، <code>==</code> يساوي (اتنين يساوي، مش واحد)، <code>!=</code> مش يساوي.</p>
+    <h3>المسافة البادئة مش تزيين</h3>
+    <p>في بايثون المسافة في أول السطر جزء من الكود. السطور اللي بادئة بمسافة جوه الشرط، والسطور اللي بادئة من غير مسافة بره الشرط. لو غلطت فيها، الكود يا إما يطلع خطأ يا إما ينفّذ حاجة تانية خالص.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. العلبة بتاخد آخر قيمة</p>
+      <pre class="ex-code" dir="ltr">price = 50
+price = 60
+print(price)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">60</pre>
+      <p class="ex-text">بايثون بتنفّذ سطر ورا سطر. أول سطر حط 50، تاني سطر شالها وحط 60. الطباعة طلعت آخر قيمة بس.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. الحساب بالمتغيرات</p>
+      <pre class="ex-code" dir="ltr">price = 50
+count = 3
+total = price * count
+print(total)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">150</pre>
+      <p class="ex-text"><code>total</code> اتحسب من متغيرين. لو غيّرت <code>price</code> بعد كده، <code>total</code> مش هيتغير لوحده، لأن الحساب بيحصل مرة واحدة وقت التنفيذ.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. شرط مع else</p>
+      <pre class="ex-code" dir="ltr">score = 40
+if score &gt;= 50:
+    print(&quot;ناجح&quot;)
+else:
+    print(&quot;راسب&quot;)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">راسب</pre>
+      <p class="ex-text">40 مش أكبر من أو يساوي 50، فالشرط طلع غلط، فاتنفّذ اللي تحت <code>else</code>.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">if score &gt;= 50
+    print(&quot;ناجح&quot;)</code></p>
+      <p class="mistake-why">ناقص النقطتين <code>:</code> في آخر سطر الشرط. من غيرهم بايثون مش هتعرف إن اللي بعده تابع للشرط.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">if score &gt;= 50:</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">print age</code></p>
+      <p class="mistake-why">دي طريقة بايثون 2 القديمة. في بايثون 3 لازم أقواس حوالين اللي بتطبعه.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">print(age)</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">if score &gt;= 50:
+print(&quot;ناجح&quot;)</code></p>
+      <p class="mistake-why">السطر اللي جوه الشرط لازم يبدأ بمسافة. من غيرها بايثون بتعتبره سطر عادي بره الشرط وبتطلع خطأ.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">if score &gt;= 50:
+    print(&quot;ناجح&quot;)</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>غيّر <code>23</code> لـ <code>15</code> ودوس «شغّل الكود». الشرط هيبقى غلط، ومش هيطبع <code>adult</code>.</li>
+      <li>رجّع <code>23</code>، وغيّر <code>"adult"</code> لأي كلمة تانية بين علامتين تنصيص، زي <code>"كبير"</code>، وشغّل تاني.</li>
+      <li>زوّد سطر جديد في الآخر: <code>print("مرحبا")</code>، وشغّل.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اعمل متغير اسمه <code>name</code> فيه اسمك، واطبع معاه كلمة «أهلا» في سطر واحد.</li>
+      <li>اعمل متغيرين <code>price = 80</code> و<code>count = 4</code>، واطبع الإجمالي.</li>
+      <li>اطبع «غالي» لو السعر أكبر من 100، و«رخيص» لو أقل أو يساوي.</li>
+      <li>غيّر الكود اللي في المحرر بحيث يطبع <code>adult</code> لما السن يبقى 18 بالظبط كمان.</li>
+    </ol>
+
+
+    <section class="ask-box" id="askBox" data-lesson="1">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="1"></div>
+
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/lesson-2">الدرس اللي بعده: التكرار</a>
+      <a class="nav-back" href="/">كل الدروس</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script><script src="/codemirror/lib/codemirror.js"></script><script src="/codemirror/mode/python/python.js"></script><script src="/codemirror/mode/javascript/javascript.js"></script><script src="/codemirror/mode/css/css.js"></script><script src="/codemirror/mode/xml/xml.js"></script><script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script><script src="/codemirror/addon/edit/closebrackets.js"></script><script src="/codemirror/addon/edit/matchbrackets.js"></script><script src="/cm-setup.js?v=20261214n"></script><script src="app.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

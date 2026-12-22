@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — قواعد البيانات وأنواع البيانات</title>
+<meta name="description" content="Satro — قواعد البيانات وأنواع البيانات: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/databases-data-types">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — قواعد البيانات وأنواع البيانات">
+<meta property="og:description" content="Satro — قواعد البيانات وأنواع البيانات: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/databases-data-types">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — قواعد البيانات وأنواع البيانات">
+<meta name="twitter:description" content="Satro — قواعد البيانات وأنواع البيانات: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 1 · 07/08</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 1 · الترم الأول · الدرس 7 من 8</div>
+    <h1>قواعد البيانات وأنواع البيانات</h1>
+    <p class="lead">لما البيانات تكتر، الشيت مش كفاية. قاعدة البيانات هي اللي بتنظّمها وتمنع التكرار.</p>
+
+    <h2>ليه قاعدة بيانات مش شيت؟</h2>
+    <p>الشيت كويس لجدول واحد صغير. لما يبقى عندك طلبة ودروس ودرجات وامتحانات، الشيت بيبقى فيه تكرار وأخطاء. قاعدة البيانات بتقسّم البيانات لجداول مترابطة، وبتمنع التكرار، وبتسمح لأكتر من حد يشتغل في نفس الوقت بأمان.</p>
+
+    <h2>مصطلحات أساسية</h2>
+    <table class="tbl">
+      <tr><th>المصطلح</th><th>معناه</th></tr>
+      <tr><td>جدول (Table)</td><td>مجموعة صفوف من نفس النوع</td></tr>
+      <tr><td>حقل (Field / Column)</td><td>خاصية واحدة لكل الصفوف</td></tr>
+      <tr><td>سجل (Record / Row)</td><td>حالة واحدة كاملة</td></tr>
+      <tr><td>المفتاح الأساسي (Primary Key)</td><td>حقل بيميّز كل صف بشكل فريد</td></tr>
+      <tr><td>المفتاح الأجنبي (Foreign Key)</td><td>حقل بيربط صف بجدول تاني</td></tr>
+    </table>
+
+    <h2>أنواع البيانات</h2>
+    <ul>
+      <li>نص (Text): أسماء، عناوين.</li>
+      <li>رقم (Number): درجات، أسعار، كميات.</li>
+      <li>تاريخ ووقت (Date/Time).</li>
+      <li>منطقي (Boolean): نعم/لا، صح/غلط.</li>
+      <li>ملف أو صورة (Blob): محتوى ثنائي، وبيستخدم بحرص.</li>
+    </ul>
+    <p>اختيار النوع الصح مهم: لو خزّنت رقم التليفون كنص، مش هتقدر تجمعه، وده صح. ولو خزّنت الدرجة كنص، الترتيب هيبقى أبجدي مش رقمي.</p>
+
+    <h2>الاستعلامات</h2>
+    <p>الاستعلام هو سؤال للقاعدة، ولغته الأشهر SQL. مثلًا: <span class="chip">SELECT name FROM students WHERE grade &gt; 17</span> بيجيب أسماء الطلبة اللي درجتهم أعلى من 17. فيه كمان إضافة وتعديل ومسح، وكلهم بيتنظموا بقواعد بتحمي البيانات.</p>
+
+    <h2>نموذج بسيط بالكود</h2>
+    <p>ممكن تحاكي قاعدة بيانات صغيرة ببايثون: قايمة من قواميس، كل قاموس صف، ومفتاحه حقل. والبحث بقى لفة على القايمة. ده اللي درس «جدول بيانات صغير» على Satro بيعمله بالكامل.</p>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/lesson-31">جدول بيانات صغير</a> · <a href="/lesson-22">داتا جوه داتا</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه وظيفة المفتاح الأساسي؟</summary>
+        <p>إنه يميّز كل صف بشكل فريد، فمفيش صفين ليهم نفس القيمة.</p>
+      </details>
+      <details class="qa">
+        <summary>ليه بنخزّن رقم التليفون كنص؟</summary>
+        <p>لأننا مش بنعمله حسابات، وممكن يبدأ بصفر، والنص بيحافظ على شكله.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/generative-ai">اللي بعده: صفحات بالذكاء الاصطناعي التوليدي</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

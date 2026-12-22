@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — داتا جوه داتا</title>
+<meta name="description" content="Satro — داتا جوه داتا: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/lesson-22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — داتا جوه داتا">
+<meta property="og:description" content="Satro — داتا جوه داتا: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/lesson-22">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — داتا جوه داتا">
+<meta name="twitter:description" content="Satro — داتا جوه داتا: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · lesson 22</div>
+  </header>
+
+  <main>
+    <div class="step-label">22 / شوف الأول</div>
+    <h1>داتا جوه داتا</h1>
+    <p class="lead">التطبيقات بتبعت الداتا في قواميس وقوايم جوه بعض. ده نفس الشكل. دوس شغّل وشوف.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="python"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب كود بايثون هنا">person = {&quot;name&quot;: &quot;هيتو&quot;, &quot;langs&quot;: [&quot;بايثون&quot;, &quot;عربي&quot;]}
+print(person[&quot;name&quot;])
+print(person[&quot;langs&quot;][0])
+for key in person:
+    print(key)</textarea>
+
+      <div class="actions">
+        <button id="run" type="button" data-state="loading" aria-disabled="true">بجهّز بايثون…</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p id="status">بجهّز بايثون… أول مرة بس، التحميل ممكن ياخد شوية.</p>
+      </div>
+
+      <div class="input-row" id="inputRow" hidden>
+        <label for="inputValue">لو الكود بياخد <code>input</code>، اكتب القيمة هنا الأول</label>
+        <input id="inputValue" type="text" dir="auto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText">بجهّز بايثون…</p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">{"name": ..., "langs": [...]}</span>
+      <p>قاموس، وجواه مفتاح قيمته قايمة كمان. ده الشكل اللي التطبيقات بتبعت بيه الداتا.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">person["langs"][0]</span>
+      <p>بتاخد المفتاح الأول، وبعدين أول حاجة في القايمة اللي جواه.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">for key in person:</span>
+      <p>اللفة على قاموس بتلف على المفاتيح، مش على القيم.</p>
+    </div>
+
+    <p style="margin-top:14px">عشان تاخد القيمة اللي في المفتاح وأنت جوه اللفة، استخدم <code>person[key]</code>.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>داتا جوه داتا</h3>
+    <p>في الشغل الحقيقي الداتا متداخلة: قايمة طلبة، كل طالب قاموس فيه اسمه وقايمة درجاته. القايمة جوه القاموس جوه القايمة.</p>
+    <h3>الوصول خطوة بخطوة</h3>
+    <p><code>students[0]</code> بيدّيك أول قاموس. <code>students[0]["grades"]</code> بيدّيك قايمة الدرجات. <code>students[0]["grades"][1]</code> بيدّيك تاني درجة. اقرا من الشمال لليمين وقوس ورا قوس.</p>
+    <h3>اللف على المتداخل</h3>
+    <p>لفة على الطلبة، وجواها لفة على درجات كل طالب. ده الشكل اللي بتلاقيه في أي تقرير.</p>
+    <h3>التعديل في العمق</h3>
+    <p><code>students[0]["grades"].append(100)</code> بيضيف درجة للطالب الأول بس، لأن القايمة جوه قاموسه هو.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. الوصول للمتداخل</p>
+      <pre class="ex-code" dir="ltr">students = [{&quot;name&quot;: &quot;سلمى&quot;, &quot;grades&quot;: [80, 90]}, {&quot;name&quot;: &quot;علي&quot;, &quot;grades&quot;: [70]}]
+print(students[0][&quot;name&quot;])
+print(students[0][&quot;grades&quot;][1])
+print(students[1][&quot;grades&quot;][0])</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">سلمى
+90
+70</pre>
+      <p class="ex-text">أول قوس بيختار الطالب من القايمة، وتاني قوس بيختار المفتاح من القاموس، وتالت قوس بيختار الدرجة من قايمة الدرجات.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. تقرير لكل طالب</p>
+      <pre class="ex-code" dir="ltr">students = [{&quot;name&quot;: &quot;سلمى&quot;, &quot;grades&quot;: [80, 90]}, {&quot;name&quot;: &quot;علي&quot;, &quot;grades&quot;: [70]}]
+for s in students:
+    total = 0
+    for g in s[&quot;grades&quot;]:
+        total = total + g
+    print(s[&quot;name&quot;], total)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">سلمى 170
+علي 70</pre>
+      <p class="ex-text">اللفة الخارجية على الطلبة، والداخلية على درجات الطالب الحالي. المجموع بيبدأ من صفر لكل طالب.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. إضافة في العمق</p>
+      <pre class="ex-code" dir="ltr">students = [{&quot;name&quot;: &quot;سلمى&quot;, &quot;grades&quot;: [80, 90]}, {&quot;name&quot;: &quot;علي&quot;, &quot;grades&quot;: [70]}]
+students[1][&quot;grades&quot;].append(100)
+print(students[1][&quot;grades&quot;])
+print(students[0][&quot;grades&quot;])</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">[70, 100]
+[80, 90]</pre>
+      <p class="ex-text">الدرجة راحت لعلي بس. قايمة سلمى ما اتلمستش، وده دليل إن كل قاموس ليه قايمته.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">students = [{&quot;name&quot;: &quot;سلمى&quot;}]
+print(students[0][0])</code></p>
+      <p class="mistake-why">القاموس بيتوصل بالمفتاح مش بالمكان، فـ 0 مش مفتاح وبيطلع <code>KeyError</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">print(students[0][&quot;name&quot;])</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">students = [{&quot;name&quot;: &quot;سلمى&quot;, &quot;grades&quot;: [80]}]
+for g in students[&quot;grades&quot;]:
+    print(g)</code></p>
+      <p class="mistake-why"><code>students</code> قايمة، فمفيهاش مفتاح اسمه grades. لازم تختار الطالب الأول.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">for g in students[0][&quot;grades&quot;]:
+    print(g)</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">students = [{&quot;grades&quot;: [80]}]
+print(students[0][&quot;grades&quot;][2])</code></p>
+      <p class="mistake-why">قايمة الدرجات فيها عنصر واحد برقم 0، فطلب رقم 2 بيطلع <code>IndexError</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">print(students[0][&quot;grades&quot;][0])</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>زوّد مفتاح <code>"city"</code> وقيمته مدينتك، واطبعه.</li>
+      <li>غيّر اللفة بحيث تطبع <code>person[key]</code> بدل <code>key</code>.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اعمل قايمة فيها قاموسين لطالبين، كل واحد فيه اسم وقايمة درجات.</li>
+      <li>اطبع اسم أول طالب وأول درجة ليه.</li>
+      <li>اطبع مجموع درجات كل طالب في سطر.</li>
+      <li>ضيف درجة جديدة لطالب واحد بس.</li>
+    </ol>
+
+
+    <section class="ask-box" id="askBox" data-lesson="22">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="22"></div>
+
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/lesson-23">الدرس اللي بعده: مشروع صغير على خطوات</a>
+      <a class="nav-back" href="/">كل الدروس</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script><script src="/codemirror/lib/codemirror.js"></script><script src="/codemirror/mode/python/python.js"></script><script src="/codemirror/mode/javascript/javascript.js"></script><script src="/codemirror/mode/css/css.js"></script><script src="/codemirror/mode/xml/xml.js"></script><script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script><script src="/codemirror/addon/edit/closebrackets.js"></script><script src="/codemirror/addon/edit/matchbrackets.js"></script><script src="/cm-setup.js?v=20261214n"></script><script src="app.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

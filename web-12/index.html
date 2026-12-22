@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — جافاسكريبت في الصفحة: زر بيغيّر النص</title>
+<meta name="description" content="Satro — جافاسكريبت في الصفحة: زر بيغيّر النص: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/web-12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — جافاسكريبت في الصفحة: زر بيغيّر النص">
+<meta property="og:description" content="Satro — جافاسكريبت في الصفحة: زر بيغيّر النص: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/web-12">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — جافاسكريبت في الصفحة: زر بيغيّر النص">
+<meta name="twitter:description" content="Satro — جافاسكريبت في الصفحة: زر بيغيّر النص: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">web · lesson 12</div>
+  </header>
+
+  <main>
+    <div class="step-label">مسار الويب · 12 / 14</div>
+    <h1>خلّي الصفحة تتفاعل</h1>
+    <p class="lead">ده آخر درس في المسار: صفحة كاملة فيها زرار، ولما تدوس عليه النص بيتغير. دوس شغّل وجرّب الزرار في المعاينة.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="htmlmixed"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب الكود هنا">&lt;!doctype html&gt;
+&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;زر بيغيّر النص&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      font-family: sans-serif;
+      background: #101014;
+      color: #f2f2f2;
+      text-align: center;
+      padding: 30px 16px;
+    }
+    #msg { font-size: 20px; margin-bottom: 18px; }
+    #btn {
+      font-size: 18px;
+      padding: 12px 22px;
+      background: #f2f2f2;
+      color: #101014;
+      border: 0;
+      border-radius: 8px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p id=&quot;msg&quot;&gt;لسه ما دوستش&lt;/p&gt;
+  &lt;button id=&quot;btn&quot;&gt;دوس هنا&lt;/button&gt;
+
+  &lt;script&gt;
+    var btn = document.getElementById(&quot;btn&quot;);
+    var msg = document.getElementById(&quot;msg&quot;);
+    var count = 0;
+
+    btn.addEventListener(&quot;click&quot;, function () {
+      count = count + 1;
+      msg.textContent = &quot;دوست &quot; + count + &quot; مرة&quot;;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+
+      <div class="actions">
+        <button id="run" type="button">شغّل الكود</button>
+        <p id="status">عدّل الكود ودوس «شغّل الكود» عشان تشوف الصفحة تحت.</p>
+      </div>
+
+      <div class="output">
+        <div class="label">preview</div>
+        <iframe id="preview" class="preview" title="معاينة الصفحة" sandbox="allow-scripts"></iframe>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">document.getElementById(&quot;btn&quot;)</span>
+      <p>بيجيب العنصر اللي في الصفحة اللي ليه id="btn".</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">addEventListener(&quot;click&quot;, ...)</span>
+      <p>بيربط الزرار بحدث الضغط، والكود بيتنفّذ لما تدوس.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">msg.textContent = ...</span>
+      <p>بيغيّر النص اللي جوه العنصر، والصفحة بتتحدث على طول.</p>
+    </div>
+
+    <p style="margin-top:14px">دي فكرة أي تطبيق ويب: عناصر في الصفحة، وكود بيغيّرها لما المستخدم يعمل حاجة.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>الصفحة بقت كود</h3>
+    <p>أول مرة في المسار، الكود مش بيطبع في خانة output: هو بيلاقي عناصر الصفحة ويغيّرها. الصفحة بتبقى حية، والمستخدم بيشوف التغيير على طول.</p>
+    <h3>getElementById</h3>
+    <p><code>document.getElementById("btn")</code> بيدور في الصفحة على العنصر اللي عنده <code>id="btn"</code> ويرجّعه. الـ id لازم يكون واحد بس في الصفحة.</p>
+    <p>من غير ما تلاقي العنصر، مفيش حاجة تتغير. عشان كده السكربت بيتكتب آخر <code>body</code>: يكون العنصر اتعمل قبل ما الكود يدوّر عليه.</p>
+    <h3>addEventListener</h3>
+    <p><code>addEventListener("click", function () { ... })</code> معناها: استنى لحد ما المستخدم يدوس، وبعدين نفّذ اللي في الدالة. الكود ده مش بيتنفّذ دلوقتي، بيتنفّذ وقت الدوس.</p>
+    <p>الدالة اللي بتتبعت للأحداث اسمها callback: انت بتسلمها للصفحة، والصفحة بتناديها لما الحدث يحصل.</p>
+    <h3>textContent</h3>
+    <p><code>msg.textContent = "..."</code> بتغيّر النص اللي جوه العنصر. المتصفح بيرسم النص الجديد على طول.</p>
+    <p>ونفس الفكرة بتشتغل مع أي عنصر: <code>style.color</code> بيغيّر اللون، <code>className</code> بيغيّر الكلاس، و<code>value</code> بيقرا اللي المستخدم كتبه في خانة إدخال.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. زرار بيعدّ الضغطات</p>
+      <pre class="ex-code" dir="ltr">&lt;p id=&quot;msg&quot;&gt;لسه ما دوستش&lt;/p&gt;
+&lt;button id=&quot;btn&quot;&gt;دوس&lt;/button&gt;
+&lt;script&gt;
+  var btn = document.getElementById(&quot;btn&quot;);
+  var msg = document.getElementById(&quot;msg&quot;);
+  var count = 0;
+  btn.addEventListener(&quot;click&quot;, function () {
+    count = count + 1;
+    msg.textContent = &quot;دوست &quot; + count + &quot; مرة&quot;;
+  });
+&lt;/script&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر لما تدوس</p>
+      <pre class="ex-out" dir="rtl">كل دوسة النص بيتغير: «دوست 1 مرة»، «دوست 2 مرة»، وهكذا.</pre>
+      <p class="ex-text"><code>count</code> بيعيش برّه الدالة، فبيحتفظ بقيمته بين الدوسات. لو عرّفته جوه الدالة، كل دوسة كانت هتبدأ من صفر.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. تغيير اللون بكود</p>
+      <pre class="ex-code" dir="ltr">&lt;p id=&quot;txt&quot;&gt;نص بيتغير لونه&lt;/p&gt;
+&lt;button id=&quot;b&quot;&gt;لوّنه&lt;/button&gt;
+&lt;script&gt;
+  document.getElementById(&quot;b&quot;).addEventListener(&quot;click&quot;, function () {
+    document.getElementById(&quot;txt&quot;).style.color = &quot;#7dd3fc&quot;;
+  });
+&lt;/script&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر لما تدوس</p>
+      <pre class="ex-out" dir="rtl">لما تدوس الزرار، لون النص بيتحول لأزرق فاتح.</pre>
+      <p class="ex-text"><code>style</code> بتوصل لتنسيق العنصر مباشرة. أي خاصية CSS بتتكتب بـ camelCase: <code>background-color</code> في CSS بتبقى <code>backgroundColor</code> في جافاسكريبت.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. قراءة إدخال المستخدم</p>
+      <pre class="ex-code" dir="ltr">&lt;input id=&quot;name&quot; placeholder=&quot;اكتب اسمك&quot;&gt;
+&lt;button id=&quot;go&quot;&gt;تم&lt;/button&gt;
+&lt;p id=&quot;out&quot;&gt;-&lt;/p&gt;
+&lt;script&gt;
+  document.getElementById(&quot;go&quot;).addEventListener(&quot;click&quot;, function () {
+    var n = document.getElementById(&quot;name&quot;).value;
+    document.getElementById(&quot;out&quot;).textContent = &quot;أهلاً يا &quot; + n;
+  });
+&lt;/script&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر لما تدوس</p>
+      <pre class="ex-out" dir="rtl">تكتب اسمك في الخانة، تدوس «تم»، والفقرة تحت بتقول «أهلاً يا ...».</pre>
+      <p class="ex-text"><code>value</code> هي اللي جوه خانة الإدخال. قراها في متغير، وبعدين استخدمها في أي حاجة: طباعة، شرط، أو نص في الصفحة.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">&lt;script&gt;
+  document.getElementById(&quot;btn&quot;).addEventListener(&quot;click&quot;, function () {
+    alert(&quot;تم&quot;);
+  });
+&lt;/script&gt;
+&lt;button id=&quot;btn&quot;&gt;دوس&lt;/button&gt;</code></p>
+      <p class="mistake-why">السكربت قبل العنصر: وقت التنفيذ العنصر لسه مش موجود، فـ <code>getElementById</code> بيرجّع <code>null</code> والكود بيفشل. السكربت آخر الصفحة.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">&lt;button id=&quot;btn&quot;&gt;دوس&lt;/button&gt;
+&lt;script&gt;
+  document.getElementById(&quot;btn&quot;).addEventListener(&quot;click&quot;, function () { });
+&lt;/script&gt;</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">var msg = document.getElementById(&quot;msg&quot;);
+msg.innerHTML = &quot;أهلاً&quot;;</code></p>
+      <p class="mistake-why"><code>innerHTML</code> بيفسّر النص كـ HTML، فلو فيه رموز زي <code>&lt;</code> بتكسر الصفحة. للنص العادي استخدم <code>textContent</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">msg.textContent = &quot;أهلاً&quot;;</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">btn.onclick = change();</code></p>
+      <p class="mistake-why">الأقواس بتنفّذ الدالة على طول وقت التحميل، مش وقت الدوس. <code>addEventListener</code> بيسلّم الدالة نفسها للصفحة.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">btn.addEventListener(&quot;click&quot;, change);</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>غيّر نص الزرار لـ «اضغطني» وغيّر الرسالة الأولى.</li>
+      <li>خلي الزرار يغيّر لون النص بعد أول ضغطة.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>غيّر نص الزرار لـ «اضغطني» وغيّر الرسالة الأولى.</li>
+      <li>خلي الزرار يغيّر لون النص بعد أول ضغطة.</li>
+      <li>زوّد زرار تاني بيرجّع العدّاد لصفر.</li>
+      <li>اعمل خانة إدخال وزرار، ولما تدوس يظهر الاسم في الصفحة.</li>
+    </ol>
+
+    <section class="ask-box" id="askBox" data-lesson="43">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="43"></div>
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/web-13">اللي بعده: جافاسكريبت: التعليقات (الكومنت)</a>
+      <a class="nav-back" href="/web">كل دروس مسار الويب</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="/codemirror/lib/codemirror.js"></script>
+<script src="/codemirror/mode/python/python.js"></script>
+<script src="/codemirror/mode/javascript/javascript.js"></script>
+<script src="/codemirror/mode/css/css.js"></script>
+<script src="/codemirror/mode/xml/xml.js"></script>
+<script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+<script src="/codemirror/addon/edit/closebrackets.js"></script>
+<script src="/codemirror/addon/edit/matchbrackets.js"></script>
+<script src="/cm-setup.js?v=20261214n"></script>
+<script src="account.js?v=20261214n"></script><script src="html-web.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+</body>
+</html>

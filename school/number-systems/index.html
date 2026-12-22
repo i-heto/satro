@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — النظم العددية والتحويل بينها</title>
+<meta name="description" content="Satro — النظم العددية والتحويل بينها: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/number-systems">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — النظم العددية والتحويل بينها">
+<meta property="og:description" content="Satro — النظم العددية والتحويل بينها: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/number-systems">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — النظم العددية والتحويل بينها">
+<meta name="twitter:description" content="Satro — النظم العددية والتحويل بينها: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 3 · 01/02</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 3 · الترم الأول · الدرس 1 من 2</div>
+    <h1>النظم العددية والتحويل بينها</h1>
+    <p class="lead">الكمبيوتر بيفهم 0 و1 بس، وإحنا بنكتب بالأرقام العادية، فمحتاجين نعرف نترجم بينهم.</p>
+
+    <h2>فكرة النظام العددي</h2>
+    <p>النظام العددي بيعتمد على أساس. النظام العشري أساسه 10 (0 إلى 9)، والثنائي أساسه 2 (0 و1)، والستة عشر أساسه 16 (0 إلى 9 ثم A إلى F). القيمة نفسها، الاختلاف في طريقة الكتابة.</p>
+
+    <h2>التحويل من ثنائي لعشري</h2>
+    <p>كل خانة ليها وزن: 1، 2، 4، 8، 16، 32، وهكذا من اليمين للشمال. بتضرب الرقم في وزنه وتجمع. مثلًا <span class="chip">1011</span> = 1×8 + 0×4 + 1×2 + 1×1 = 11.</p>
+
+    <h2>التحويل من عشري لثنائي</h2>
+    <p>اقسم على 2 وسجّل الباقي، وكرر لحد ما القسمة تبقى صفر، وبعدها اقرا البواقي بالعكس. مثلًا 13: 13÷2 = 6 والباقي 1، 6÷2 = 3 والباقي 0، 3÷2 = 1 والباقي 1، 1÷2 = 0 والباقي 1. بالعكس: <span class="chip">1101</span>.</p>
+
+    <h2>الستة عشر (Hexadecimal)</h2>
+    <p>مختصر للثنائي: كل أربع خانات ثنائية = خانة ستة عشر واحدة. عشان كده الألوان في الويب بتتكتب ستة عشر: <span class="chip">#1A2B3C</span>. مثال: <span class="chip">1111</span> = F، و<span class="chip">1010</span> = A.</p>
+
+    <table class="tbl">
+      <tr><th>عشري</th><th>ثنائي</th><th>ستة عشر</th></tr>
+      <tr><td>5</td><td>0101</td><td>5</td></tr>
+      <tr><td>10</td><td>1010</td><td>A</td></tr>
+      <tr><td>15</td><td>1111</td><td>F</td></tr>
+      <tr><td>16</td><td>10000</td><td>10</td></tr>
+    </table>
+
+    <h2>التحويل بالكود</h2>
+    <p>بايثون بتحوّل في سطر: <span class="chip">bin(13)</span> بترجّع <span class="chip">0b1101</span>، و<span class="chip">hex(255)</span> بترجّع <span class="chip">0xff</span>، و<span class="chip">int("1101", 2)</span> بترجّع 13. ودرس النظم العددية على Satro بيعمل التحويل ده ويجرّبه معاك.</p>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/lesson-29">النظم العددية</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه قيمة 1101 ثنائي بالعشري؟</summary>
+        <p>13، لأن 8 + 4 + 0 + 1 = 13.</p>
+      </details>
+      <details class="qa">
+        <summary>ليه النظام الستة عشر مستخدم في الألوان؟</summary>
+        <p>لأنه مختصر للثنائي: كل أربع خانات ثنائية بتتكتب كخانة ستة عشر واحدة، فاللون بيتكتب في ست خانات.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/logic-gates">اللي بعده: البوابات المنطقية</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

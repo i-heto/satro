@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — أوامر النص</title>
+<meta name="description" content="Satro — أوامر النص: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/lesson-15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — أوامر النص">
+<meta property="og:description" content="Satro — أوامر النص: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/lesson-15">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — أوامر النص">
+<meta name="twitter:description" content="Satro — أوامر النص: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · lesson 15</div>
+  </header>
+
+  <main>
+    <div class="step-label">15 / شوف الأول</div>
+    <h1>أوامر جاهزة للنص</h1>
+    <p class="lead">النص عنده أوامر جاهزة بتشيل المسافات وتقطع وتستبدل. دوس شغّل وشوف.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="python"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب كود بايثون هنا">text = &quot;  Satro  &quot;
+print(text.strip())
+print(text.strip().lower())
+print(&quot;a,b,c&quot;.split(&quot;,&quot;))
+print(&quot;سطر&quot;.replace(&quot;س&quot;, &quot;ص&quot;))</textarea>
+
+      <div class="actions">
+        <button id="run" type="button" data-state="loading" aria-disabled="true">بجهّز بايثون…</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p id="status">بجهّز بايثون… أول مرة بس، التحميل ممكن ياخد شوية.</p>
+      </div>
+
+      <div class="input-row" id="inputRow" hidden>
+        <label for="inputValue">لو الكود بياخد <code>input</code>، اكتب القيمة هنا الأول</label>
+        <input id="inputValue" type="text" dir="auto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText">بجهّز بايثون…</p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">text.strip()</span>
+      <p><code>strip</code> بتشيل المسافات الزيادة من الأول والآخر.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">.split(",")</span>
+      <p><code>split</code> بتقطع النص عند الفاصلة، وبترجّع قايمة حتت.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">.replace("س", "ص")</span>
+      <p><code>replace</code> بتستبدل حاجة بحاجة، وبترجّع نص جديد.</p>
+    </div>
+
+    <p style="margin-top:14px">الأوامر دي بترجّع نص جديد، والنص الأصلي بيفضل زي ما هو.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>أوامر النص بترجّع نص جديد</h3>
+    <p>عكس القايمة، النص مش بيتغير في مكانه. <code>name.upper()</code> بترجّع نص جديد، و<code>name</code> نفسه بيفضل زي ما هو إلا لو حفظت الناتج.</p>
+    <h3>التنضيف</h3>
+    <p><code>strip()</code> بتشيل المسافات والأسطر الجديدة من أول وآخر النص. مهمة جداً لما النص جاي من المستخدم أو من ملف.</p>
+    <h3>التقسيم واللم</h3>
+    <p><code>"80,70,90".split(",")</code> بترجّع قايمة تلات نصوص. و<code>" و ".join(parts)</code> بتلزق قايمة نصوص في نص واحد بينهم الفاصل اللي انت تحدده.</p>
+    <h3>البحث</h3>
+    <p><code>in</code> بتسأل هل النص فيه حاجة، <code>startswith</code> و<code>endswith</code> بيفحصوا البداية والنهاية، و<code>count</code> بيعدّ مرات الظهور.</p>
+    <h3>التنسيق بالأرقام</h3>
+    <p><code>f"{average:.2f}"</code> بتطبع الرقم برقمين عشريين بالظبط. ده اللي بيخلي المعدل يطلع 81.67 بدل 81.66666666666667.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. شيل المسافات الزيادة</p>
+      <pre class="ex-code" dir="ltr">name = &quot;  هيتو  &quot;
+print(&quot;[&quot; + name.strip() + &quot;]&quot;)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">[هيتو]</pre>
+      <p class="ex-text">الأقواس المربعة بتوريك إن المسافات اللي كانت في الأول والآخر اختفت فعلاً.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. الزق قايمة في نص</p>
+      <pre class="ex-code" dir="ltr">parts = [&quot;هيتو&quot;, &quot;ندى&quot;]
+print(&quot; و &quot;.join(parts))</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">هيتو و ندى</pre>
+      <p class="ex-text"><code>join</code> بتحط الفاصل اللي بين الأقواس بين كل عنصرين. عكس <code>split</code> بالظبط.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. تقريب المعدل</p>
+      <pre class="ex-code" dir="ltr">average = 81.66666666666667
+print(f&quot;المعدل {average:.2f}&quot;)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">المعدل 81.67</pre>
+      <p class="ex-text"><code>.2f</code> معناه رقمين بعد العلامة، وبايثون بتقرّب لأقرب قيمة.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">name = &quot;هيتو&quot;
+print(name.strip)</code></p>
+      <p class="mistake-why">من غير أقواس بتطبع وصف الدالة مش النتيجة.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">print(name.strip())</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">print(&quot; &quot;.join([&quot;أ&quot;, 5]))</code></p>
+      <p class="mistake-why"><code>join</code> بتشتغل على نصوص بس، والرقم 5 بيطلع <code>TypeError</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">print(&quot; &quot;.join([&quot;أ&quot;, str(5)]))</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">&quot;80,70&quot;.split()</code></p>
+      <p class="mistake-why"><code>split()</code> من غير فاصل بتقسم على المسافات، فالنص كله بيبقى جزء واحد. حدد الفاصلة.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">&quot;80,70&quot;.split(&quot;,&quot;)</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>غيّر <code>split(",")</code> لـ <code>split(" ")</code> على نص فيه مسافات وشغّل.</li>
+      <li>استبدل كلمة كاملة في نص من عندك، زي <code>"سطر".replace("سطر", "صف")</code>.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>نظّف نص فيه مسافات زيادة بـ <code>strip</code> واطبعه بين أقواس.</li>
+      <li>قسم نص على فاصلة واطبع عدد الأجزاء.</li>
+      <li>الزق قايمة أسماء في نص واحد بفاصلة.</li>
+      <li>اطبع المعدل برقمين عشريين بس باستخدام f-string.</li>
+    </ol>
+
+
+    <section class="ask-box" id="askBox" data-lesson="15">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="15"></div>
+
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/lesson-16">الدرس اللي بعده: معالجة الأخطاء</a>
+      <a class="nav-back" href="/">كل الدروس</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script><script src="/codemirror/lib/codemirror.js"></script><script src="/codemirror/mode/python/python.js"></script><script src="/codemirror/mode/javascript/javascript.js"></script><script src="/codemirror/mode/css/css.js"></script><script src="/codemirror/mode/xml/xml.js"></script><script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script><script src="/codemirror/addon/edit/closebrackets.js"></script><script src="/codemirror/addon/edit/matchbrackets.js"></script><script src="/cm-setup.js?v=20261214n"></script><script src="app.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

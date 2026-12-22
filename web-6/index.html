@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — جافاسكريبت: أول سطر</title>
+<meta name="description" content="Satro — جافاسكريبت: أول سطر: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/web-6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — جافاسكريبت: أول سطر">
+<meta property="og:description" content="Satro — جافاسكريبت: أول سطر: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/web-6">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — جافاسكريبت: أول سطر">
+<meta name="twitter:description" content="Satro — جافاسكريبت: أول سطر: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">web · lesson 06</div>
+  </header>
+
+  <main>
+    <div class="step-label">مسار الويب · 06 / 14</div>
+    <h1>أول سطر جافاسكريبت</h1>
+    <p class="lead">جافاسكريبت بتشتغل جوه المتصفح نفسه، فمفيش أي حاجة تتحمّل. دوس شغّل.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="javascript"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب الكود هنا">console.log(&quot;أهلاً بالعالم&quot;);
+
+console.log(2 + 3);
+console.log(&quot;السنة: &quot; + 2026);</textarea>
+
+      <div class="actions">
+        <button id="run" type="button">شغّل الكود</button>
+        <p id="status">جاهز. دوس «شغّل الكود».</p>
+      </div>
+
+      <div class="progress" id="progress" hidden><span></span></div>
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText"></p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">console.log(&quot;نص&quot;)</span>
+      <p>بيطبع اللي بين الأقواس في خانة النتيجة.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">2 + 3</span>
+      <p>بدون علامات تنصيص، المتصفح بيحسبها ويطبع 5.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">&quot;السنة: &quot; + 2026</span>
+      <p>علامة + بتلزق نص برقم وتطلع نص واحد.</p>
+    </div>
+
+    <p style="margin-top:14px">console.log هي أول أداة تشخيص: بتطبع أي قيمة عشان تشوف الكود وصل فين.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>HTML بيوصف، وجافاسكريبت بتحسب</h3>
+    <p>HTML بيقول للمتصفح إيه اللي في الصفحة، وCSS بتقول شكله. جافاسكريبت حاجة تالتة: كود بيتنفّذ، بيحسب ويقرر ويعمل حاجات بناءً على اللي حصل.</p>
+    <p>في المسار ده بنكتب جافاسكريبت في المحرر، والنتيجة بتظهر في خانة output تحت. في الدرس الأخير هنشوفها بتغيّر الصفحة نفسها.</p>
+    <h3>console.log</h3>
+    <p><code>console.log</code> بتطبع أي قيمة في خانة النتيجة. بين الأقواس بتحط اللي عايز تشوفه: نص بين علامتين تنصيص، أو رقم، أو حساب.</p>
+    <p>دي أول أداة بتستخدمها لما حاجة مش شغالة: بتطبع القيمة في نص الطريق وتشوف وصلت إيه، بدل ما تخمّن.</p>
+    <h3>الحساب والنص</h3>
+    <p><code>2 + 3</code> من غير علامات تنصيص: جافاسكريبت بتحسبها وتطبع 5. <code>"2" + "3"</code> بين علامات تنصيص: بتلزق النصين ويطلع <code>23</code>. نفس العلامة، ونتيجتين مختلفتين.</p>
+    <p>علامة <code>+</code> بين نص ورقم بتلزقهم في نص واحد، زي <code>"السنة: " + 2026</code>. عشان كده لما تطبع رقم معاه كلام، الناتج نص.</p>
+    <h3>الفاصلة المنقوطة</h3>
+    <p>كل أمر في جافاسكريبت بينتهي بـ <code>;</code>. ساعات الكود بيشتغل من غيرها، بس لما تسيبها دايمًا بتتجنب أخطاء غريبة بتحصل لما سطرين يتلزقوا.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. طباعة نص ورقم</p>
+      <pre class="ex-code" dir="ltr">console.log(&quot;مرحبا&quot;);
+console.log(7);</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">مرحبا
+7</pre>
+      <p class="ex-text">كل <code>console.log</code> بتطبع في سطر لوحدها. النص بيتطبع من غير علامات التنصيص، لأنها للكود مش للعرض.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. الحساب جوه الطباعة</p>
+      <pre class="ex-code" dir="ltr">console.log(10 * 4);
+console.log(10 + 4);</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">40
+14</pre>
+      <p class="ex-text">جافاسكريبت بتحسب اللي بين الأقواس الأول وبعدين تطبع الناتج. <code>*</code> ضرب، <code>+</code> جمع، <code>/</code> قسمة، <code>-</code> طرح.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. الفرق بين "2 + 3" و 2 + 3</p>
+      <pre class="ex-code" dir="ltr">console.log(&quot;2 + 3&quot;);
+console.log(2 + 3);</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">2 + 3
+5</pre>
+      <p class="ex-text">الأولى نص بين علامات تنصيص، فبتتطبع زي ما هي. التانية حساب حقيقي. علامة التنصيص هي اللي بتفرق بين الاتنين.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">console.log(&quot;مرحبا&quot;</code></p>
+      <p class="mistake-why">قوس النهاية ناقص. جافاسكريبت مش هتلاقي نهاية الأمر وهتطلع خطأ قبل ما تنفّذ أي حاجة.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">console.log(&quot;مرحبا&quot;);</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">Console.log(&quot;مرحبا&quot;);</code></p>
+      <p class="mistake-why">جافاسكريبت حساسة لحالة الحروف: <code>Console</code> بحرف كبير مش موجود، والاسم الصح <code>console</code> بحرف صغير.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">console.log(&quot;مرحبا&quot;);</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">console.log(مرحبا);</code></p>
+      <p class="mistake-why">نص من غير علامات تنصيص، فجافاسكريبت بتفتكره اسم متغير مش موجود وتطلع خطأ. أي نص بيتحط بين <code>" "</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">console.log(&quot;مرحبا&quot;);</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>اطبع اسمك في سطر لوحده.</li>
+      <li>اطبع ناتج 10 × 4 بطريقة الحساب.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اطبع اسمك في سطر لوحده.</li>
+      <li>اطبع ناتج 10 × 4 بالحساب، مش بالكتابة.</li>
+      <li>اطبع جملة فيها سنّك، زي «عمري 15 سنة»، بجمع نص مع رقم.</li>
+      <li>اطبع تلات قيم ورا بعض: رقم، نص، وناتج قسمة.</li>
+    </ol>
+
+    <section class="ask-box" id="askBox" data-lesson="37">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="37"></div>
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/web-7">اللي بعده: جافاسكريبت: متغيرات وطباعة</a>
+      <a class="nav-back" href="/web">كل دروس مسار الويب</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="/codemirror/lib/codemirror.js"></script>
+<script src="/codemirror/mode/python/python.js"></script>
+<script src="/codemirror/mode/javascript/javascript.js"></script>
+<script src="/codemirror/mode/css/css.js"></script>
+<script src="/codemirror/mode/xml/xml.js"></script>
+<script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+<script src="/codemirror/addon/edit/closebrackets.js"></script>
+<script src="/codemirror/addon/edit/matchbrackets.js"></script>
+<script src="/cm-setup.js?v=20261214n"></script>
+<script src="account.js?v=20261214n"></script><script src="app-js.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+</body>
+</html>

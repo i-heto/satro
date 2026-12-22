@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — تكرار جوه تكرار</title>
+<meta name="description" content="Satro — تكرار جوه تكرار: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/lesson-13">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — تكرار جوه تكرار">
+<meta property="og:description" content="Satro — تكرار جوه تكرار: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/lesson-13">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — تكرار جوه تكرار">
+<meta name="twitter:description" content="Satro — تكرار جوه تكرار: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · lesson 13</div>
+  </header>
+
+  <main>
+    <div class="step-label">13 / شوف الأول</div>
+    <h1>لفة جوه لفة</h1>
+    <p class="lead">الكود ده بيلف مرتين، وجوه كل مرة بيلف مرتين تانيين. دوس شغّل وشوف.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="python"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب كود بايثون هنا">for i in range(1, 3):
+    for j in range(1, 3):
+        print(i, j)</textarea>
+
+      <div class="actions">
+        <button id="run" type="button" data-state="loading" aria-disabled="true">بجهّز بايثون…</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p id="status">بجهّز بايثون… أول مرة بس، التحميل ممكن ياخد شوية.</p>
+      </div>
+
+      <div class="input-row" id="inputRow" hidden>
+        <label for="inputValue">لو الكود بياخد <code>input</code>، اكتب القيمة هنا الأول</label>
+        <input id="inputValue" type="text" dir="auto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText">بجهّز بايثون…</p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">for i in range(1, 3):</span>
+      <p>دي اللفة الكبيرة. بتلف مرتين: i يساوي 1، وبعدين 2.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">for j in range(1, 3):</span>
+      <p>جوه كل دورة من الكبيرة، فيه لفة صغيرة بتلف مرتين كمان.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">print(i, j)</span>
+      <p>الفاصلة بينهم بتطبع الاتنين ورا بعض وبينهم مسافة.</p>
+    </div>
+
+    <p style="margin-top:14px">النتيجة أربع سطور: 2 من اللفة الكبيرة × 2 من اللي جواها.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>تكرار جوه تكرار</h3>
+    <p>ساعات الشغل ليه بعدين: صفوف وأعمدة، جدول ضرب، كل طالب وكل درجة. الحل إنك تحط لفة جوه لفة.</p>
+    <h3>مين بيتنفذ كام مرة</h3>
+    <p>اللفة الخارجية بتتنفذ مرة واحدة، وفي كل دورة منها اللفة الداخلية بتكمل دوراتها كلها من الأول. لو الخارجية 3 دورات والداخلية 2، الطباعة اللي جوه الاتنين بتتنفذ 6 مرات.</p>
+    <h3>المسافة بتفرق كل مستوى</h3>
+    <p>كل مستوى تداخل بياخد مسافة زيادة: اللفة الداخلية 4 مسافات، والكود اللي جواها 8. لو المسافات غلط، بايثون يا إما بتطلع خطأ يا إما بتنفّذ حاجة تانية.</p>
+    <h3>متدخلش بزيادة</h3>
+    <p>تلات مستويات بتخلي الكود صعب القراءة. لو حسيت إنك محتاج رابع، اطلع الجزء الداخلي لدالة وخلاص.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. كل زوج من رقمين</p>
+      <pre class="ex-code" dir="ltr">for i in range(1, 3):
+    for j in range(1, 3):
+        print(i, j)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">1 1
+1 2
+2 1
+2 2</pre>
+      <p class="ex-text">لما <code>i</code> بقى 1، <code>j</code> خد 1 و2. وبعدين <code>i</code> بقى 2، و<code>j</code> رجع من الأول خد 1 و2. أربع سطور من لفتين.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. جدول ضرب</p>
+      <pre class="ex-code" dir="ltr">for i in [2, 3]:
+    for j in [1, 2, 3]:
+        print(i, &quot;*&quot;, j, &quot;=&quot;, i * j)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">2 * 1 = 2
+2 * 2 = 4
+2 * 3 = 6
+3 * 1 = 3
+3 * 2 = 6
+3 * 3 = 9</pre>
+      <p class="ex-text">الخارجية بتلف على الأرقام اللي بتضرب فيها، والداخلية على المضروب فيهم. 2×3 = 6 سطور.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. عدّ الأزواج</p>
+      <pre class="ex-code" dir="ltr">pairs = 0
+for i in range(3):
+    for j in range(3):
+        pairs = pairs + 1
+print(pairs)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">9</pre>
+      <p class="ex-text">3 × 3 = 9. العدّاد جوه اللفتين بيتزود في كل مرة، وده أسرع طريقة تتأكد إنك فاهم عدد الدورات.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">for i in range(2):
+for j in range(2):
+    print(i, j)</code></p>
+      <p class="mistake-why">اللفة التانية على نفس المسافة، يعني مش جوه الأولى. بايثون بتطلع خطأ لأن اللفة الأولى مفيهاش كود.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">for i in range(2):
+    for j in range(2):
+        print(i, j)</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">for i in range(2):
+    for j in range(2):
+    print(i, j)</code></p>
+      <p class="mistake-why">الطباعة على مسافة اللفة الداخلية نفسها، مش جواها. لازم مسافة زيادة.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">for i in range(2):
+    for j in range(2):
+        print(i, j)</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">for i in range(3):
+    for j in range(2):
+        print(i)</code></p>
+      <p class="mistake-why">الطباعة جوه اللفتين، فهتتطبع 6 مرات مش 3. لو عايز مرة لكل <code>i</code>، اطلعها لمستوى اللفة الخارجية.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">for i in range(3):
+    print(i)</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>غيّر الـ <code>range</code> التانية لـ <code>range(1, 4)</code> وشغّل، وشوف السطور بقت كام.</li>
+      <li>غيّر <code>print(i, j)</code> لـ <code>print(i * j)</code> وشغّل.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اطبع جدول ضرب 3×3 بالشكل: 1 * 1 = 1.</li>
+      <li>اطبع كل الأزواج من القايمتين <code>[1, 2]</code> و<code>[10, 20]</code>.</li>
+      <li>اطبع مربع من النجوم 4×4 (استخدم <code>print("*", end="")</code> وسطر فاضي في الآخر).</li>
+      <li>احسب مجموع كل عنصر في قايمة مضروب في 2، بلفة خارجية وداخلية.</li>
+    </ol>
+
+
+    <section class="ask-box" id="askBox" data-lesson="13">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="13"></div>
+
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/lesson-14">الدرس اللي بعده: أوامر القايمة</a>
+      <a class="nav-back" href="/">كل الدروس</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script><script src="/codemirror/lib/codemirror.js"></script><script src="/codemirror/mode/python/python.js"></script><script src="/codemirror/mode/javascript/javascript.js"></script><script src="/codemirror/mode/css/css.js"></script><script src="/codemirror/mode/xml/xml.js"></script><script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script><script src="/codemirror/addon/edit/closebrackets.js"></script><script src="/codemirror/addon/edit/matchbrackets.js"></script><script src="/cm-setup.js?v=20261214n"></script><script src="app.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

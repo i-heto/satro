@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — الخوارزميات وتمثيلها</title>
+<meta name="description" content="Satro — الخوارزميات وتمثيلها: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/sec1-t2-algorithms">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — الخوارزميات وتمثيلها">
+<meta property="og:description" content="Satro — الخوارزميات وتمثيلها: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/sec1-t2-algorithms">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — الخوارزميات وتمثيلها">
+<meta name="twitter:description" content="Satro — الخوارزميات وتمثيلها: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 1 · 04/13</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 1 · الترم الثاني · البرمجة والذكاء الاصطناعي · الدرس 4 من 13</div>
+    <h1>الخوارزميات وتمثيلها</h1>
+    <p class="lead">الخوارزمية هي خطوات محددة ومرتبة لحل مشكلة. في الدرس ده هتعرف شروط الخوارزمية الصح، وإزاي تمثلها بالكلام أو بالرسم البياني (Flowchart).</p>
+
+    <h2>إيه هي الخوارزمية؟</h2>
+    <p>الخوارزمية Algorithm هي مجموعة خطوات مرتبة ومحددة بتنفّذها بالترتيب للوصول لحل مشكلة معينة. زي وصفة: لو الخطوات ناقصة أو مش مرتبة، النتيجة تطلع غلط.</p>
+
+    <h2>شروط الخوارزمية الصحيحة</h2>
+    <ul>
+      <li><strong>محددة:</strong> كل خطوة واضحة ومفهومة، مفيش «اعمل حاجة كويسة».</li>
+      <li><strong>محدودة:</strong> بتنتهي بعد عدد خطوات معروف، مش بتلف للأبد.</li>
+      <li><strong>مدخلات ومخرجات:</strong> بتاخد بيانات وبتطلّع نتيجة.</li>
+      <li><strong>فعّالة:</strong> كل خطوة ممكن تتنفذ فعلًا بوقت وموارد معقولة.</li>
+    </ul>
+
+    <h2>تمثيل الخوارزمية</h2>
+    <p>بثلاث طرق: بالكلام العادي (وصف الخطوات)، بالرسم البياني Flowchart، أو بالكود الزائف Pseudocode.</p>
+    <table class="tbl">
+      <tr><th>الشكل</th><th>معناه</th></tr>
+      <tr><td>بيضاوي</td><td>البداية والنهاية</td></tr>
+      <tr><td>متوازي أضلاع</td><td>إدخال أو إخراج</td></tr>
+      <tr><td>مستطيل</td><td>عملية أو حساب</td></tr>
+      <tr><td>معيّن</td><td>قرار أو شرط (نعم/لا)</td></tr>
+    </table>
+
+    <h2>مثال: أكبر رقمين</h2>
+    <p>خوارزمية بالكلام: 1) اقرا أ و ب. 2) لو أ أكبر من ب اطبع أ. 3) غير كده اطبع ب. 4) خلاص.</p>
+    <p>بالرسم: بيضاوي بداية، متوازي أضلاع إدخال، معيّن قرار، متوازي أضلاع طباعة، بيضاوي نهاية. نفس الخطوات، بس بشكل مرئي.</p>
+
+    <h2>مثال عملي</h2>
+    <pre class="code"><code>a = 12
+b = 30
+if a &gt; b:
+    print("الأكبر:", a)
+else:
+    print("الأكبر:", b)
+
+# نفس الفكرة بخطوات مرتبة على قايمة
+numbers = [12, 30, 7, 19]
+biggest = numbers[0]
+for n in numbers:
+    if n &gt; biggest:
+        biggest = n
+print("الأكبر في القايمة:", biggest)</code></pre>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/lesson-3">درس if/else</a> · <a href="/lesson-2">درس التكرار for</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه هي الخوارزمية؟</summary>
+        <p>خطوات مرتبة ومحددة بتنتهي، وبتاخد مدخلات وبتطلّع مخرجات لحل مشكلة معينة.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه شكل القرار في الرسم البياني؟</summary>
+        <p>المعيّن، وبيتفرّع لمسارين: نعم ولا.</p>
+      </details>
+      <details class="qa">
+        <summary>اذكر شرطين من شروط الخوارزمية الصح.</summary>
+        <p>إنها محددة (كل خطوة واضحة) ومحدودة (بتنتهي)، وكمان ليها مدخلات ومخرجات وتكون فعّالة.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/sec1-t2-programming">اللي بعده: البرمجة ولغات البرمجة</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

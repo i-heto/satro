@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — بروتوكولات الاتصال وقواعد البيانات</title>
+<meta name="description" content="Satro — بروتوكولات الاتصال وقواعد البيانات: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/sec1-t2-protocols">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — بروتوكولات الاتصال وقواعد البيانات">
+<meta property="og:description" content="Satro — بروتوكولات الاتصال وقواعد البيانات: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/sec1-t2-protocols">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — بروتوكولات الاتصال وقواعد البيانات">
+<meta name="twitter:description" content="Satro — بروتوكولات الاتصال وقواعد البيانات: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 1 · 02/13</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 1 · الترم الثاني · البرمجة والذكاء الاصطناعي · الدرس 2 من 13</div>
+    <h1>بروتوكولات الاتصال وقواعد البيانات</h1>
+    <p class="lead">عشان جهازين يتكلموا، لازم يتفقوا على طريقة الكلام. الاتفاق ده اسمه بروتوكول. وفي نفس الدرس هتعرف يعني إيه قاعدة بيانات وليه بنحتاجها.</p>
+
+    <h2>إيه هو البروتوكول؟</h2>
+    <p>البروتوكول Protocol هو مجموعة قواعد متفق عليها لتبادل البيانات: مين بيبدأ الكلام، إزاي البيانات بتتقسم، وإيه الرد لو حصل خطأ. من غير بروتوكول، الجهازين بيبعتوا إشارات ومحدش بيفهم التاني.</p>
+
+    <h2>أشهر البروتوكولات</h2>
+    <table class="tbl">
+      <tr><th>البروتوكول</th><th>بيستخدم في إيه</th></tr>
+      <tr><td>HTTP / HTTPS</td><td>فتح صفحات الويب، والـS معناه مشفّر</td></tr>
+      <tr><td>FTP</td><td>نقل الملفات بين الأجهزة</td></tr>
+      <tr><td>SMTP</td><td>إرسال البريد الإلكتروني</td></tr>
+      <tr><td>TCP</td><td>توصيل موثوق، بيتأكد إن كل البيانات وصلت</td></tr>
+      <tr><td>UDP</td><td>أسرع بس من غير تأكيد، مناسب للبث المباشر</td></tr>
+    </table>
+    <p>الفرق العملي: TCP بيرسل، يستنى تأكيد، ولو حاجة ضاعت يبعتها تاني. UDP بيرسل على طول. عشان كده الملفات والرسايل بتستخدم TCP، والبث المباشر والألعاب بتستخدم UDP.</p>
+
+    <h2>يعني إيه قاعدة بيانات؟</h2>
+    <p>قاعدة البيانات Database هي مكان منظم لتخزين بيانات كبيرة والرجوع لها بسرعة. بدل ما البيانات تبقى في عشر شيتات إكسل ومحدش عارف آخر نسخة فين، بتبقى في مكان واحد منظم.</p>
+    <p>نظام إدارة قواعد البيانات DBMS هو البرنامج اللي بيدير القاعدة: يخزّن، يبحث، يعدّل، ويحمي البيانات. أمثلة: MySQL وSQLite وPostgreSQL، وكلها بتتكلم لغة اسمها SQL.</p>
+
+    <h2>ليه مش إكسل؟</h2>
+    <ul>
+      <li>البيانات الكبيرة: ملايين الصفوف مش عملي في شيت.</li>
+      <li>أكتر من مستخدم في نفس الوقت من غير ما يلخبطوا بعض.</li>
+      <li>التحقق من صحة البيانات قبل ما تدخل.</li>
+      <li>الصلاحيات: مين يقدر يقرا ومين يقدر يعدّل.</li>
+    </ul>
+
+    <h2>مثال عملي</h2>
+    <pre class="code"><code># قاعدة بيانات صغيرة في الذاكرة: قايمة قواميس
+students = [
+    {"code": "K99RYJ42", "name": "يوسف", "grade": 12},
+    {"code": "PPZW84FQ", "name": "سلمى", "grade": 11},
+]
+print(students[0]["name"])
+print([s["name"] for s in students if s["grade"] &gt; 11])</code></pre>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/lesson-12">درس القواميس</a> · <a href="/lesson-9">برنامج صغير</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه هو البروتوكول؟</summary>
+        <p>مجموعة قواعد متفق عليها بين الأجهزة عشان تتبادل البيانات بشكل مفهوم ومن غير أخطاء.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه الفرق بين TCP وUDP؟</summary>
+        <p>TCP بيتأكد إن كل البيانات وصلت وبيرسل تاني لو ضاعت، وUDP أسرع بس من غير تأكيد فممكن تضيع حزم.</p>
+      </details>
+      <details class="qa">
+        <summary>ليه بنستخدم قاعدة بيانات بدل ملف إكسل؟</summary>
+        <p>لأنها بتستحمل بيانات كبيرة، وأكتر من مستخدم في نفس الوقت، وبتفرض قواعد للبيانات والصلاحيات.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/sec1-t2-tables">اللي بعده: قواعد البيانات: الجداول والحقول والنماذج</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — HTML وCSS والمتغيرات</title>
+<meta name="description" content="Satro — HTML وCSS والمتغيرات: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/sec1-t2-html-css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — HTML وCSS والمتغيرات">
+<meta property="og:description" content="Satro — HTML وCSS والمتغيرات: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/sec1-t2-html-css">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — HTML وCSS والمتغيرات">
+<meta name="twitter:description" content="Satro — HTML وCSS والمتغيرات: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 1 · 06/13</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 1 · الترم الثاني · البرمجة والذكاء الاصطناعي · الدرس 6 من 13</div>
+    <h1>HTML وCSS والمتغيرات</h1>
+    <p class="lead">HTML بيبني هيكل الصفحة، CSS بتظبط شكلها، والمتغير بيحفظ قيمة بنستخدمها بعدين. الدرس ده بيجمع التلاتة في صفحة واحدة.</p>
+
+    <h2>HTML: الهيكل</h2>
+    <p>HTML بتبني عناصر الصفحة: عنوان، فقرة، صورة، لينك، قايمة. كل عنصر ليه وسم Opening Tag ووسم إغلاق Closing Tag.</p>
+    <pre class="code"><code>&lt;h1&gt;درجات الفصل&lt;/h1&gt;
+&lt;p&gt;أعلى درجة 19 من 20.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;يوسف: 19&lt;/li&gt;
+  &lt;li&gt;سلمى: 17&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+    <h2>CSS: الشكل</h2>
+    <p>CSS بتغيّر اللون والخط والمسافات والترتيب. القاعدة بتتكون من محدِّد Selector وخصايص Properties وقيم.</p>
+    <pre class="code"><code>h1 { color: #4ade80; font-size: 24px; }
+p  { line-height: 1.8; }
+ul { padding-right: 20px; }</code></pre>
+    <p>تقدر تكتب CSS جوه وسم style في الصفحة، أو في ملف خارجي بتربطه بـlink. الملف الخارجي أفضل لأنه بيتعاد استخدامه في كل الصفحات.</p>
+
+    <h2>المتغيرات</h2>
+    <p>المتغير اسم بيحفظ فيه قيمة، والقيمة دي بتتغير أثناء التشغيل. في JavaScript بنكتب var أو let، وفي Python بنكتب الاسم على طول.</p>
+    <pre class="code"><code>var studentName = "يوسف";
+var grade = 19;
+var passed = grade &gt;= 10;
+console.log(studentName, grade, passed);</code></pre>
+    <p>شروط اسم المتغير: يبدأ بحرف أو _، مفيش مسافات، ومش من الكلمات المحجوزة زي var أو if.</p>
+
+    <h2>الصفحة كاملة</h2>
+    <p>الهيكل من HTML، والشكل من CSS، والسلوك من JavaScript. لو شلت الـCSS الصفحة تفضل شغالة بس شكلها بسيط، ولو شلت الـHTML مفيش صفحة أصلًا.</p>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/web-1">أول صفحة HTML</a> · <a href="/web-3">درس CSS: ألوان</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه وظيفة HTML وإيه وظيفة CSS؟</summary>
+        <p>HTML بتبني هيكل الصفحة ومحتواها، وCSS بتظبط شكلها من ألوان وخطوط ومسافات.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه هو المتغير؟</summary>
+        <p>اسم بيحفظ قيمة، والقيمة دي ممكن تتغير أثناء تشغيل البرنامج.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه اسم متغير صح: 2grade ولا student_grade؟</summary>
+        <p>student_grade، لأن اسم المتغير مينفعش يبدأ برقم.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/sec1-t2-js">اللي بعده: JavaScript والتفاعل في صفحات الويب</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

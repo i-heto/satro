@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — عرض تقديمي للموقع + اختبارات تفاعلية</title>
+<meta name="description" content="Satro — عرض تقديمي للموقع + اختبارات تفاعلية: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/sec1-t2-presentation">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — عرض تقديمي للموقع + اختبارات تفاعلية">
+<meta property="og:description" content="Satro — عرض تقديمي للموقع + اختبارات تفاعلية: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/sec1-t2-presentation">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — عرض تقديمي للموقع + اختبارات تفاعلية">
+<meta name="twitter:description" content="Satro — عرض تقديمي للموقع + اختبارات تفاعلية: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 1 · 09/13</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 1 · الترم الثاني · البرمجة والذكاء الاصطناعي · الدرس 9 من 13</div>
+    <h1>عرض تقديمي للموقع + اختبارات تفاعلية</h1>
+    <p class="lead">آخر خطوة في أي مشروع إنك تعرضه. الدرس ده بيشرح عناصر العرض التقديمي للموقع، وإزاي تبني تطبيق اختبارات تفاعلي بسيط.</p>
+
+    <h2>عناصر العرض التقديمي للموقع</h2>
+    <ul>
+      <li>الهدف: الموقع بيعمل إيه في جملة واحدة.</li>
+      <li>الجمهور: مين هيستخدمه وإيه اللي يهمه.</li>
+      <li>الصفحات: خريطة الموقع وأهم شاشة فيه.</li>
+      <li>التقنيات: HTML وCSS وJavaScript، وإيه اللي استخدمته في إيه.</li>
+      <li>التجربة: صورة أو ديمو حي، ونتيجة واضحة.</li>
+    </ul>
+    <p>قاعدة العرض: شريحة واحدة لفكرة واحدة، وخط كبير يقرا من آخر الفصل، وصور حقيقية من شغلك.</p>
+
+    <h2>تطبيق اختبارات تفاعلي</h2>
+    <p>المكونات: قايمة أسئلة، اختيارات، زرار التالي، عدّاد نتيجة. كل سؤال بيتعرض لوحده، والنتيجة بتتحسب في الآخر.</p>
+    <pre class="code"><code>var questions = [
+  { q: "إيه ناتج 2 + 3؟", a: ["4", "5", "6"], right: 1 },
+  { q: "إيه لون السماء؟", a: ["أزرق", "أحمر", "أخضر"], right: 0 }
+];
+var index = 0;
+var score = 0;
+
+function answer(choice) {
+  if (choice === questions[index].right) { score = score + 1; }
+  index = index + 1;
+  if (index &lt; questions.length) {
+    showQuestion();
+  } else {
+    document.getElementById("result").textContent = "نتيجتك: " + score + " من " + questions.length;
+  }
+}</code></pre>
+
+    <h2>إظهار سؤال واحد في كل مرة</h2>
+    <p>بدل ما تعرض كل الأسئلة مع بعض، امسح محتوى الصندوق وارسم السؤال الحالي. ده اللي بيخلي التطبيق يبان منظم وبيتحكم في الترتيب.</p>
+
+    <h2>قبل ما تسلّم</h2>
+    <ul>
+      <li>جرّب كل سؤال وكل إجابة.</li>
+      <li>جرّب تجاوب غلط وتأكد إن النتيجة صح.</li>
+      <li>جرّب على موبايل، مش على الكمبيوتر بس.</li>
+    </ul>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/web-9">درس الدوال في JS</a> · <a href="/web-14">الجداول</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>اذكر عنصرين لازم يكونوا في عرض تقديمي لموقع.</summary>
+        <p>الهدف من الموقع والجمهور المستهدف، وكمان خريطة الصفحات والتقنيات المستخدمة وديمو حي.</p>
+      </details>
+      <details class="qa">
+        <summary>إزاي تعرض سؤال واحد في كل مرة؟</summary>
+        <p>بتحفظ رقم السؤال الحالي في متغير، وبعد كل إجابة تزوّده وترسم السؤال الجديد في نفس الصندوق.</p>
+      </details>
+      <details class="qa">
+        <summary>ليه نجرّب على الموبايل قبل التسليم؟</summary>
+        <p>لأن أغلب المستخدمين هيفتحوا من الموبايل، وممكن يظهر مشاكل في الحجم واللمس مش ظاهرة على الكمبيوتر.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/sec1-t2-testing">اللي بعده: اختبار التطبيق + لعبة تكسير القوالب</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

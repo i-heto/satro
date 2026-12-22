@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — البيانات: تخزينها وتمثيلها</title>
+<meta name="description" content="Satro — البيانات: تخزينها وتمثيلها: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/sec1-t2-data">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — البيانات: تخزينها وتمثيلها">
+<meta property="og:description" content="Satro — البيانات: تخزينها وتمثيلها: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/sec1-t2-data">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — البيانات: تخزينها وتمثيلها">
+<meta name="twitter:description" content="Satro — البيانات: تخزينها وتمثيلها: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 1 · 12/13</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 1 · الترم الثاني · الكمبيوتر وتكنولوجيا المعلومات · الدرس 12 من 13</div>
+    <h1>البيانات: تخزينها وتمثيلها</h1>
+    <p class="lead">الكمبيوتر مابيعرفش يحفظ صورة ولا صوت. اللي بيحفظه أرقام. في الدرس ده هتعرف إزاي البيانات بتتحوّل لأرقام، وإيه الفرق بين التمثيل التناظري والرقمي، وإزاي بنقيس حجم البيانات.</p>
+
+    <h2>البيانات والمعلومات</h2>
+    <p>البيانات Data هي الأرقام والحروف والصور الخام زي ما هي: درجاتك في الشيت مثلًا. المعلومات Information هي اللي بنفهمه من البيانات بعد الترتيب والتحليل: «أعلى درجة في الفصل 19» دي معلومة.</p>
+    <p>يعني البيانات مادة خام، والمعلومات نتيجة. الكمبيوتر بيخزن بيانات، وإحنا اللي بنحوّلها لمعلومات.</p>
+
+    <h2>تناظري ورقمي</h2>
+    <p>الإشارة التناظرية Analog متصلة ومتغيرة بلا خطوات: صوت المدرس في الفصل، عقارب الساعة القديمة، شريط الكاسيت. الإشارة الرقمية Digital مقطّعة لخطوات محددة: ملف صوتي في الموبايل، ساعة رقمية، صورة من الكاميرا.</p>
+    <table class="tbl">
+      <tr><th>المقارنة</th><th>تناظري</th><th>رقمي</th></tr>
+      <tr><td>الشكل</td><td>موجة متصلة</td><td>أرقام 0 و1</td></tr>
+      <tr><td>التخزين</td><td>صعب، بياخد مكان</td><td>سهل، وبيتشال في فلاشة</td></tr>
+      <tr><td>نسخه</td><td>كل نسخة بتفقد جودة</td><td>النسخة زي الأصل بالظبط</td></tr>
+      <tr><td>مثال</td><td>كاسيت، شريط فيديو</td><td>MP3، صورة على الموبايل</td></tr>
+    </table>
+
+    <h2>إزاي الصورة بتبقى أرقام؟</h2>
+    <p>الصورة الرقمية مقسومة لمربعات صغيرة اسمها بكسل Pixel. كل بكسل ليه لون، واللون بيتكتب بثلاث أرقام: أحمر وأخضر وأزرق، وكل واحد من 0 لـ255.</p>
+    <p>صورة 100×100 بكسل معناها 10,000 بكسل. لو كل بكسل 3 بايت، الصورة كلها 30,000 بايت تقريبًا (حوالي 29 كيلوبايت) قبل أي ضغط.</p>
+
+    <h2>وحدات قياس البيانات</h2>
+    <table class="tbl">
+      <tr><th>الوحدة</th><th>تساوي</th><th>مثال تقريبي</th></tr>
+      <tr><td>بت Bit</td><td>0 أو 1</td><td>أصغر حاجة</td></tr>
+      <tr><td>بايت Byte</td><td>8 بت</td><td>حرف واحد</td></tr>
+      <tr><td>كيلوبايت KB</td><td>1024 بايت</td><td>صفحة نص</td></tr>
+      <tr><td>ميجابايت MB</td><td>1024 كيلوبايت</td><td>صورة من الموبايل</td></tr>
+      <tr><td>جيجابايت GB</td><td>1024 ميجابايت</td><td>فيلم قصير</td></tr>
+      <tr><td>تيرابايت TB</td><td>1024 جيجابايت</td><td>هارد ديسك</td></tr>
+    </table>
+    <p>خد بالك: كل خطوة ×1024 مش ×1000، لأن الكمبيوتر بيشتغل بالثنائي وأقرب قوة للاتنين لـ1000 هي 1024.</p>
+
+    <h2>الضغط: إزاي نفس الحاجة تاخد مساحة أقل؟</h2>
+    <p>الضغط Compression بيقلل حجم الملف. نوعين: ضغط بدون فقد Lossless بيرجّع الملف زي ما هو بالظبط (ZIP)، وضغط بفقد Lossy بيشيل تفاصيل مش ملحوظة عشان يوفر أكتر (MP3 وJPEG).</p>
+    <p>عشان كده صورة JPEG أصغر بكتير من نفس الصورة PNG، وممكن تلاقي فرق بسيط في الجودة لو كبّرتها جدًا.</p>
+
+    <h2>جرّب بنفسك</h2>
+    <pre class="code"><code>width = 100
+height = 100
+bytes_per_pixel = 3
+total = width * height * bytes_per_pixel
+print(total, "بايت")
+print(round(total / 1024, 1), "كيلوبايت")</code></pre>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/lesson-6">درس القوايم</a> · <a href="/web-3">درس CSS: ألوان</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه الفرق بين البيانات والمعلومات؟</summary>
+        <p>البيانات هي الخام (أرقام وحروف وصور زي ما هي)، والمعلومات هي اللي بنفهمه بعد ترتيب البيانات وتحليلها.</p>
+      </details>
+      <details class="qa">
+        <summary>ليه الكمبيوتر بيخزن كل حاجة كأرقام؟</summary>
+        <p>لأن الدواير الكهربائية ليها حالتين بس (كهربا أو مفيش)، فأي محتوى لازم يتحوّل لسلسلة 0 و1 عشان يتخزن ويتعالج.</p>
+      </details>
+      <details class="qa">
+        <summary>كام بايت في 2 كيلوبايت؟</summary>
+        <p>الكيلوبايت 1024 بايت، يعني 2 × 1024 = 2048 بايت.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه الفرق بين الضغط بفقد وبدون فقد؟</summary>
+        <p>بدون فقد بيرجّع الملف زي ما هو بالظبط زي ZIP، وبفقد بيشيل تفاصيل صغيرة عشان يوفر مساحة أكتر زي MP3 وJPEG.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/sec1-t2-media">اللي بعده: وسائل الإعلام الرقمية</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

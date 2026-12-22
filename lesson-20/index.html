@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — الملفات</title>
+<meta name="description" content="Satro — الملفات: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/lesson-20">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — الملفات">
+<meta property="og:description" content="Satro — الملفات: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/lesson-20">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — الملفات">
+<meta name="twitter:description" content="Satro — الملفات: درس كامل بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.__satroErrors = [];
+window.__satroReport = function (text) {
+  window.__satroErrors.push(text);
+  if (typeof window.satroShowError === 'function') {
+    window.satroShowError(text);
+  }
+};
+window.onerror = function (message, source, lineno, colno, error) {
+  window.__satroReport('JS error: ' + message + ' @ ' + (source || '?') + ':' + lineno + ':' + colno);
+  return false;
+};
+window.addEventListener('error', function (event) {
+  var target = event && event.target;
+  if (target && (target.src || target.href)) {
+    window.__satroReport('resource failed to load: ' + (target.src || target.href));
+  }
+}, true);
+window.addEventListener('unhandledrejection', function (event) {
+  var reason = event && event.reason;
+  window.__satroReport('unhandled promise rejection: ' + String((reason && reason.message) || reason));
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · lesson 20</div>
+  </header>
+
+  <main>
+    <div class="step-label">20 / شوف الأول</div>
+    <h1>الملف زي قايمة سطور</h1>
+    <p class="lead">الملف على الجهاز هو سطور محفوظة. الكود ده بيلف على السطور زي أي قايمة. دوس شغّل وشوف.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="python"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب كود بايثون هنا">lines = [&quot;سطر أول&quot;, &quot;سطر تاني&quot;, &quot;سطر تالت&quot;]
+for line in lines:
+    print(line)
+print(len(lines))</textarea>
+
+      <div class="actions">
+        <button id="run" type="button" data-state="loading" aria-disabled="true">بجهّز بايثون…</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p id="status">بجهّز بايثون… أول مرة بس، التحميل ممكن ياخد شوية.</p>
+      </div>
+
+      <div class="input-row" id="inputRow" hidden>
+        <label for="inputValue">لو الكود بياخد <code>input</code>، اكتب القيمة هنا الأول</label>
+        <input id="inputValue" type="text" dir="auto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+      </div>
+
+      <div class="output">
+        <div class="label">output</div>
+        <div class="notice" id="notice">
+          <p id="noticeText">بجهّز بايثون…</p>
+          <p id="noticeTech" dir="ltr" hidden></p>
+        </div>
+        <pre id="out" dir="ltr" hidden></pre>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">lines = [...]</span>
+      <p>تخيّل إن ده ملف، وكل حاجة في القايمة سطر جواه.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">for line in lines:</span>
+      <p>نفس اللفة اللي اتعلمتها، بس المرة دي على سطور ملف.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">len(lines)</span>
+      <p>بيقولك الملف فيه كام سطر.</p>
+    </div>
+
+    <p style="margin-top:14px">قراءة الملف في بايثون بتشبه ده: بتفتحه، بتلف على سطوره، وبعدين بتقفله.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>الداتا اللي بتعيش بعد ما البرنامج يقف</h3>
+    <p>المتغيرات بتضيع أول ما البرنامج يخلص. الملف بيفضل على الجهاز. بايثون بتفتحه بـ <code>open("data.txt", "r")</code> للقراية أو <code>"w"</code> للكتابة.</p>
+    <h3>with أأمن</h3>
+    <p><code>with open("data.txt") as f:</code> بتقفل الملف لوحدها في الآخر، حتى لو حصل خطأ في النص. لو فتحت بـ <code>open</code> لوحدها، انت مسؤول تقفله.</p>
+    <h3>سطر سطر</h3>
+    <p><code>f.readlines()</code> بترجع قايمة فيها كل سطر، و<code>for line in f:</code> بتلف على السطور واحد واحد. كل سطر جاي ومعاه سطر جديد في آخره، فبتستخدم <code>strip()</code> قبل ما تحوّله لرقم أو تقارنه.</p>
+    <h3>في المتصفح مفيش ملفات</h3>
+    <p>محرر Satro بيشتغل جوه الصفحة، ومفيش ملفات على جهازك. الأمثلة هنا بتستخدم قايمة سطور بتمثل الملف بالظبط، ونفس الكود بيتكتب زي ما هو لما تشتغل على جهازك.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. قراية أرقام من ملف</p>
+      <pre class="ex-code" dir="ltr">lines = [&quot;80\n&quot;, &quot;70\n&quot;, &quot;90\n&quot;]
+total = 0
+for line in lines:
+    total = total + int(line.strip())
+print(total)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">240</pre>
+      <p class="ex-text">السطور جاية ومعاها سطر جديد، و<code>strip</code> شالته قبل التحويل لرقم. ده نفس اللي بتعمله مع ملف حقيقي.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. عدّ السطور</p>
+      <pre class="ex-code" dir="ltr">lines = [&quot;أول سطر&quot;, &quot;تاني سطر&quot;, &quot;تالت سطر&quot;]
+count = 0
+for line in lines:
+    count = count + 1
+print(count)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">3</pre>
+      <p class="ex-text">اللفة على السطور هي أبسط طريقة تعدّ بيها. <code>len(lines)</code> بتدّي نفس النتيجة.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. تجميع سطور للكتابة</p>
+      <pre class="ex-code" dir="ltr">results = []
+results.append(&quot;سلمى: 18&quot;)
+results.append(&quot;علي: 12&quot;)
+for r in results:
+    print(r)</pre>
+      <p class="ex-out-label">النتيجة</p>
+      <pre class="ex-out" dir="ltr">سلمى: 18
+علي: 12</pre>
+      <p class="ex-text">ده نفس اللي بتعمله لما تجهّز سطور وتكتبهم في ملف في الآخر: بتجمّعهم في قايمة، وبعدين تكتبهم سطر سطر.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">f = open(&quot;data.txt&quot;)
+text = f.read()</code></p>
+      <p class="mistake-why">الملف فضل مفتوح. لو حصل خطأ بعد كده، الملف مش هيتقفل. استخدم <code>with</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">with open(&quot;data.txt&quot;) as f:
+    text = f.read()</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">if line == &quot;80&quot;:
+    print(&quot;لقيتها&quot;)</code></p>
+      <p class="mistake-why">السطر من الملف جاي ومعاه سطر جديد، فالمقارنة بالنص من غيره مش بتتطابق.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">if line.strip() == &quot;80&quot;:
+    print(&quot;لقيتها&quot;)</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">with open(&quot;data.txt&quot;) as f:
+    text = f.read()</code></p>
+      <p class="mistake-why">لو الملف مش موجود، بايثون بتطلع <code>FileNotFoundError</code>. افحص أو استخدم <code>try</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">try:
+    with open(&quot;data.txt&quot;) as f:
+        text = f.read()
+except FileNotFoundError:
+    text = &quot;&quot;</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>زوّد سطر رابع وشغّل.</li>
+      <li>غيّر <code>print(line)</code> لـ <code>print(len(line))</code> وشغّل، وشوف طول كل سطر.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>اعمل قايمة سطور فيها أرقام، وحوّلهم لمجموع.</li>
+      <li>اطبع عدد السطور في القايمة.</li>
+      <li>اعمل دالة بتاخد قايمة سطور وترجّع أطول سطر.</li>
+      <li>اكتب في تعليق إيه اللي بيعمله <code>strip</code>.</li>
+    </ol>
+
+
+    <section class="ask-box" id="askBox" data-lesson="20">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="20"></div>
+
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/lesson-21">الدرس اللي بعده: الموديولات</a>
+      <a class="nav-back" href="/">كل الدروس</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script><script src="/codemirror/lib/codemirror.js"></script><script src="/codemirror/mode/python/python.js"></script><script src="/codemirror/mode/javascript/javascript.js"></script><script src="/codemirror/mode/css/css.js"></script><script src="/codemirror/mode/xml/xml.js"></script><script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script><script src="/codemirror/addon/edit/closebrackets.js"></script><script src="/codemirror/addon/edit/matchbrackets.js"></script><script src="/cm-setup.js?v=20261214n"></script><script src="app.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

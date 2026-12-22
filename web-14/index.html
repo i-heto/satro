@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — HTML: الجداول</title>
+<meta name="description" content="Satro — HTML: الجداول: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/web-14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — HTML: الجداول">
+<meta property="og:description" content="Satro — HTML: الجداول: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/web-14">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — HTML: الجداول">
+<meta name="twitter:description" content="Satro — HTML: الجداول: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">web · lesson 14</div>
+  </header>
+
+  <main>
+    <div class="step-label">مسار الويب · 14 / 14</div>
+    <h1>اعمل جدول في الصفحة</h1>
+    <p class="lead">الجدول في HTML بيتبني من ثلاث حاجات: table للجدول، tr للصف، و td للخلية. دوس شغّل وشوف.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="htmlmixed"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب الكود هنا">&lt;!doctype html&gt;
+&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;جدول الدرجات&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: sans-serif; background: #101014; color: #f2f2f2; padding: 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #3a3a45; padding: 10px; text-align: right; }
+    th { background: #1b1b22; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;درجاتي&lt;/h1&gt;
+  &lt;table&gt;
+    &lt;tr&gt;
+      &lt;th&gt;المادة&lt;/th&gt;
+      &lt;th&gt;الدرجة&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;رياضة&lt;/td&gt;
+      &lt;td&gt;18&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;علوم&lt;/td&gt;
+      &lt;td&gt;15&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+
+      <div class="actions">
+        <button id="run" type="button">شغّل الكود</button>
+        <p id="status">عدّل الكود ودوس «شغّل الكود» عشان تشوف الصفحة تحت.</p>
+      </div>
+
+      <div class="output">
+        <div class="label">preview</div>
+        <iframe id="preview" class="preview" title="معاينة الصفحة" sandbox="allow-scripts"></iframe>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">&lt;table&gt;</span>
+      <p>الجدول كله. كل حاجة جواه بتتحسب صفوف وأعمدة.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">&lt;tr&gt;</span>
+      <p>صف واحد، وجواه الخلايا.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">&lt;th&gt; و &lt;td&gt;</span>
+      <p>th خلية عنوان بتطلع عريضة، و td خلية بيانات عادية.</p>
+    </div>
+
+    <p style="margin-top:14px">الجدول للبيانات اللي ليها صفوف وأعمدة فعلًا. لو بتعمل ترتيب صفحة، استخدم div و CSS.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>الجدول بيتكوّن من إيه</h3>
+    <p><code>&lt;table&gt;</code> هو الجدول، <code>&lt;tr&gt;</code> الصف، و<code>&lt;td&gt;</code> الخلية. الصف فيه خلايا، والصفوف تحت بعض بتعمل الجدول.</p>
+    <h3>خلايا العنوان</h3>
+    <p><code>&lt;th&gt;</code> خلية عنوان: بتطلع عريضة وفي النص، ومحركات البحث وقارئ الشاشة بيفهموا إنها عنوان عمود. الصف الأول بيكون كله <code>th</code>.</p>
+    <p>من غير <code>th</code> الجدول بيفضل مقروء بالعين، بس مش مفهوم للقارئ الصوتي ولا لمحرك البحث. الوسم بيدي معنى، مش شكل بس.</p>
+    <h3>تنسيق الجدول بـ CSS</h3>
+    <p><code>border-collapse: collapse</code> بيلزق الإطارات في بعض عشان تبان خط واحد، مش خط مزدوج بين كل خليتين. <code>border: 1px solid #3a3a45</code> بيرسم الخط.</p>
+    <p><code>th, td { padding: 10px; }</code> بيدي مسافة جوه كل خلية. من غيرها الأرقام بتلزق في الخطوط. <code>text-align: right</code> مهم في جدول عربي.</p>
+    <h3>الجدول للبيانات مش للترتيب</h3>
+    <p>الجدول مكانه البيانات اللي ليها صفوف وأعمدة فعلًا: درجات، أسعار، مواعيد. لو بتعمل ترتيب صفحة (كروت جنب بعض) استخدم <code>div</code> و<code>flex</code> زي درس 4.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. صف عنوان وصف بيانات</p>
+      <pre class="ex-code" dir="ltr">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;المادة&lt;/th&gt;
+    &lt;th&gt;الدرجة&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;رياضة&lt;/td&gt;
+    &lt;td&gt;18&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر</p>
+      <pre class="ex-out" dir="rtl">جدول من صفين: صف عنوانه «المادة» و«الدرجة» بخط عريض، وتحته صف البيانات. من غير CSS مفيش أي خطوط، فبيبان كأنه أسطر نص.</pre>
+      <p class="ex-text">الخلايا اللي في نفس الصف بتظهر جنب بعض، والصفوف بتنزل تحت بعض. عدد الخلايا في كل صف لازم يكون نفس العدد، وإلا الأعمدة هتختل.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. الإطارات المزدوجة</p>
+      <pre class="ex-code" dir="ltr">&lt;style&gt;
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #3a3a45; padding: 10px; }
+&lt;/style&gt;
+&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;المادة&lt;/th&gt;&lt;th&gt;الدرجة&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;علوم&lt;/td&gt;&lt;td&gt;15&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر</p>
+      <pre class="ex-out" dir="rtl">خطوط رفيعة واحدة بين الخلايا، ونص بعيد عن الخطوط بـ 10 بكسل.</pre>
+      <p class="ex-text">من غير <code>border-collapse</code> كل خلية ليها إطار لوحدها، فبين كل خليتين خطين. <code>collapse</code> بيدمجهم في خط واحد.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. جدول بأربع خلايا في صفين</p>
+      <pre class="ex-code" dir="ltr">&lt;table&gt;
+  &lt;tr&gt;&lt;td&gt;رياضة&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;علوم&lt;/td&gt;&lt;td&gt;15&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;حاسب&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر</p>
+      <pre class="ex-out" dir="rtl">تلات صفوف، كل صف فيه خليتين: مادة ودرجة، والأعمدة مصطفّة تحت بعض.</pre>
+      <p class="ex-text">زوّد صف جديد بنفس عدد الخلايا، والجدول بيكبر لوحده. عشان كده الجدول مناسب للبيانات اللي بتزيد.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">&lt;table&gt;
+  &lt;tr&gt;&lt;td&gt;رياضة&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;علوم&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></p>
+      <p class="mistake-why">الصف التاني فيه خلية واحدة، فالعمود التاني بيفضل فاضي والأعمدة بتختل. كل صف لازم نفس عدد الخلايا.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">&lt;tr&gt;&lt;td&gt;علوم&lt;/td&gt;&lt;td&gt;15&lt;/td&gt;&lt;/tr&gt;</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;المادة&lt;/th&gt;&lt;th&gt;الدرجة&lt;/th&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></p>
+      <p class="mistake-why">ده صف عنوان بس، مفيش بيانات. الجدول لازم صف عنوان وصفوف بيانات تحته، وإلا مش جدول.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">&lt;tr&gt;&lt;th&gt;المادة&lt;/th&gt;&lt;th&gt;الدرجة&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;رياضة&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;/tr&gt;</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">&lt;div class=&quot;table&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;رياضة 18&lt;/div&gt;
+&lt;/div&gt;</code></p>
+      <p class="mistake-why">لو ده جدول بيانات، لازم <code>table</code> و<code>tr</code> و<code>td</code>. div بيديك شكل بس، من غير معنى للقارئ الصوتي ولا لمحرك البحث.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">&lt;table&gt;
+  &lt;tr&gt;&lt;td&gt;رياضة&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>زوّد صف تالت بمادة ودرجة.</li>
+      <li>غيّر لون خلفية صف العنوان للون تاني.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>زوّد صف تالت بمادة ودرجة.</li>
+      <li>غيّر لون خلفية صف العنوان للون تاني.</li>
+      <li>زوّد عمود تالت اسمه «الملاحظات» بخلايا فاضية أو نص.</li>
+      <li>اعمل جدول تاني لمواعيد مذاكرتك: اليوم والمادة والساعة.</li>
+    </ol>
+
+    <section class="ask-box" id="askBox" data-lesson="45">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="45"></div>
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/exam-web">امتحان مسار الويب</a>
+      <a class="nav-back" href="/web">كل دروس مسار الويب</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="/codemirror/lib/codemirror.js"></script>
+<script src="/codemirror/mode/python/python.js"></script>
+<script src="/codemirror/mode/javascript/javascript.js"></script>
+<script src="/codemirror/mode/css/css.js"></script>
+<script src="/codemirror/mode/xml/xml.js"></script>
+<script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+<script src="/codemirror/addon/edit/closebrackets.js"></script>
+<script src="/codemirror/addon/edit/matchbrackets.js"></script>
+<script src="/cm-setup.js?v=20261214n"></script>
+<script src="account.js?v=20261214n"></script><script src="html-web.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+</body>
+</html>

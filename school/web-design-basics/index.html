@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — أساسيات تصميم موقع الويب</title>
+<meta name="description" content="Satro — أساسيات تصميم موقع الويب: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/web-design-basics">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — أساسيات تصميم موقع الويب">
+<meta property="og:description" content="Satro — أساسيات تصميم موقع الويب: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/web-design-basics">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — أساسيات تصميم موقع الويب">
+<meta name="twitter:description" content="Satro — أساسيات تصميم موقع الويب: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 2 · 01/02</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 2 · الترم الأول · الدرس 1 من 2</div>
+    <h1>أساسيات تصميم موقع الويب</h1>
+    <p class="lead">قبل ما تصمم، افهم إن الصفحة ملف نصي المتصفح بيقراه ويرسمه. كل حاجة تانية تفاصيل على الفكرة دي.</p>
+
+    <h2>إيه اللي بيحصل لما تفتح موقع؟</h2>
+    <ol class="steps">
+      <li>المتصفح بيطلب الصفحة من السيرفر.</li>
+      <li>السيرفر بيرجّع ملف HTML فيه المحتوى والهيكل.</li>
+      <li>المتصفح بيقرا الملف ويبني شجرة العناصر.</li>
+      <li>بيجيب ملف CSS للألوان والخطوط والترتيب، وملف JavaScript لو فيه تفاعل.</li>
+      <li>بيرسم الصفحة على الشاشة.</li>
+    </ol>
+
+    <h2>HTML: الهيكل</h2>
+    <p>HTML لغة ترميز بتحط المحتوى في عناصر: عنوان <span class="chip">&lt;h1&gt;</span>، فقرة <span class="chip">&lt;p&gt;</span>، رابط <span class="chip">&lt;a&gt;</span>، صورة <span class="chip">&lt;img&gt;</span>، قايمة <span class="chip">&lt;ul&gt;</span>، قسم <span class="chip">&lt;section&gt;</span>. كل عنصر ليه معنى، والمعنى ده بيساعد محركات البحث وقارئات الشاشة للمكفوفين.</p>
+
+    <h2>CSS: الشكل</h2>
+    <p>CSS بتتحكم في اللون والخط والحجم والمسافات والترتيب. بنربطها بالعناصر عن طريق محددات: بالاسم <span class="chip">p { }</span>، بالكلاس <span class="chip">.card { }</span>، بالمعرّف <span class="chip">#header { }</span>. الفكرة: الهيكل في HTML، والشكل في CSS، متخلطهمش.</p>
+
+    <h2>قواعد تصميم بتفرق</h2>
+    <ul>
+      <li>تباين كافي بين النص والخلفية عشان يتقرا في الشمس.</li>
+      <li>خط كبير كفاية (16 بكسل أو أكتر) ومسافات مريحة بين السطور.</li>
+      <li>تنقل واضح: قايمة رئيسية في كل صفحة، ولينك رجوع.</li>
+      <li>شكل متجاوب: الصفحة تتظبط على الموبايل قبل الكمبيوتر.</li>
+      <li>صور خفيفة، ومحتوى مقسّم بعناوين، مش كتلة نص واحدة.</li>
+      <li>اتجاه الصفحة: <span class="chip">dir="rtl"</span> للعربي عشان الكتابة تبدأ من اليمين.</li>
+    </ul>
+
+    <h2>أخطاء مبتدئين</h2>
+    <p>استخدام <span class="chip">&lt;div&gt;</span> لكل حاجة بدل العناصر المعنوية، نسيان إغلاق وسم فالصفحة كلها تتكسر، صور بحجم ضخم بتخلي التحميل بطيء، وألوان مش مقروءة. الحل: عناصر معنوية، تحقق من الصفحة، وضغط الصور.</p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه دور HTML وإيه دور CSS؟</summary>
+        <p>HTML بيبني الهيكل والمحتوى، وCSS بتتحكم في الشكل والألوان والترتيب.</p>
+      </details>
+      <details class="qa">
+        <summary>ليه بنستخدم عناصر معنوية زي section وh1 بدل div لكل حاجة؟</summary>
+        <p>عشان المعنى واضح للمتصفح ومحركات البحث وقارئات الشاشة، فالصفحة تبقى مفهومة ومتاحة للجميع.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/web-project-stages">اللي بعده: متطلبات المشروع ومراحله</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

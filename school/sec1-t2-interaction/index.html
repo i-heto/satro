@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — التفاعل مع المستخدم</title>
+<meta name="description" content="Satro — التفاعل مع المستخدم: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/sec1-t2-interaction">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — التفاعل مع المستخدم">
+<meta property="og:description" content="Satro — التفاعل مع المستخدم: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/sec1-t2-interaction">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — التفاعل مع المستخدم">
+<meta name="twitter:description" content="Satro — التفاعل مع المستخدم: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 1 · 08/13</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 1 · الترم الثاني · البرمجة والذكاء الاصطناعي · الدرس 8 من 13</div>
+    <h1>التفاعل مع المستخدم</h1>
+    <p class="lead">الدرس ده بيكمّل JavaScript: إزاي تجمع إدخال المستخدم، تتحقق منه، وتعرض النتيجة، وتظبط الشكل مع تغيّر الحالة.</p>
+
+    <h2>دورة التفاعل</h2>
+    <p>أي تفاعل بيمشي في نفس الترتيب: المستخدم بيعمل حاجة ← الكود بيقرا الحالة ← بيتحقق ← بيحدّث الصفحة ← المستخدم بيشوف النتيجة.</p>
+
+    <h2>قراءة الإدخال</h2>
+    <p>قيمة أي حقل إدخال بتيجي كنص string، حتى لو المستخدم كتب رقم. عشان تحسب بيها لازم تحوّلها: Number(value) أو parseInt.</p>
+    <pre class="code"><code>var input = document.getElementById("num").value;
+var n = Number(input);
+if (isNaN(n)) {
+  document.getElementById("msg").textContent = "اكتب رقم";
+} else {
+  document.getElementById("msg").textContent = "المربع = " + (n * n);
+}</code></pre>
+
+    <h2>تغيير الحالة على الشاشة</h2>
+    <p>لو الحالة اتغيرت، لازم الشاشة تتغير معاها. مثال: زرار بيبدّل بين تشغيل وإيقاف، ولونه بيتغير مع الحالة. الأفضل تحفظ الحالة في متغير، وتستخدمه في التغييرين.</p>
+    <pre class="code"><code>var on = false;
+document.getElementById("toggle").addEventListener("click", function () {
+  on = !on;
+  this.textContent = on ? "إيقاف" : "تشغيل";
+  this.style.background = on ? "#4ade80" : "#222";
+});</code></pre>
+
+    <h2>رسائل الخطأ المفيدة</h2>
+    <p>رسالة الخطأ لازم تقول للمستخدم يعمل إيه: «اكتب رقم من 1 لـ100» أفضل بكتير من «خطأ». وبلاش alert لكل حاجة، الأفضل نص تحت الحقل.</p>
+
+    <h2>تجربة المستخدم</h2>
+    <ul>
+      <li>زر واحد واضح لكل مهمة.</li>
+      <li>رد فوري بعد أي ضغطة.</li>
+      <li>ممنوع تسيب المستخدم محتار: قوله إيه اللي حصل.</li>
+    </ul>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/web-14">درس HTML: الجداول</a> · <a href="/web-8">درس الشروط في JS</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>ليه قيمة الإدخال بتيجي كنص؟</summary>
+        <p>لأن الحقول بتخزن نص دايمًا، وعشان تحسب بيها لازم تحوّلها برقم بـNumber أو parseInt.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه أحسن طريقة تعرض بيها خطأ؟</summary>
+        <p>نص واضح جنب الحقل بيقول للمستخدم يعمل إيه بالظبط، أفضل من رسالة عامة أو alert لكل حاجة.</p>
+      </details>
+      <details class="qa">
+        <summary>إزاي تخلي الزرار يبدّل بين حالتين؟</summary>
+        <p>تحفظ الحالة في متغير، وكل ضغطة تقلب القيمة، وبعدها تحدّث النص واللون على أساسها.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/sec1-t2-presentation">اللي بعده: عرض تقديمي للموقع + اختبارات تفاعلية</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — النظام الثنائي والتحويل للديسمال</title>
+<meta name="description" content="Satro — النظام الثنائي والتحويل للديسمال: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/sec1-t2-binary">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — النظام الثنائي والتحويل للديسمال">
+<meta property="og:description" content="Satro — النظام الثنائي والتحويل للديسمال: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/sec1-t2-binary">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — النظام الثنائي والتحويل للديسمال">
+<meta name="twitter:description" content="Satro — النظام الثنائي والتحويل للديسمال: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · sec 1 · 11/13</div>
+  </header>
+  <main>
+    <div class="step-label">ثانوي 1 · الترم الثاني · الكمبيوتر وتكنولوجيا المعلومات · الدرس 11 من 13</div>
+    <h1>النظام الثنائي والتحويل للديسمال</h1>
+    <p class="lead">الكمبيوتر مابيفهمش الأرقام العادية زي 7 و 25. جواه كل حاجة بتتحوّل لسلسلة من 0 و1، واسمها النظام الثنائي. في الدرس ده هتعرف ليه، وإزاي تحوّل أي رقم من الثنائي للديسمال وبالعكس بإيدك.</p>
+
+    <h2>ليه الكمبيوتر بيستخدم 0 و1؟</h2>
+    <p>الدواير الكهربائية في الكمبيوتر ليها حالتين بس: فيه كهربا (1) أو مفيش (0). مفيش حالة تالتة. عشان كده أسهل حاجة يشتغل بيها هي نظام فيه رقمين بس، واسمه النظام الثنائي Binary.</p>
+    <p>إحنا بنستخدم النظام العشري Decimal لأن عندنا عشرة صوابع: عشر أرقام من 0 لـ9، ولما نخلصهم بنزوّد خانة. نفس الفكرة في الثنائي بس برقمين: 0 و1، ولما نخلصهم بنزوّد خانة.</p>
+
+    <table class="tbl">
+      <tr><th>النظام</th><th>الأرقام المسموحة</th><th>أساسه</th><th>مثال</th></tr>
+      <tr><td>العشري Decimal</td><td>0 لـ9</td><td>10</td><td>245</td></tr>
+      <tr><td>الثنائي Binary</td><td>0 و1</td><td>2</td><td>11110101</td></tr>
+    </table>
+
+    <h2>قيمة الخانة: الفكرة اللي بتفك كل حاجة</h2>
+    <p>في الرقم 245، الخانة اللي على اليمين بتساوي 1، واللي بعدها 10، واللي بعدها 100. يعني كل خانة بتضرب في 10 كل ما نتحرك شمال.</p>
+    <p>في الثنائي نفس الحكاية بس بنضرب في 2: الخانة اللي على اليمين = 1، وبعدها 2، ثم 4، ثم 8، ثم 16، ثم 32، ثم 64، ثم 128.</p>
+    <p>فالرقم الثنائي 1011 معناه: (1×8) + (0×4) + (1×2) + (1×1) = 11 في النظام العشري.</p>
+
+    <h2>تحويل من ثنائي لعشري</h2>
+    <p>الخطوات: اكتب فوق كل خانة وزنها (1، 2، 4، 8…)، اجمع أوزان الخانات اللي فيها 1، وسيب اللي فيها 0.</p>
+    <table class="tbl">
+      <tr><th>الخانة</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+      <tr><th>وزنها</th><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+      <tr><th>بناخد؟</th><td>32</td><td>—</td><td>8</td><td>4</td><td>—</td><td>1</td></tr>
+    </table>
+    <p>المجموع: 32 + 8 + 4 + 1 = 45. يعني 101101 في الثنائي = 45 في العشري.</p>
+
+    <h2>تحويل من عشري لثنائي</h2>
+    <p>الطريقة الأسهل: اقسم الرقم على 2 وقفّل الباقي، وكرّر لحد ما يوصل صفر، وبعدين اقرا البواقي من تحت لفوق.</p>
+    <p>مثال: نحوّل 13.</p>
+    <ul>
+      <li>13 ÷ 2 = 6 والباقي 1</li>
+      <li>6 ÷ 2 = 3 والباقي 0</li>
+      <li>3 ÷ 2 = 1 والباقي 1</li>
+      <li>1 ÷ 2 = 0 والباقي 1</li>
+    </ul>
+    <p>نقرا البواقي من الآخر: 1101. ولو رجعنا نحسب 1101 بالطريقة الأولى: 8 + 4 + 1 = 13. صح.</p>
+
+    <h2>البت والبايت</h2>
+    <p>الخانة الواحدة في الثنائي اسمها بت Bit، وهي أصغر وحدة بيانات. 8 بت ورا بعض اسمهم بايت Byte.</p>
+    <p>كل حرف أو رقم أو علامة في الكمبيوتر بيتخزن في بايت واحد على الأقل. يعني كلمة زي «سطر» محتاجة 8 بتات على الأقل.</p>
+    <p>أكبر رقم تقدر تكتبه في بايت واحد (8 بت كلهم 1) هو 11111111 = 255. لو عايز رقم أكبر، لازم بتات أكتر.</p>
+
+    <h2>جرّب بنفسك</h2>
+    <p>تقدر تتأكد من أي تحويل بكود بايثون، والدالة bin بتحوّل العشري لثنائي:</p>
+    <pre class="code"><code>n = 45
+print(bin(n))        # 0b101101
+print(int('101101', 2))   # 45</code></pre>
+    <p class="note">الدرس العملي المرتبط على Satro: <a href="/lesson-17">درس الأرقام في بايثون</a> · <a href="/lesson-1">المتغيرات والطباعة</a></p>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه الفرق بين النظام الثنائي والعشري؟</summary>
+        <p>العشري أساسه 10 وأرقامه من 0 لـ9، والثنائي أساسه 2 وأرقامه 0 و1 بس. الثنائي هو اللي الكمبيوتر بيفهمه لأن الدواير ليها حالتين: فيه كهربا أو مفيش.</p>
+      </details>
+      <details class="qa">
+        <summary>حوّل 1010 من الثنائي للعشري.</summary>
+        <p>الأوزان: 8، 4، 2، 1. اللي فيها 1 هم 8 و2، يعني 8 + 2 = 10.</p>
+      </details>
+      <details class="qa">
+        <summary>حوّل 6 من العشري للثنائي.</summary>
+        <p>6 ÷ 2 = 3 والباقي 0، ثم 3 ÷ 2 = 1 والباقي 1، ثم 1 ÷ 2 = 0 والباقي 1. نقرا من الآخر: 110.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه الفرق بين البت والبايت؟</summary>
+        <p>البت هو خانة واحدة 0 أو 1، والبايت = 8 بت. أكبر قيمة في البايت هي 11111111 = 255.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/sec1-t2-data">اللي بعده: البيانات: تخزينها وتمثيلها</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

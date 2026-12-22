@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — دور الخلية العصبية في الذكاء الاصطناعي</title>
+<meta name="description" content="Satro — دور الخلية العصبية في الذكاء الاصطناعي: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/school/neuron-role">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — دور الخلية العصبية في الذكاء الاصطناعي">
+<meta property="og:description" content="Satro — دور الخلية العصبية في الذكاء الاصطناعي: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta property="og:url" content="https://satro.cc.cd/school/neuron-role">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — دور الخلية العصبية في الذكاء الاصطناعي">
+<meta name="twitter:description" content="Satro — دور الخلية العصبية في الذكاء الاصطناعي: شرح مبسّط بالعربي من منهج الحاسب المصري.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">school · prep 2 · 05/06</div>
+  </header>
+  <main>
+    <div class="step-label">إعدادي 2 · الترم الأول · الدرس 5 من 6</div>
+    <h1>دور الخلية العصبية في الذكاء الاصطناعي</h1>
+    <p class="lead">الخلية العصبية لبنة صغيرة. قيمتها الحقيقية بتبان لما نحط منها آلاف ونربطهم في شبكة وندرّبهم.</p>
+
+    <h2>من خلية لشبكة</h2>
+    <p>خلية واحدة بتفصل بين حاجتين بخط بسيط. لو حطينا خلايا كتير جنب بعض في طبقة، كل واحدة بتشوف زاوية مختلفة من نفس البيانات. ولو حطينا طبقة ورا طبقة، الطبقة الأولى بتشوف حاجات بسيطة (خط، حرف، نغمة)، واللي بعدها بتركّب منهم حاجات أعقد (شكل، كلمة، لحن).</p>
+
+    <h2>الطبقات بتعمل إيه بالظبط؟</h2>
+    <table class="tbl">
+      <tr><th>الطبقة</th><th>بتشوف إيه في الصور مثلًا</th></tr>
+      <tr><td>طبقة الإدخال</td><td>أرقام البيكسلات الخام</td></tr>
+      <tr><td>طبقات مخفية</td><td>حواف، ثم أشكال، ثم أجزاء زي عين وأنف</td></tr>
+      <tr><td>طبقة الإخراج</td><td>احتمال لكل احتمال: عربية 0.9، أتوبيس 0.1</td></tr>
+    </table>
+
+    <h2>التدريب: مين بيظبط الأوزان؟</h2>
+    <p>الأوزان بتبدأ بأرقام عشوائية، والموديل بيغلط. بعد كل توقع، بنحسب الفرق بين التوقع والإجابة الصح، وبنوزّع التصحيح على الأوزان بالعكس من الآخر للأول. العملية دي اسمها الانتشار العكسي (Backpropagation)، وبتتكرر ملايين المرات لحد ما الغلط يقل.</p>
+
+    <h2>ليه محتاجين بيانات كتير وقوة حسابية؟</h2>
+    <p>كل صورة تدريب معناها ملايين عمليات الضرب والجمع. عشان كده التعلم العميق انفجر لما توفرت ثلاث حاجات مع بعض: بيانات ضخمة من الإنترنت، وكروت شاشة سريعة في الحسابات المتوازية، وخوارزميات أحسن. من غير أي واحدة فيهم، الفكرة نفسها ما كانتش هتشتغل بكفاءة.</p>
+
+    <h2>مخاطر لازم تعرفها</h2>
+    <ul>
+      <li>لو بيانات التدريب فيها تحيّز، الموديل هيظلم فئة من الناس.</li>
+      <li>الموديل بيعرف يتعرف على الحاجة اللي اتدرب عليها، والحاجة الجديدة جدًا بيغلط فيها.</li>
+      <li>مش بنعرف دايمًا ليه قرر كده، وده اسمه مشكلة الصندوق الأسود.</li>
+    </ul>
+    <h2>امتحن نفسك</h2>
+      <details class="qa">
+        <summary>إيه وظيفة الطبقات المخفية؟</summary>
+        <p>إنها بتركّب من الحاجات البسيطة حاجات أعقد، زي تحويل الحواف لأشكال ثم لأجزاء من الوش.</p>
+      </details>
+      <details class="qa">
+        <summary>إيه الانتشار العكسي؟</summary>
+        <p>طريقة لتوزيع التصحيح على أوزان الشبكة من طبقة الإخراج للخلف، عشان الغلط يقل في التكرار اللي بعده.</p>
+      </details>
+    <nav class="lesson-nav">
+      <a class="nav-back" href="/school">كل المنهج</a>
+      <a class="nav-next" href="/school/data-analysis">اللي بعده: تحليل البيانات من ملف Excel</a>
+    </nav>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

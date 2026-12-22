@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — ساحاتي</title>
+<meta name="description" content="ساحات خاصة بين أصحابك في Satro: اعمل ساحة، ابعت كود الدعوة، واتكلموا مع بعض.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/rooms">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — ساحاتي">
+<meta property="og:description" content="ساحات خاصة بين أصحابك في Satro: اعمل ساحة، ابعت كود الدعوة، واتكلموا مع بعض.">
+<meta property="og:url" content="https://satro.cc.cd/rooms">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — ساحاتي">
+<meta name="twitter:description" content="ساحات خاصة بين أصحابك في Satro: اعمل ساحة، ابعت كود الدعوة، واتكلموا مع بعض.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+</head>
+<body class="board-page">
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">rooms · ساحاتي</div>
+  </header>
+  <main class="chat-main">
+    <div class="chat-head">
+      <div class="rooms-head">
+        <h1 class="chat-title">ساحاتي</h1>
+        <button class="chat-send new-room-btn" id="newRoomBtn" type="button">ساحة جديدة</button>
+      </div>
+      <p class="chat-sub">ساحات خاصة بينك وبين أصحابك، كل ساحة ليها كود دعوة.</p>
+    </div>
+
+    <div class="tcard" id="createPanel" hidden>
+      <p class="tcard-label">// new room</p>
+      <h2 class="tcard-title">اعمل ساحة جديدة</h2>
+      <label class="field-label" for="roomName">اسم الساحة</label>
+      <input id="roomName" class="field tfield" type="text" maxlength="40" autocomplete="off" placeholder="مثال: فصل 1 ثانوي — مجموعة الحاسب">
+      <button id="createBtn" class="btn tbtn" type="button">اعمل الساحة</button>
+      <p class="notice-line" id="createError" hidden></p>
+    </div>
+
+    <div class="tcard" id="joinPanel" hidden>
+      <p class="tcard-label">// join room</p>
+      <h2 class="tcard-title">ادخل ساحة بكود الدعوة</h2>
+      <label class="field-label" for="inviteCode">كود الدعوة</label>
+      <input id="inviteCode" class="field tfield code-field" type="text" dir="ltr" maxlength="8" autocomplete="off" placeholder="ABC234">
+      <button id="joinBtn" class="btn tbtn" type="button">ادخل الساحة</button>
+      <p class="notice-line" id="joinError" hidden></p>
+    </div>
+
+    <div id="roomList" class="chat-list"></div>
+    <p class="chat-empty" id="roomsEmpty" hidden>لسه مفيش ساحات. دوس «ساحة جديدة» وابعت الكود لأصحابك.</p>
+    <p class="hint-line"><a href="/board">الساحة العامة</a> · <a href="#" id="joinToggle">عندي كود دعوة</a></p>
+  </main>
+</div>
+<script src="account.js?v=20261214n"></script>
+<script src="rooms.js?v=20261214n"></script>
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>

@@ -1,0 +1,1382 @@
+[
+ {
+  "url": "https://satro.cc.cd/",
+  "status": 200,
+  "path": "index.html",
+  "bytes": 16697,
+  "sha256": "feca44f9978015cce5f3e5223d5107deeffaabe0d03e6aee1226f642bd70e852",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/og.png",
+  "status": 200,
+  "path": "og.png",
+  "bytes": 51924,
+  "sha256": "5d8344162feaf88b397c8f0b066aa1575c24ee6dbd56810167da95046acd418f",
+  "content_type": "image/png",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/styles.css?v=20261214n",
+  "status": 200,
+  "path": "styles.css",
+  "bytes": 45311,
+  "sha256": "b821ea90e3934a81e4e1b5624a1121f76dc555fb685d154afdc71f7c70cde53c",
+  "content_type": "text/css",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/codemirror/lib/codemirror.css",
+  "status": 200,
+  "path": "codemirror/lib/codemirror.css",
+  "bytes": 8720,
+  "sha256": "eb494ea972d2661ef86f7f6ac656dd6786d721e49c9c1b46e1eb967e4b6f9bf3",
+  "content_type": "text/css",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/cm-satro.css?v=20261214n",
+  "status": 200,
+  "path": "cm-satro.css",
+  "bytes": 1994,
+  "sha256": "a74708ddf3ee85d152d39a3075950987df60103855710e0616f51c2c8b85caef",
+  "content_type": "text/css",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-1",
+  "status": 200,
+  "path": "lesson-1/index.html",
+  "bytes": 14575,
+  "sha256": "30a5abda8a5d90fd2d400afd687c769741de8275e918cc298797042fae1b7c4d",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/python",
+  "status": 200,
+  "path": "python/index.html",
+  "bytes": 15784,
+  "sha256": "11c143fa769396d5ae018bab545f78622ced62dba75230ff8839732e031dcbd5",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web",
+  "status": 200,
+  "path": "web/index.html",
+  "bytes": 9433,
+  "sha256": "2a0d98bf21d7b20b958939ba63de943d73f35104c264a1c67023723aecf9adc1",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school",
+  "status": 200,
+  "path": "school/index.html",
+  "bytes": 40349,
+  "sha256": "251880f8731ee84b705593a258431feb5bc8208ac0da7c4ff42e87f93c0e775c",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/exam-1",
+  "status": 200,
+  "path": "exam-1/index.html",
+  "bytes": 7347,
+  "sha256": "3fb2bf6860f9f2761195fa663ccd8d1d62e2ab3346b768a3eab8a8264fb40c3c",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/exam-2",
+  "status": 200,
+  "path": "exam-2/index.html",
+  "bytes": 7378,
+  "sha256": "0fa9ed9a4861745d1a00d04f8b71da27e610a746b6fedc55eb5a267917da749d",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/exam-3",
+  "status": 200,
+  "path": "exam-3/index.html",
+  "bytes": 7334,
+  "sha256": "6f12308a27ca20efacc228537f5c0b7f6e2dafc0c04fcb5dbb32d813809644eb",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/exam-web",
+  "status": 200,
+  "path": "exam-web/index.html",
+  "bytes": 7736,
+  "sha256": "b9518e542ae7cc776cbe1b7a43515ebc0b56f11d20ea8b2453ed0732369009f4",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/account",
+  "status": 200,
+  "path": "account/index.html",
+  "bytes": 15668,
+  "sha256": "6308b0b58da38b9278a31f2de75d3f67aa6a2d1da23b4008b78512354106f269",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/topbar.js?v=20261214n",
+  "status": 200,
+  "path": "topbar.js",
+  "bytes": 1461,
+  "sha256": "049326fc1e4fe942694ddfcea70b72626b1315f345b5fea6b1168bde7c00ccf6",
+  "content_type": "application/javascript",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/board",
+  "status": 200,
+  "path": "board/index.html",
+  "bytes": 4258,
+  "sha256": "f1a95c3e61d5e5ddf3df4c2ed8c68fed1e34cce6366c33a76159123e4b4a4691",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-2",
+  "status": 200,
+  "path": "lesson-2/index.html",
+  "bytes": 13228,
+  "sha256": "c0f8db4f3b89edcb6e2a94d168fd86cf17747c8772b1765a403b83fc44bed902",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/account.js?v=20261214n",
+  "status": 200,
+  "path": "account.js",
+  "bytes": 1270,
+  "sha256": "b077cf60ea4a8da61b1a8008af60292c2e3baab743a0bae6d3e1ca1d5c2132d3",
+  "content_type": "application/javascript",
+  "cache": "MISS",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/codemirror/lib/codemirror.js",
+  "status": 200,
+  "path": "codemirror/lib/codemirror.js",
+  "bytes": 402012,
+  "sha256": "0644e6418c4129c9584b9b772b8b8bdb0b4fbab1efd848a98baf1fe147381f22",
+  "content_type": "application/javascript",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/codemirror/mode/python/python.js",
+  "status": 200,
+  "path": "codemirror/mode/python/python.js",
+  "bytes": 14984,
+  "sha256": "19a59ca387addb04e95002c9adbe2b8c231427ce49369ac537107e3088a6947c",
+  "content_type": "application/javascript",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/codemirror/mode/javascript/javascript.js",
+  "status": 200,
+  "path": "codemirror/mode/javascript/javascript.js",
+  "bytes": 38894,
+  "sha256": "1311c73c66308ba6f78512b4c2e770a6900c80c3629683763329668ee6111163",
+  "content_type": "application/javascript",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/codemirror/mode/css/css.js",
+  "status": 200,
+  "path": "codemirror/mode/css/css.js",
+  "bytes": 40492,
+  "sha256": "60f0689e5c6af7f36c341e8e1341a4f10b4f0a04cebfb7341bcbedba9b572b32",
+  "content_type": "application/javascript",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/codemirror/mode/xml/xml.js",
+  "status": 200,
+  "path": "codemirror/mode/xml/xml.js",
+  "bytes": 13353,
+  "sha256": "dc7e44d410399326f802e2924573cbf6f942a79f647fd0b97f0b607973bc9a09",
+  "content_type": "application/javascript",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/codemirror/mode/htmlmixed/htmlmixed.js",
+  "status": 200,
+  "path": "codemirror/mode/htmlmixed/htmlmixed.js",
+  "bytes": 5688,
+  "sha256": "fe5912e1d10f8fecb98bd31e2f957c0bbc9abf6b505d11b6dbcd27542d0fdcad",
+  "content_type": "application/javascript",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/codemirror/addon/edit/closebrackets.js",
+  "status": 200,
+  "path": "codemirror/addon/edit/closebrackets.js",
+  "bytes": 7123,
+  "sha256": "143c3014c29254f3531cc30be6d90205084bcfc36cffa6f9b2a46fd42a40be20",
+  "content_type": "application/javascript",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/codemirror/addon/edit/matchbrackets.js",
+  "status": 200,
+  "path": "codemirror/addon/edit/matchbrackets.js",
+  "bytes": 6818,
+  "sha256": "9d0e5ee4c199fcbe487a901860c2cf7d007263852677dd5858098fcaa8580f1e",
+  "content_type": "application/javascript",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/cm-setup.js?v=20261214n",
+  "status": 200,
+  "path": "cm-setup.js",
+  "bytes": 1809,
+  "sha256": "ed2e156ece2985badd3347773fb884cf8cd5939a50cafa0ff7166a903bffaacf",
+  "content_type": "application/javascript",
+  "cache": "REVALIDATED",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/app.js?v=20261214n",
+  "status": 200,
+  "path": "app.js",
+  "bytes": 13005,
+  "sha256": "aabe45cc86657019ec9ae09453cbf821df9851678c89172a670a3d7f161f174e",
+  "content_type": "application/javascript",
+  "cache": "MISS",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/done.js?v=20261214n",
+  "status": 200,
+  "path": "done.js",
+  "bytes": 1457,
+  "sha256": "62a9746d3fe3fe60e79890b33cca7cc6af7bebc73578df2dbf5a70a0de22b624",
+  "content_type": "application/javascript",
+  "cache": "MISS",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/ask.js?v=20261214n",
+  "status": 200,
+  "path": "ask.js",
+  "bytes": 2631,
+  "sha256": "f74551142241b8ee86e09720835a0db0dd98af3b065856abb792820ed920c83a",
+  "content_type": "application/javascript",
+  "cache": "MISS",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-3",
+  "status": 200,
+  "path": "lesson-3/index.html",
+  "bytes": 13860,
+  "sha256": "2fe454b8c990b9833f9491a1c51e0eeead2fcc15a0e7b7382a67665d769f47df",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-4",
+  "status": 200,
+  "path": "lesson-4/index.html",
+  "bytes": 13556,
+  "sha256": "630f5f06f2a7b3385aa0aec93925f835c82e772eadb94c7cb5b10a0b192cf341",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-5",
+  "status": 200,
+  "path": "lesson-5/index.html",
+  "bytes": 12817,
+  "sha256": "4ec4ef194c1eb99674e0fe6ff47c46cc63a32ec97e1058b8701b027af65e6bca",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-6",
+  "status": 200,
+  "path": "lesson-6/index.html",
+  "bytes": 12722,
+  "sha256": "37d87d9b0f7779bad24de0e403636d488ef442c7403dca5c9a4107b8cc0dcea7",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-7",
+  "status": 200,
+  "path": "lesson-7/index.html",
+  "bytes": 13273,
+  "sha256": "ce2dd18504ff67896f9e742b450e7c79a616060eef97a1889d030ec1ab70aff4",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-8",
+  "status": 200,
+  "path": "lesson-8/index.html",
+  "bytes": 13307,
+  "sha256": "59a18e7dcb6ac44bec9eb67b57b4d716abe76db75bb81f9eab840830ff12146b",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-9",
+  "status": 200,
+  "path": "lesson-9/index.html",
+  "bytes": 13593,
+  "sha256": "d906c5548ef882b9845456f2c13d6c65608c88ac082c4dea46a930c7d0356c62",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-10",
+  "status": 200,
+  "path": "lesson-10/index.html",
+  "bytes": 13089,
+  "sha256": "292332f9676db72045a25b19a97f05cf056dbb1596fa3ddd7c440e0617378f6c",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-11",
+  "status": 200,
+  "path": "lesson-11/index.html",
+  "bytes": 12944,
+  "sha256": "4a21df0351fbc235ea187defdfdcfc2640d0614d11eb9aaf3310f4cbbdd0fce4",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-12",
+  "status": 200,
+  "path": "lesson-12/index.html",
+  "bytes": 13522,
+  "sha256": "d504d49ffd4e6b692678cd85d4beeb8aff30e6bab430f5e5faaeb625d60d64ce",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-13",
+  "status": 200,
+  "path": "lesson-13/index.html",
+  "bytes": 13089,
+  "sha256": "279b90831a29b0fc145e6063f3242a92a0cbcd70f88eb3b1fe58bc531333e9b0",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-14",
+  "status": 200,
+  "path": "lesson-14/index.html",
+  "bytes": 12914,
+  "sha256": "26b60d8bd0d562255625418dc6a9a3a7b1e51b2041528d42525dddc60c3b85c4",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-15",
+  "status": 200,
+  "path": "lesson-15/index.html",
+  "bytes": 12871,
+  "sha256": "2a44f54fbf270f33e9cf06aa3f5700ff0e22856408812f6a7cb8c69dc41729dd",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-16",
+  "status": 200,
+  "path": "lesson-16/index.html",
+  "bytes": 13819,
+  "sha256": "71acc4ca7899b2dd0d2e211354befa98c7d1d19c7bc8b02755c1729929008e68",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-17",
+  "status": 200,
+  "path": "lesson-17/index.html",
+  "bytes": 12832,
+  "sha256": "838ba79ba15b65f689ca03d3c268e8b04686b168d1d94b00bf3545d522ae6ddf",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-18",
+  "status": 200,
+  "path": "lesson-18/index.html",
+  "bytes": 13793,
+  "sha256": "c496cf6ec32db6605392caec376de76383e4faa1fde85c573f8868cccf2292b9",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-19",
+  "status": 200,
+  "path": "lesson-19/index.html",
+  "bytes": 13942,
+  "sha256": "bdffe3b5fb4696a44bc6e4a0f16580d3546f71aa90e1165219653d1b071f6e17",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-20",
+  "status": 200,
+  "path": "lesson-20/index.html",
+  "bytes": 13215,
+  "sha256": "67cda111dff028561a2d4823fd50f5fb35544f41d5b618d7408b50ce4335c7c8",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-21",
+  "status": 200,
+  "path": "lesson-21/index.html",
+  "bytes": 12479,
+  "sha256": "f9931be2bd04ad0605c954416fb237ec47964f0cd7ee4f2a348d080ceb53b008",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-22",
+  "status": 200,
+  "path": "lesson-22/index.html",
+  "bytes": 13667,
+  "sha256": "b3b12708ebdc1c56459ca2a6794172fa016dbd955db65e7548277ccfeb04f970",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-23",
+  "status": 200,
+  "path": "lesson-23/index.html",
+  "bytes": 13733,
+  "sha256": "52270b9e00bfb4c97622b2d427bb0faa5cdcc5d066af91c27cbe790e2dd5b117",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-24",
+  "status": 200,
+  "path": "lesson-24/index.html",
+  "bytes": 12612,
+  "sha256": "d4eb45ce0b56f554259f6bb3586fbf718df33df9dadccf0c865d133402cf7d74",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-25",
+  "status": 200,
+  "path": "lesson-25/index.html",
+  "bytes": 12349,
+  "sha256": "ee5685e095bf332be93b4659a476ffcff27bcae67226f6550bda4cf2a6e36e73",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-26",
+  "status": 200,
+  "path": "lesson-26/index.html",
+  "bytes": 12041,
+  "sha256": "f5a7ae0b5d333946db659990e0ae1ece065f21ccd799348bca8be9bae804848f",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-27",
+  "status": 200,
+  "path": "lesson-27/index.html",
+  "bytes": 12490,
+  "sha256": "c7554de3d2ab12431259f0b15768050dbf834a784ef14e970653c4d8db178bb1",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-28",
+  "status": 200,
+  "path": "lesson-28/index.html",
+  "bytes": 12022,
+  "sha256": "838e27c043118e9447be5f14adcf1c55a887d19dead6d575f36e5961a07f1d61",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-29",
+  "status": 200,
+  "path": "lesson-29/index.html",
+  "bytes": 11326,
+  "sha256": "84d4d42709a99797a5a465d90c8d24beab0e3b061138ce31ca9365d0c06ade63",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-30",
+  "status": 200,
+  "path": "lesson-30/index.html",
+  "bytes": 11704,
+  "sha256": "38387a776c2aaa8972f243a061b0e33ed8f11465e7f72508bf014a427ca505f6",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/lesson-31",
+  "status": 200,
+  "path": "lesson-31/index.html",
+  "bytes": 12814,
+  "sha256": "524ae63af13bcd713542548472ad0d02106fcf3de47a8d47cdd136b7443f67f3",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-1",
+  "status": 200,
+  "path": "web-1/index.html",
+  "bytes": 12996,
+  "sha256": "9a72f854c6fea930e086af636d8dc169e2d0c01ea728e66458de0b955ba6d234",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-2",
+  "status": 200,
+  "path": "web-2/index.html",
+  "bytes": 13624,
+  "sha256": "d769debe8eb41ba6e98e9a417e92edadccd70dcf46b5e87b693adcb8a8edf1c2",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-3",
+  "status": 200,
+  "path": "web-3/index.html",
+  "bytes": 13674,
+  "sha256": "9677846abac291e9fd70d1a784cf2332d1dda18aa41df8946f9c97822a1cd9cb",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-4",
+  "status": 200,
+  "path": "web-4/index.html",
+  "bytes": 14167,
+  "sha256": "5a96d6cd38af48492aa799b6dad58ed05c4872526caae1abf754145a061d3c4d",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-5",
+  "status": 200,
+  "path": "web-5/index.html",
+  "bytes": 14289,
+  "sha256": "f3a188e11914e5670a47f72581e29eebda8683045c9ab13488abf5b4a643d134",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-14",
+  "status": 200,
+  "path": "web-14/index.html",
+  "bytes": 14166,
+  "sha256": "01f11e22463790b4335c63ea0c30357909dba363a28bb172851d2d72f61e190c",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-6",
+  "status": 200,
+  "path": "web-6/index.html",
+  "bytes": 12083,
+  "sha256": "38af6ad3dd4a42ac53dd0a3fba50c84d1dcbec3cf3e95c91ee4f2fd549207ce3",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-7",
+  "status": 200,
+  "path": "web-7/index.html",
+  "bytes": 12526,
+  "sha256": "8261fb7b91d1ca6f0bdffea28eebc9bc59f49dd80711443009602f358f8c529b",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-8",
+  "status": 200,
+  "path": "web-8/index.html",
+  "bytes": 12945,
+  "sha256": "f4acb2be011d2e109a3002200423cd458f1a52eb86731732778a744c15a44776",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-9",
+  "status": 200,
+  "path": "web-9/index.html",
+  "bytes": 12443,
+  "sha256": "e314c4368147199040cf7bf0e1269c4ff44bf6ddb5539fa257852fdcd9dd2a92",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-10",
+  "status": 200,
+  "path": "web-10/index.html",
+  "bytes": 12565,
+  "sha256": "dbe172018296a1cf319f481b6f899acc4b56c092707f1bc6aec54bf8d52b08c8",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-11",
+  "status": 200,
+  "path": "web-11/index.html",
+  "bytes": 12777,
+  "sha256": "ec5e879666bd8e7183a41d396121717f40d99de9ffc09d18ab28687f44b94d64",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-12",
+  "status": 200,
+  "path": "web-12/index.html",
+  "bytes": 15276,
+  "sha256": "0fe7b599f74dab2217802936a39d145b979ed497d2854ab83dfc03ded6599364",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/web-13",
+  "status": 200,
+  "path": "web-13/index.html",
+  "bytes": 12732,
+  "sha256": "fa6da3ea21a01ab73dd86b559944214258c7fbbc164b374a25c47d4bfe7473e4",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/",
+  "status": 200,
+  "path": "school/index.html",
+  "bytes": 40349,
+  "sha256": "251880f8731ee84b705593a258431feb5bc8208ac0da7c4ff42e87f93c0e775c",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": "school/index.html"
+ },
+ {
+  "url": "https://satro.cc.cd/school/green-tech",
+  "status": 200,
+  "path": "school/green-tech/index.html",
+  "bytes": 7007,
+  "sha256": "66c0ab949a7fd9cb13e3e1e83e77453a5e3695b48ec48777eca705172c365cdb",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/digital-transformation",
+  "status": 200,
+  "path": "school/digital-transformation/index.html",
+  "bytes": 6409,
+  "sha256": "bbc429345323d1b07897a71d8b179801513ac50de78fb59e1aa344ec0222cff5",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/operating-systems",
+  "status": 200,
+  "path": "school/operating-systems/index.html",
+  "bytes": 6395,
+  "sha256": "1e7d0844e1ceac61f657fd830911fa5f615e2e26f3a3fe329648ac4e0dd1514d",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/install-remove",
+  "status": 200,
+  "path": "school/install-remove/index.html",
+  "bytes": 6400,
+  "sha256": "39074e30f22a07aaa0593a860a59d3fbfa9fe823ac103115b711cb34c77a5c04",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/email",
+  "status": 200,
+  "path": "school/email/index.html",
+  "bytes": 6381,
+  "sha256": "5a076b67649c5cd07e633565f550743fc9c7d45c90a1f9a70c713c7f80ea8f2a",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/cloud-computing",
+  "status": 200,
+  "path": "school/cloud-computing/index.html",
+  "bytes": 5980,
+  "sha256": "c176ec48e038625ced7662b2763a5f2bc8e004b30ed22e708b3333d817b9962f",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/google-meet-project",
+  "status": 200,
+  "path": "school/google-meet-project/index.html",
+  "bytes": 6370,
+  "sha256": "4f8a5cd08e79bcc3dfab1e510c0a65a0791e74e35ed38580dc5477bed58ea305",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/ai-applications",
+  "status": 200,
+  "path": "school/ai-applications/index.html",
+  "bytes": 6540,
+  "sha256": "de6126b3f6f3a6e20b5113617f479d1ecde8930e853c494f04ccac6697cc1726",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sensors",
+  "status": 200,
+  "path": "school/sensors/index.html",
+  "bytes": 5975,
+  "sha256": "aea2d14c4bc1e3e1c654a3f2bf36d46a935140c0dd34e84641fb8c43bf605c6c",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/robots",
+  "status": 200,
+  "path": "school/robots/index.html",
+  "bytes": 6002,
+  "sha256": "53648cb3e9ed0d740a08e055389c2c660f232171747e93dd4c6638cb6ac32dc8",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/scratch",
+  "status": 200,
+  "path": "school/scratch/index.html",
+  "bytes": 6257,
+  "sha256": "9f19e57c48b041bac2703f4cb968ab83b1f1b3f852475fdc4a9273dd59f0ac20",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/scratch-sprites",
+  "status": 200,
+  "path": "school/scratch-sprites/index.html",
+  "bytes": 5774,
+  "sha256": "b804546998f3e6d262d0089abc127784518c3b0941138e25aafb2acab74724fa",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/ai-history",
+  "status": 200,
+  "path": "school/ai-history/index.html",
+  "bytes": 6745,
+  "sha256": "89f66ad725b36ba1bf70132dd83a8b15c530ac0d997bc0d78cef1fdb687d1710",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/how-machines-think",
+  "status": 200,
+  "path": "school/how-machines-think/index.html",
+  "bytes": 6015,
+  "sha256": "5a775ed826708be7d7d35de47bebc13d4fc39bf0a36e9ca3bbbf8b6be17a2be0",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/ai-around-us",
+  "status": 200,
+  "path": "school/ai-around-us/index.html",
+  "bytes": 6070,
+  "sha256": "3b4611932383fc6190b18d87c3b5228049e9d07ef776bbefec4a7ec4cb191d8f",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/artificial-neuron",
+  "status": 200,
+  "path": "school/artificial-neuron/index.html",
+  "bytes": 6213,
+  "sha256": "60fc6c03662d7c1237be648b7946d5982453cd847f7b38d677dbb4ea0241f226",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/neuron-role",
+  "status": 200,
+  "path": "school/neuron-role/index.html",
+  "bytes": 6541,
+  "sha256": "104a6f1fa96a21881ebdefa08cca9e28b414b96bb021bf21d0eaa83d5a601739",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/data-analysis",
+  "status": 200,
+  "path": "school/data-analysis/index.html",
+  "bytes": 6077,
+  "sha256": "3f85790b376f7db0d427c5b65884d73d77017edec352a047e6d1d231ad25f729",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/computational-thinking",
+  "status": 200,
+  "path": "school/computational-thinking/index.html",
+  "bytes": 6670,
+  "sha256": "ed1c25e9a7a822baf7753811806dc8bcb741b9e11cc4ac1597a38cbc3daa08b8",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/ai-algorithms",
+  "status": 200,
+  "path": "school/ai-algorithms/index.html",
+  "bytes": 6277,
+  "sha256": "6d7e4dab3d3ec2bb75afa0c715e5a8e8fb55ed2e749ec9de1ba27b137e97f873",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/predict-model",
+  "status": 200,
+  "path": "school/predict-model/index.html",
+  "bytes": 6324,
+  "sha256": "2f4c5a9fadf3a69f7944dfb90bd02495735c1e415169cc6547bd8b71b2b76cf7",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/ai-ip-rights",
+  "status": 200,
+  "path": "school/ai-ip-rights/index.html",
+  "bytes": 6477,
+  "sha256": "4b156a3aefe5633f31043479ec74a226e1fa2c7b25ac5f0e3414f1ac154dac7e",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/cyber-awareness",
+  "status": 200,
+  "path": "school/cyber-awareness/index.html",
+  "bytes": 6144,
+  "sha256": "0a0b3eb255c4ca31e6b628e2502a37acfb661c8037082e14dcde4c5458ec6c80",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/deepfake",
+  "status": 200,
+  "path": "school/deepfake/index.html",
+  "bytes": 6145,
+  "sha256": "49c39e07899f3e1ebca97e09c49ed1e0abd2f8a3e4488427770542fc787c508d",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/info-and-data",
+  "status": 200,
+  "path": "school/info-and-data/index.html",
+  "bytes": 6056,
+  "sha256": "81178f3b539ac09f3c7cc94f18e17a44426ffeb4f29947f20d69204a6385730a",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/personal-data-security",
+  "status": 200,
+  "path": "school/personal-data-security/index.html",
+  "bytes": 6553,
+  "sha256": "60ebf4388ceb3fd9dd3b663e2f8188e59efa59c8dd5f30a6bc6a64f9f25776e4",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/it-evolution",
+  "status": 200,
+  "path": "school/it-evolution/index.html",
+  "bytes": 6512,
+  "sha256": "13646150f1c6fbb8433e0ef6dc2fa25e2f7e6a61e02f4c904832342992419656",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/communications",
+  "status": 200,
+  "path": "school/communications/index.html",
+  "bytes": 6177,
+  "sha256": "2b84c75d2a20726a4e8bd60aed13d51305e3e1644e9b1fb4ba3519b079e5d2f1",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/computer-architecture",
+  "status": 200,
+  "path": "school/computer-architecture/index.html",
+  "bytes": 6137,
+  "sha256": "bed35973850de0d69b52b6ac45810d203c8c09c703521979925ff737a01b91f4",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/networks",
+  "status": 200,
+  "path": "school/networks/index.html",
+  "bytes": 6037,
+  "sha256": "54397b8ce52aa58b9573b63085dea487d98c238c783015fc6a5028292c83d3cb",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/databases-data-types",
+  "status": 200,
+  "path": "school/databases-data-types/index.html",
+  "bytes": 6494,
+  "sha256": "2cd2dbd28e1a8a6a16d9985989825adeb2b6cc92a80b6bab992978d3750ee99f",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/generative-ai",
+  "status": 200,
+  "path": "school/generative-ai/index.html",
+  "bytes": 6308,
+  "sha256": "903581e3e55166f67993b33082d108cf895db59713866e8a2feec9ee2ee4d4c7",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec1-t2-network",
+  "status": 200,
+  "path": "school/sec1-t2-network/index.html",
+  "bytes": 7828,
+  "sha256": "e6779773e4a84319dd0cc3a784ad574fe6bff38a44dd542d09e1d677474a750a",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec1-t2-protocols",
+  "status": 200,
+  "path": "school/sec1-t2-protocols/index.html",
+  "bytes": 7368,
+  "sha256": "038505c3ac9b68cbbd335c608382e4a5169504246ff379cbb1e801417f27aff0",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec1-t2-tables",
+  "status": 200,
+  "path": "school/sec1-t2-tables/index.html",
+  "bytes": 7026,
+  "sha256": "70f38be1f547248fce89e02255c68a4955cd66c73ccc9d83cec24602e56301d7",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec1-t2-algorithms",
+  "status": 200,
+  "path": "school/sec1-t2-algorithms/index.html",
+  "bytes": 6567,
+  "sha256": "4ff0d86339eddedb6c03aedb3f086261cb6536cb579794525ca90872ff658f62",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec1-t2-programming",
+  "status": 200,
+  "path": "school/sec1-t2-programming/index.html",
+  "bytes": 6861,
+  "sha256": "bbcd2f7e768454947f756586be98da3cfb5b01a14eeeff510445f1af744b6249",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec1-t2-html-css",
+  "status": 200,
+  "path": "school/sec1-t2-html-css/index.html",
+  "bytes": 5945,
+  "sha256": "73bcd803f86d2a1817763407880f28cee8846ca6993a9fb634433766cea725bf",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec1-t2-js",
+  "status": 200,
+  "path": "school/sec1-t2-js/index.html",
+  "bytes": 6362,
+  "sha256": "bf10b0e213dbf82efdaa5d6de9c488741fcb687f17be4f4dcceb20977f14b3d7",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec1-t2-interaction",
+  "status": 200,
+  "path": "school/sec1-t2-interaction/index.html",
+  "bytes": 6265,
+  "sha256": "4d6c5225dc276c32e88e1520a7662d7d7666ef36cbc4bdd2a3e197580914dec1",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec1-t2-presentation",
+  "status": 200,
+  "path": "school/sec1-t2-presentation/index.html",
+  "bytes": 6696,
+  "sha256": "6ec25f82fb98d8cd62ab65e53b3069855e5b7bf9c444dbed2d760abdd4df19eb",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec1-t2-testing",
+  "status": 200,
+  "path": "school/sec1-t2-testing/index.html",
+  "bytes": 6942,
+  "sha256": "1c7daa75b48f491c039b4e75d8cd923e0c8ce62e3cbc9dd3456a160cc113ce01",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec1-t2-binary",
+  "status": 200,
+  "path": "school/sec1-t2-binary/index.html",
+  "bytes": 8696,
+  "sha256": "a9ac82220c9a00695394bdc841df00ed2a70e42bfee81c754d3bec75a4b3dabe",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec1-t2-data",
+  "status": 200,
+  "path": "school/sec1-t2-data/index.html",
+  "bytes": 8581,
+  "sha256": "62dee4ba592bc42470b2299102bc348217cbeffb47c4ea9e02733a35fac25e20",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec1-t2-media",
+  "status": 200,
+  "path": "school/sec1-t2-media/index.html",
+  "bytes": 7854,
+  "sha256": "1ab99a3f66a27a722f9b3b78bbe4f756702b45958882a7254b09714af57df88c",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/web-design-basics",
+  "status": 200,
+  "path": "school/web-design-basics/index.html",
+  "bytes": 6498,
+  "sha256": "42d5a08375c6647962e7c0f92999687679425c166d7e3fdf80c13dcd17a71ba6",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/web-project-stages",
+  "status": 200,
+  "path": "school/web-project-stages/index.html",
+  "bytes": 6504,
+  "sha256": "075cda23314a0fca5d042e957b6136956d286fe6bad2defbdcf68b5c525431b8",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec2-t2-binary",
+  "status": 200,
+  "path": "school/sec2-t2-binary/index.html",
+  "bytes": 7182,
+  "sha256": "b2f2b5e9030c56977517c573af72aa1829ea0295bab3b4e187629fc58ded03e5",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec2-t2-data",
+  "status": 200,
+  "path": "school/sec2-t2-data/index.html",
+  "bytes": 7056,
+  "sha256": "f6c02c9a9c30fe27cb9935208d6b9d848c36c688239d121831393c9ef4f5e122",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec2-t2-media",
+  "status": 200,
+  "path": "school/sec2-t2-media/index.html",
+  "bytes": 7147,
+  "sha256": "4c89d2e8019687a618d4672ddce82f3420f4dd9e2c61d0063ac5683a642aeef6",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/number-systems",
+  "status": 200,
+  "path": "school/number-systems/index.html",
+  "bytes": 5994,
+  "sha256": "d28cde2e7a0e37309221a8d674f63c098c8ba6edf8a8413ea015821f76b76ec0",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/logic-gates",
+  "status": 200,
+  "path": "school/logic-gates/index.html",
+  "bytes": 6212,
+  "sha256": "0edcf0c9fac3ff13352ff36d1b692cea61eaaea76e6792c450b624370d3ca89a",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec3-t2-binary",
+  "status": 200,
+  "path": "school/sec3-t2-binary/index.html",
+  "bytes": 6529,
+  "sha256": "1726eddcd314106e0124c5f26c1b7112520ca6628fc53b47ca180b120420939c",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec3-t2-data",
+  "status": 200,
+  "path": "school/sec3-t2-data/index.html",
+  "bytes": 7212,
+  "sha256": "8f318dbab7bbbc62187bd1b38d28fc5472555ddcd70cbaabecbd25d9a3b4fb00",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/school/sec3-t2-media",
+  "status": 200,
+  "path": "school/sec3-t2-media/index.html",
+  "bytes": 6971,
+  "sha256": "31533de5155dca05a08ca160f296489d2ef640f39bacba4c8a3b3c2d900f29cf",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/styles.css",
+  "status": 200,
+  "path": "styles.css",
+  "bytes": 45311,
+  "sha256": "b821ea90e3934a81e4e1b5624a1121f76dc555fb685d154afdc71f7c70cde53c",
+  "content_type": "text/css",
+  "cache": "MISS",
+  "duplicate_of": "styles.css"
+ },
+ {
+  "url": "https://satro.cc.cd/rooms",
+  "status": 200,
+  "path": "rooms/index.html",
+  "bytes": 4174,
+  "sha256": "9f5b34de10df8a5d9c7b6e49a0da32d9832b952c53a2061977e5a73ed67cd9e3",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/teacher",
+  "status": 200,
+  "path": "teacher/index.html",
+  "bytes": 9370,
+  "sha256": "ef51dbdf9729859da77d38f4f4ce6761f158cfbba026f2c18cbc586c6a46ee61",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/board.js?v=20261214n",
+  "status": 200,
+  "path": "board.js",
+  "bytes": 17949,
+  "sha256": "142fcbee173450537a5de1b7aa8be8f09dd0e13043b5350f52131d8ca7ce7a17",
+  "content_type": "application/javascript",
+  "cache": "MISS",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/html-web.js?v=20261214n",
+  "status": 200,
+  "path": "html-web.js",
+  "bytes": 1842,
+  "sha256": "d0383b7b59dddc0432a474e9da8068744993c44e2f8fafab220949bc07345ed9",
+  "content_type": "application/javascript",
+  "cache": "MISS",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/...",
+  "status": 200,
+  "path": "...",
+  "bytes": 16697,
+  "sha256": "feca44f9978015cce5f3e5223d5107deeffaabe0d03e6aee1226f642bd70e852",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/app-js.js?v=20261214n",
+  "status": 200,
+  "path": "app-js.js",
+  "bytes": 5316,
+  "sha256": "ba7e57ca1ef293a5bc2e1793680f334d9bb366532fe9e64d147ff29441b6db61",
+  "content_type": "application/javascript",
+  "cache": "MISS",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/about",
+  "status": 200,
+  "path": "about/index.html",
+  "bytes": 3614,
+  "sha256": "d442c19bc12ca0158caf200f13adc2b21c5b35ffbb11e99bd51a2e4e702ad408",
+  "content_type": "text/html",
+  "cache": "DYNAMIC",
+  "duplicate_of": null
+ },
+ {
+  "url": "https://satro.cc.cd/rooms.js?v=20261214n",
+  "status": 200,
+  "path": "rooms.js",
+  "bytes": 5817,
+  "sha256": "4838e767d82f613de606af26fd440cd4c9df0b5670730f3409fff114c574dde0",
+  "content_type": "application/javascript",
+  "cache": "MISS",
+  "duplicate_of": null
+ }
+]

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — CSS: ترتيب العناصر</title>
+<meta name="description" content="Satro — CSS: ترتيب العناصر: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/web-4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — CSS: ترتيب العناصر">
+<meta property="og:description" content="Satro — CSS: ترتيب العناصر: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta property="og:url" content="https://satro.cc.cd/web-4">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — CSS: ترتيب العناصر">
+<meta name="twitter:description" content="Satro — CSS: ترتيب العناصر: درس ويب بالعربي، فيه أمثلة محلولة وأخطاء شائعة وتمارين، وكود بيشتغل جوه الصفحة.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+<link rel="stylesheet" href="/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/cm-satro.css?v=20261214n">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">web · lesson 04</div>
+  </header>
+
+  <main>
+    <div class="step-label">مسار الويب · 04 / 14</div>
+    <h1>رتّب العناصر في كروت</h1>
+    <p class="lead">الترتيب هو اللي بيفرّق بين صفحة مبعوترة وصفحة مظبوطة.</p>
+
+    <section class="editor-card" aria-label="محرر الكود">
+      <div class="bar">
+        <span class="label">code</span>
+        <button class="reset" id="reset" type="button">رجّع الكود الأصلي</button>
+      </div>
+
+      <textarea id="code" dir="ltr" wrap="soft" data-cm-mode="htmlmixed"
+        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+        aria-label="اكتب الكود هنا">&lt;!doctype html&gt;
+&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;كروت مرتبة&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      background: #101014;
+      color: #f2f2f2;
+      font-family: sans-serif;
+      padding: 16px;
+    }
+    .cards {
+      display: flex;
+      gap: 10px;
+    }
+    .card {
+      flex: 1;
+      background: #1b1b22;
+      border: 1px solid #3a3a45;
+      padding: 14px;
+      border-radius: 10px;
+    }
+    .card h2 {
+      font-size: 17px;
+      margin: 0 0 8px;
+      color: #7dd3fc;
+    }
+    .card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;ثلاث مواد&lt;/h1&gt;
+  &lt;div class=&quot;cards&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h2&gt;رياضة&lt;/h2&gt;
+      &lt;p&gt;تمرين كل يوم عشر دقايق.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h2&gt;علوم&lt;/h2&gt;
+      &lt;p&gt;ملخص صغير بعد كل درس.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h2&gt;حاسب&lt;/h2&gt;
+      &lt;p&gt;درس كود واحد في اليوم.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+
+      <div class="actions">
+        <button id="run" type="button">شغّل الكود</button>
+        <p id="status">عدّل الكود ودوس «شغّل الكود» عشان تشوف الصفحة تحت.</p>
+      </div>
+
+      <div class="output">
+        <div class="label">preview</div>
+        <iframe id="preview" class="preview" title="معاينة الصفحة" sandbox="allow-scripts"></iframe>
+      </div>
+    </section>
+
+    <h2>إيه اللي حصل؟</h2>
+    <div class="row">
+      <span class="code-line">.cards { display: flex; }</span>
+      <p>بيحط العناصر اللي جواه جنب بعض في صف واحد.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">gap: 10px</span>
+      <p>المسافة بين الكروت، من غير هوامش زيادة في كل كارت.</p>
+    </div>
+
+    <div class="row">
+      <span class="code-line">padding و margin</span>
+      <p>padding مسافة جوه العنصر، و margin مسافة بره.</p>
+    </div>
+
+    <p style="margin-top:14px">flex هو أسهل طريقة تعمل صف كروت، وشغال على الموبايل والكمبيوتر.</p>
+
+    <h2>الشرح بالتفصيل</h2>
+    <h3>العلبة: حشوة وإطار ومسافة</h3>
+    <p>كل عنصر في الصفحة زي علبة. <code>padding</code> المسافة جوه العلبة بين النص والإطار، <code>border</code> الإطار نفسه، و<code>margin</code> المسافة برّه العلبة بينها وبين اللي جنبها.</p>
+    <p>لما تحط <code>padding: 14px</code>، النص بيبعد عن الإطار 14 بكسل من كل ناحية. لما تحط <code>margin: 16px</code>، العلبة كلها بتبعد عن اللي حواليها.</p>
+    <h3>عرض محدود للقراية</h3>
+    <p><code>max-width: 520px</code> بيخلي الصفحة متتمدش على شاشة الكمبيوتر. السطر الطويل جدًا بيتعب العين، والسطر القصير جدًا بيكسر الإيقاع.</p>
+    <p><code>max-width</code> مش <code>width</code>: معناها «متمديش أكتر من كده»، ولو الشاشة أصغر بيمشي معاها. عشان كده شغال على الموبايل من غير أي كود زيادة.</p>
+    <h3>flex: صف جنب بعض</h3>
+    <p><code>display: flex</code> بيحوّل الأبناء لصف واحد جنب بعض بدل ما ينزلوا تحت بعض. <code>gap</code> بيحط مسافة بينهم.</p>
+    <p><code>flex: 1</code> على كل كارت معناها: خدوا نفس المساحة. الثلاث كروت بيتقسّموا العرض بالتساوي، ولو زوّدت كارت رابع بيتقسم من جديد لوحده.</p>
+    <h3>الحدود المدوّرة</h3>
+    <p><code>border-radius</code> بيدوّر الزوايا. <code>border: 1px solid #3a3a45</code> إطار رفيع بلون رمادي غامق، وده اللي بيفصل الكارت عن الخلفية.</p>
+
+    <h2>أمثلة محلولة</h2>
+    <div class="ex">
+      <p class="ex-title">1. كروت جنب بعض بـ flex</p>
+      <pre class="ex-code" dir="ltr">&lt;style&gt;
+  .cards { display: flex; gap: 10px; }
+  .card { flex: 1; background: #1b1b22; padding: 12px; }
+&lt;/style&gt;
+&lt;div class=&quot;cards&quot;&gt;
+  &lt;div class=&quot;card&quot;&gt;رياضة&lt;/div&gt;
+  &lt;div class=&quot;card&quot;&gt;علوم&lt;/div&gt;
+&lt;/div&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر</p>
+      <pre class="ex-out" dir="rtl">كارتين جنب بعض بنفس العرض، وبينهم مسافة 10 بكسل.</pre>
+      <p class="ex-text">شيل <code>display: flex</code> وشغّل: الكارتين هينزلوا تحت بعض. flex هو اللي عمل الصف.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">2. الحشوة بتفرق عن المسافة</p>
+      <pre class="ex-code" dir="ltr">&lt;style&gt;
+  .box { background: #1b1b22; padding: 20px; margin-bottom: 16px; }
+&lt;/style&gt;
+&lt;div class=&quot;box&quot;&gt;نص جوه العلبة&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;علبة تانية&lt;/div&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر</p>
+      <pre class="ex-out" dir="rtl">النص بعيد عن حواف العلبة بـ 20 بكسل، وبين العلبتين مسافة 16 بكسل.</pre>
+      <p class="ex-text">لو غيّرت <code>padding</code> لـ 4px، النص هيلزق في الحواف. لو غيّرت <code>margin</code>، العلبتين هيلزقوا في بعض. كل واحدة بتتحكم في حاجة مختلفة.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-title">3. العرض المحدود</p>
+      <pre class="ex-code" dir="ltr">&lt;style&gt;
+  body { max-width: 320px; padding: 10px; }
+&lt;/style&gt;
+&lt;p&gt;السطر الطويل بيتكسر لوحده لما يوصل لأقصى عرض.&lt;/p&gt;</pre>
+      <p class="ex-out-label">اللي هيظهر</p>
+      <pre class="ex-out" dir="rtl">الصفحة عرضها محدود، والنص بينزل لسطر جديد بدل ما يتمدد.</pre>
+      <p class="ex-text">على الموبايل العرض أصغر من 320 بكسل أصلًا، فالصفحة بتاخد عرض الشاشة. على الكمبيوتر بتفضل 320 بكسل في النص.</p>
+    </div>
+
+    <h2>أخطاء شائعة</h2>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">.cards { display: flex; }
+.card { margin: 0 10px; }</code></p>
+      <p class="mistake-why">المسافة بالـ margin بتتكرر من الناحيتين بين كل كارتين، فالنتيجة مسافة مضاعفة وحواف زيادة. الأسهل <code>gap</code> على الأب.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">.cards { display: flex; gap: 10px; }</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">.card { flex: 1; width: 100%; }</code></p>
+      <p class="mistake-why"><code>width: 100%</code> مع <code>flex: 1</code> بيتخانقوا. مع flex، سيب العرض للـ <code>flex</code> وشيل <code>width</code>.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">.card { flex: 1; }</code></p>
+    </div>
+    <div class="mistake">
+      <p class="mistake-wrong"><span class="mistake-tag">الغلط</span> <code dir="ltr">body { width: 520px; }</code></p>
+      <p class="mistake-why">عرض ثابت بيكسر الصفحة على أي شاشة أصغر، المستخدم بيلاقي سكرول أفقي. <code>max-width</code> بيمشي مع الشاشة.</p>
+      <p class="mistake-right"><span class="mistake-tag">الصح</span> <code dir="ltr">body { max-width: 520px; }</code></p>
+    </div>
+
+    <h2>دورك</h2>
+    <ol class="tasks">
+      <li>غيّر المسافة بين الكروت لـ 20px.</li>
+      <li>غيّر لون خلفية الكروت للون أفتح شوية.</li>
+    </ol>
+
+    <h2>تمارين</h2>
+    <ol class="tasks">
+      <li>غيّر المسافة بين الكروت لـ 20px، وشوف الفرق.</li>
+      <li>غيّر لون خلفية الكروت لـ <code>#23232c</code>، ولون الإطار لـ <code>#55555f</code>.</li>
+      <li>زوّد كارت رابع، ولاحظ إن الأربعة بيتقاسموا العرض لوحدهم.</li>
+      <li>شيل <code>flex: 1</code> من الكروت وشغّل: كل كارت بياخد عرض النص بتاعه.</li>
+    </ol>
+
+    <section class="ask-box" id="askBox" data-lesson="35">
+      <h2>عندك سؤال من الدرس ده؟</h2>
+      <p class="hint-line">اكتبه هنا، وهيظهر في <a href="/board">ساحة الطلبة</a> ومكتوب جنبه رقم الدرس. عايز المساعد «هيتو» يرد؟ ناديه بالاسم في أول السؤال: «يا هيتو، ...».</p>
+      <textarea id="askText" class="field" rows="3" maxlength="500" dir="auto"></textarea>
+      <p class="hint-line"><span id="askCounter">0</span> / 500 حرف</p>
+      <button class="btn" id="askBtn" type="button">ابعت السؤال</button>
+      <p class="hint-line" id="askStatus" hidden></p>
+    </section>
+
+    <div class="done-box" id="doneBox" data-lesson="35"></div>
+    <nav class="lesson-nav">
+      <a class="nav-next" href="/web-5">اللي بعده: مشروع: صفحة تعريف بنفسك</a>
+      <a class="nav-back" href="/web">كل دروس مسار الويب</a>
+    </nav>
+  </main>
+
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="/codemirror/lib/codemirror.js"></script>
+<script src="/codemirror/mode/python/python.js"></script>
+<script src="/codemirror/mode/javascript/javascript.js"></script>
+<script src="/codemirror/mode/css/css.js"></script>
+<script src="/codemirror/mode/xml/xml.js"></script>
+<script src="/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+<script src="/codemirror/addon/edit/closebrackets.js"></script>
+<script src="/codemirror/addon/edit/matchbrackets.js"></script>
+<script src="/cm-setup.js?v=20261214n"></script>
+<script src="account.js?v=20261214n"></script><script src="html-web.js?v=20261214n"></script><script src="done.js?v=20261214n"></script><script src="ask.js?v=20261214n"></script>
+</body>
+</html>

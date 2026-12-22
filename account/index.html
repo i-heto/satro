@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Satro — حسابي</title>
+<meta name="description" content="كود الطالب وتقدمه ودرجاته في Satro.">
+<!-- og:start -->
+<link rel="canonical" href="https://satro.cc.cd/account">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satro">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Satro — حسابي">
+<meta property="og:description" content="كود الطالب وتقدمه ودرجاته في Satro.">
+<meta property="og:url" content="https://satro.cc.cd/account">
+<meta property="og:image" content="https://satro.cc.cd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satro — دروس برمجة بالعربي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satro — حسابي">
+<meta name="twitter:description" content="كود الطالب وتقدمه ودرجاته في Satro.">
+<meta name="twitter:image" content="https://satro.cc.cd/og.png">
+<!-- og:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Rakkas&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261214n">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <h1 class="brand"><a href="/" dir="ltr">Satro</a></h1>
+    <div class="kicker">python · حسابي</div>
+  </header>
+  <main>
+    <section class="term acct-term" aria-label="حسابي في Satro">
+      <div class="term-bar">
+        <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-title" id="acctTermTitle">satro@learn — login</span>
+      </div>
+      <div class="term-body">
+        <p class="term-prompt"><span class="term-ps1">satro@learn:~$</span><span id="acctCmd">login</span><span class="term-cursor" aria-hidden="true"></span></p>
+        <h1 class="term-h1" id="acctH1">دخول الطالب</h1>
+        <p class="login-lead" id="acctLead">اكتب كود الطالب اللي أخدته أول مرة، ودوس ادخل.</p>
+        <div id="loginForm">
+          <label class="field-label" for="oldCode">كود الطالب</label>
+          <div class="login-field-box">
+            <input id="oldCode" class="login-code" type="text" dir="ltr" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="12" placeholder="ABCD2345">
+          </div>
+          <p class="login-hint">8 حروف وأرقام، زي TCHGHH9C — الكود بيتبعت لك أول مرة بس.</p>
+          <button id="loginBtn" class="btn tbtn login-btn" type="button">ادخل</button>
+          <p class="notice-line" id="loginError" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <div id="loggedOut">
+      <div class="tcard reg-card">
+        <p class="tcard-label">// register</p>
+        <h2 class="tcard-title">أول مرة على <bdi>Satro</bdi>؟</h2>
+        <p class="reg-desc">اعمل كود جديد باسمك ومرحلتك، وابدأ من أول درس.</p>
+        <button id="regToggle" class="btn-ghost" type="button">اعمل كود جديد</button>
+        <div id="regBox" hidden>
+          <label class="field-label" for="newName">اسمك</label>
+          <input id="newName" class="field tfield" type="text" autocomplete="off" maxlength="40" placeholder="اسمك زي ما هو في المدرسة">
+          <label class="field-label" for="newGrade">مرحلتك الدراسية</label>
+          <select id="newGrade" class="field tfield">
+            <option value="">اختار مرحلتك</option>
+            <option value="prep-1">إعدادي 1</option>
+            <option value="prep-2">إعدادي 2</option>
+            <option value="prep-3">إعدادي 3</option>
+            <option value="sec-1">ثانوي 1</option>
+            <option value="sec-2">ثانوي 2</option>
+            <option value="sec-3">ثانوي 3</option>
+          </select>
+          <button id="createBtn" class="btn tbtn" type="button">اعملي كود</button>
+        </div>
+      </div>
+
+      <p class="login-foot">مفيش باسورد. الكود لوحده بيفتح حسابك من أي جهاز.</p>
+    </div>
+
+    <div id="loggedIn" hidden>
+      <p class="term-sub">كودك ومرحلتك وتقدمك ودرجاتك، كله هنا.</p>
+      <div class="tcard">
+        <p class="tcard-label">// whoami</p>
+        <p class="hello">أهلا <strong id="studentName"></strong></p>
+        <p class="field-label">كودك — احفظه، بيه بس تقدر تدخل تاني</p>
+        <p class="big-code code-line" id="studentCode" dir="ltr"></p>
+        <p class="hint-line">اكتبه في أي جهاز تاني في خانة «كود الطالب» في صفحة الدخول.</p>
+      </div>
+
+      <div class="tcard" id="gradeCard">
+        <p class="tcard-label">// grade</p>
+        <h2 class="tcard-title">مرحلتك</h2>
+        <p class="stat-line">مرحلتك الحالية: <strong id="gradeNow">لسه مش محددة</strong></p>
+        <p class="hint-line" id="gradeAsk" hidden>اختار مرحلتك عشان نعرضلك منهجها الأول في الرئيسية.</p>
+        <label class="field-label" for="gradeSelect">اختار أو غيّر مرحلتك</label>
+        <select id="gradeSelect" class="field tfield">
+          <option value="">اختار مرحلتك</option>
+          <option value="prep-1">إعدادي 1</option>
+          <option value="prep-2">إعدادي 2</option>
+          <option value="prep-3">إعدادي 3</option>
+          <option value="sec-1">ثانوي 1</option>
+          <option value="sec-2">ثانوي 2</option>
+          <option value="sec-3">ثانوي 3</option>
+        </select>
+        <button id="gradeBtn" class="btn tbtn" type="button">احفظ مرحلتي</button>
+        <p class="hint-line" id="gradeStatus" hidden></p>
+      </div>
+
+      <div class="tcard">
+        <p class="tcard-label">// progress</p>
+        <h2 class="tcard-title">تقدّمك</h2>
+        <p class="stat-line"><span id="doneCount">0</span> درس خلصته من <span id="totalCount">45</span></p>
+        <p class="hint-line" id="doneList"></p>
+      </div>
+
+      <div class="tcard">
+        <p class="tcard-label">// exams</p>
+        <h2 class="tcard-title">درجات الامتحانات</h2>
+        <div id="examList" class="exam-list"></div>
+        <p class="hint-line" id="examHint">امتحان كل مستوى بيظهر هنا بعد ما تحلّه.</p>
+      </div>
+
+      <div class="tcard">
+        <p class="tcard-label">// posts</p>
+        <h2 class="tcard-title">أسئلتي في الساحة</h2>
+        <div id="postList" class="student-list"></div>
+        <p class="hint-line" id="postEmpty" hidden>لسه مكتبتش حاجة في <a href="/board">ساحة الطلبة</a>.</p>
+        <p class="hint-line"><a href="/board">افتح الساحة</a></p>
+      </div>
+
+      <p class="hint-line"><a href="/board">ساحة الطلبة</a> · <a href="/rooms">ساحاتي</a> · <button id="logoutBtn" class="link-btn" type="button">اخرج من الحساب</button></p>
+    </div>
+  </main>
+  <footer class="site">
+    <p class="foot-line"><span class="foot-status">الموقع قيد التطوير</span><a class="foot-name" href="https://instagram.com/whoisheto" dir="ltr">YOUSSEF HETO</a></p>
+  </footer>
+</div>
+<script src="account.js?v=20261214n"></script>
+<script>
+(function () {
+  var TOTAL = 45;
+  var byId = function (id) { return document.getElementById(id); };
+
+  function showError(text) {
+    var el = byId('loginError');
+    el.textContent = text;
+    el.hidden = !text;
+  }
+
+  var GRADE_NAMES = {
+    'prep-1': 'إعدادي 1', 'prep-2': 'إعدادي 2', 'prep-3': 'إعدادي 3',
+    'sec-1': 'ثانوي 1', 'sec-2': 'ثانوي 2', 'sec-3': 'ثانوي 3'
+  };
+  var currentCode = '';
+
+  function paintGrade(grade) {
+    var name = GRADE_NAMES[grade] || '';
+    byId('gradeNow').textContent = name || 'لسه مش محددة';
+    byId('gradeAsk').hidden = Boolean(name);
+    byId('gradeSelect').value = name ? grade : '';
+  }
+
+  function render(student) {
+    byId('loggedOut').hidden = true;
+    byId('loggedIn').hidden = false;
+    if (byId('acctCmd')) { byId('acctCmd').textContent = 'whoami'; }
+    if (byId('acctH1')) { byId('acctH1').textContent = 'حسابك في Satro'; }
+    if (byId('acctLead')) { byId('acctLead').hidden = true; }
+    if (byId('loginForm')) { byId('loginForm').hidden = true; }
+    if (byId('acctTermTitle')) { byId('acctTermTitle').textContent = 'satro@learn — account'; }
+    currentCode = student.code;
+    paintGrade(student.grade);
+    byId('studentName').textContent = student.name;
+    byId('studentCode').textContent = student.code;
+    byId('doneCount').textContent = String(student.progress.length);
+    byId('totalCount').textContent = String(TOTAL);
+    renderPosts(student.posts);
+    byId('doneList').textContent = student.progress.length
+      ? 'الدروس: ' + student.progress.map(function (n) {
+          return n > 31 ? 'ويب ' + (n - 31) : String(n);
+        }).join('، ')
+      : 'لسه مخلصتش دروس. افتح أي درس ودوس «خلصت الدرس ده».';
+
+    var box = byId('examList');
+    var hint = byId('examHint');
+    if (hint) { hint.hidden = student.exams.length > 0; }
+    box.textContent = '';
+    if (!student.exams.length) {
+      box.textContent = 'لسه محلتش أي امتحان.';
+      return;
+    }
+    student.exams.forEach(function (exam) {
+      var row = document.createElement('p');
+      row.className = 'exam-row';
+      row.textContent = examLabel(exam.level) + ': ' + exam.score + ' من ' + exam.total;
+      box.appendChild(row);
+    });
+  }
+
+  function examLabel(level) {
+    return level === 4 ? 'مسار الويب' : 'مستوى ' + level;
+  }
+
+  function renderPosts(posts) {
+    var box = byId('postList');
+    var empty = byId('postEmpty');
+    box.textContent = '';
+    if (!posts || !posts.length) {
+      empty.hidden = false;
+      return;
+    }
+    empty.hidden = true;
+    posts.forEach(function (item) {
+      var row = document.createElement('div');
+      row.className = 'student-row';
+
+      var body = document.createElement('p');
+      body.className = 'exam-row';
+      body.textContent = item.body;
+      row.appendChild(body);
+
+      var meta = document.createElement('p');
+      meta.className = 'hint-line';
+      var when = new Date(item.created_at);
+      var bits = [when.getDate() + '/' + (when.getMonth() + 1)];
+      if (item.lesson) {
+        bits.push(item.lesson > 31 ? 'درس ويب ' + (item.lesson - 31) : 'درس ' + item.lesson);
+      }
+      bits.push(item.reply_count ? item.reply_count + ' رد' : 'مفيش ردود');
+      meta.textContent = bits.join(' · ');
+      row.appendChild(meta);
+
+      box.appendChild(row);
+    });
+  }
+
+  function nextTarget() {
+    try {
+      var n = new URLSearchParams(location.search).get('next');
+      if (n && n.charAt(0) === '/' && n.charAt(1) !== '/') { return n; }
+    } catch (e) {}
+    return '';
+  }
+
+  function enter(student) {
+    SatroAccount.setCode(student.code);
+    var n = nextTarget();
+    if (n) { location.href = n; return; }
+    /* reload once so the sticky bar shows the name instead of «حسابي» */
+    if (!byId('loggedIn') || byId('loggedIn').hidden) { location.href = '/account'; return; }
+    render(student);
+  }
+
+  byId('createBtn').addEventListener('click', function () {
+    var name = byId('newName').value.trim();
+    if (name.length < 2) { showError('اكتب اسمك الأول.'); return; }
+    var grade = byId('newGrade').value;
+    if (!grade) { showError('اختار مرحلتك الدراسية الأول.'); return; }
+    showError('');
+    byId('createBtn').disabled = true;
+    SatroAccount.post('register', { name: name, grade: grade }).then(function (data) {
+      byId('createBtn').disabled = false;
+      if (data.error) { showError('مش قادر أعمل الكود دلوقتي. جرّب تاني.'); return; }
+      enter(data);
+    }).catch(function () {
+      byId('createBtn').disabled = false;
+      showError('النت فصل. جرّب تاني.');
+    });
+  });
+
+  byId('regToggle').addEventListener('click', function () {
+    byId('regToggle').hidden = true;
+    byId('regBox').hidden = false;
+    byId('newName').focus();
+  });
+
+  byId('loginBtn').addEventListener('click', function () {
+    var code = byId('oldCode').value.trim();
+    if (!code) { showError('اكتب الكود.'); return; }
+    showError('');
+    byId('loginBtn').disabled = true;
+    SatroAccount.post('login', { code: code }).then(function (data) {
+      byId('loginBtn').disabled = false;
+      if (data.error === 'not_found') { showError('الكود ده مش موجود. اتأكد من الحروف والأرقام.'); return; }
+      if (data.error) { showError('مش قادر أدخل دلوقتي. جرّب تاني.'); return; }
+      enter(data);
+    }).catch(function () {
+      byId('loginBtn').disabled = false;
+      showError('النت فصل. جرّب تاني.');
+    });
+  });
+
+  byId('gradeBtn').addEventListener('click', function () {
+    var grade = byId('gradeSelect').value;
+    var status = byId('gradeStatus');
+    status.hidden = false;
+    if (!grade) { status.textContent = 'اختار مرحلتك الأول.'; return; }
+    if (!currentCode) { status.textContent = 'ادخل بحسابك الأول.'; return; }
+    status.textContent = 'بتحفظ…';
+    SatroAccount.post('grade', { code: currentCode, grade: grade }).then(function (data) {
+      if (data && data.error) { status.textContent = 'مش قادر أحفظ دلوقتي. جرّب تاني.'; return; }
+      paintGrade(data.grade);
+      status.textContent = 'اتحفظت. الرئيسية هتعرض منهج ' + (GRADE_NAMES[data.grade] || '') + ' الأول.';
+    }).catch(function () {
+      status.textContent = 'النت فصل. جرّب تاني.';
+    });
+  });
+
+  byId('logoutBtn').addEventListener('click', function () {
+    SatroAccount.setCode('');
+    byId('loggedIn').hidden = true;
+    byId('loggedOut').hidden = false;
+    byId('studentCode').textContent = '';
+    fetch('/api/logout', { method: 'POST' }).catch(function () {}).then(function () {
+      location.href = '/account';
+    });
+  });
+
+  /* the session cookie is the source of truth; localStorage only remembers the code */
+  fetch('/api/session').then(function (r) { return r.json(); }).then(function (info) {
+    if (info && info.signed_in && info.role === 'teacher') { location.href = '/teacher'; return; }
+    var code = (info && info.signed_in && info.code) || SatroAccount.code();
+    if (!code) { return; }
+    SatroAccount.post('login', { code: code }).then(function (data) {
+      if (data && !data.error) { render(data); }
+      else { SatroAccount.setCode(''); }
+    }).catch(function () {});
+  }).catch(function () {});
+})();
+</script>
+<!-- topbar -->
+<script src="/topbar.js?v=20261214n"></script>
+</body>
+</html>
